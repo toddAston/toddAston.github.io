@@ -7,7 +7,7 @@ A blog-first personal engineering site built with **strict TypeScript**, **Node.
 - **Routes:**
   - `/` — Blog-first engineering log (filterable by technical pillar) + symmetrical 50/50 links to `/work/` and `/books/`.
   - `/posts/[slug]/` — Long-form essays and field notes with build-time Shiki dual-theme syntax highlighting and a monospaced `ProvenanceBar`.
-  - `/work/` — Three architecture case studies (`Crucible & DGM`, `Hermit Sandbox`, `PG17 & POSIX Outbox`).
+  - `/work/` — Two architecture case studies (`Crucible & DGM`, `Hermit Sandbox`).
   - `/books/` — MIT open-source `brief-guard` (`v1.0.0`) and *Engineering Long-Horizon AI Agents* (with a full Chapter 5 excerpt inline).
   - `/about/` — Background, engineering principles, and contact links.
   - `/rss.xml` & `/sitemap.xml` — Generated via zero-dependency TypeScript (`src/lib/posts-fs.ts`).

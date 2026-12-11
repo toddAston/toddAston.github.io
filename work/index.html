@@ -79,7 +79,7 @@
     <p class="section-eyebrow">Systems &amp; Architecture</p>
     <h1>Selected Engineering Work</h1>
     <p class="post-summary" style="margin-block-end: 0;">
-      Three systems built and operated against adversarial inputs, multi-hour failure modes, and
+      Two systems built and operated against adversarial inputs, multi-hour failure modes, and
       paired empirical benchmarks, including what broke along the way and what we deleted.
     </p>
   </header>
@@ -186,54 +186,6 @@
           <p class="mono" style="font-size: 0.81rem; margin-block-end: 0;">
             <a href="/books/">Volume 001 &amp; hermit-sandbox Kit &rarr;</a>
               <span> &middot; </span><a href="/posts/seven-bugs-after-hour-four/">Essay: Seven Bugs After Hour Four &rarr;</a>
-              
-          </p>
-        </article><article class="case-card" id="pg17-posix-outbox" aria-labelledby="pg17-posix-outbox-title">
-          <p class="section-eyebrow">PostgreSQL Internals · Distributed State · Cloud Recovery</p>
-          <h2 id="pg17-posix-outbox-title">PostgreSQL 17 Financial Outbox &amp; Crash-Safe Reconciler</h2>
-          <p class="case-subtitle">Least-Privilege Catalog Audits, Fault-Injected POSIX fsync Receipts &amp; Offline ECS Forensics</p>
-          <p>Engineered schema cutovers, zero-Stripe worker isolation, rolling tariff retention, and crash-safe local/cloud reconciliation for financial outbox processing on PostgreSQL 17 and AWS ECS Fargate.</p>
-
-          <div class="metrics-grid" aria-label="Measured system metrics">
-            <div class="metric-box">
-                <span class="metric-value">99 sec</span>
-                <span class="metric-label">Time from 288 lines of green mocked SQL tests to live PG17 WHERE crash</span>
-              </div><div class="metric-box">
-                <span class="metric-value">9.37 days</span>
-                <span class="metric-label">Financial outbox backlog drained cleanly to PendingCount: 0 in two passes</span>
-              </div><div class="metric-box">
-                <span class="metric-value">33 layers</span>
-                <span class="metric-label">Digest-verified OCI container layers audited offline for MISSING ECS task</span>
-              </div><div class="metric-box">
-                <span class="metric-value">30 / 30</span>
-                <span class="metric-label">Concurrent worktree Postgres test suites green after eliminating DDL deadlocks</span>
-              </div>
-          </div>
-
-          <h3>Control &amp; Verification Path</h3>
-          <ol class="flow-track">
-            <li class="flow-step">
-                1. Sequential CASE WHEN Catalog Privilege Audit
-              </li><li class="flow-step">
-                2. Zero-Stripe Compute Worker Admission Split
-              </li><li class="flow-step">
-                3. Out-of-Band SHA-256 Receipt Chain (previous_ready_sha256)
-              </li><li class="flow-step">
-                4. Ephemeral Unix-Socket PG17 Planner Integration Gate
-              </li>
-          </ol>
-
-          <h3>What Broke in Production</h3>
-          <ul class="compact-list">
-            <li>PostgreSQL WHERE c.relkind = &#39;S&#39; AND has_sequence_privilege(...) reordered predicates and crashed on regular tables—invisible to 288 lines of mocked Python cursor tests.</li><li>Fault-injecting os.replace() followed by a failed directory fsync and failed compensating rollback left a ghost &quot;phase&quot;: &quot;ready&quot; file on disk while returning error to the caller, causing double reconciliation.</li><li>botocore&#39;s InstanceMetadataFetcher(env={}) still routed IMDSv2 credentials (169.254.169.254) through mixed-case Http_Proxy until explicit URLLib3Session(proxies={}) injection was added.</li>
-          </ul>
-
-          <p>
-            <strong>Architectural Outcome:</strong> Eliminated compensating state-file writes in favor of hash-chained receipts, separated financial settlement keys from compute workers, and replaced mocked SQL checks with real PG17 planner gates.
-          </p>
-
-          <p class="mono" style="font-size: 0.81rem; margin-block-end: 0;">
-            <a href="/books/">Volume 001 &amp; Companion Packages &rarr;</a>
               
           </p>
         </article>

@@ -12,7 +12,7 @@ const activePillars = Array.from(new Set(posts.map((p) => p.frontmatter.pillar))
   <section class="notebook-intro" aria-label="Introduction">
     <p>{SITE_META.bioIntro}</p>
     <div class="notebook-meta">
-      <span>Focus: Agent Harnesses &middot; Zero-Trust Sandboxes &middot; PostgreSQL &amp; POSIX Recovery</span>
+      <span>Focus: Agent Harnesses &middot; Zero-Trust Sandboxes &middot; Deterministic Verification</span>
       <span>&middot;</span>
       <a href={SITE_META.githubProfileUrl}>GitHub</a>
       <a href="/rss.xml">RSS Feed</a>
@@ -61,13 +61,9 @@ const activePillars = Array.from(new Set(posts.map((p) => p.frontmatter.pillar))
             <strong>Hermit Sandbox:</strong> Rootless <code>--network none</code> execution,
             <code>GIT_INDEX_FILE</code> holdout isolation &amp; package admission firewall.
           </li>
-          <li>
-            <strong>PG17 &amp; POSIX Outbox:</strong> Least-privilege catalog checks, hash-chained
-            <code>fsync</code> receipts &amp; 33-layer offline container forensics.
-          </li>
         </ul>
       </div>
-      <a class="quiet-arrow-link" href="/work/">Read 3 systems case studies &rarr;</a>
+      <a class="quiet-arrow-link" href="/work/">Read 2 systems case studies &rarr;</a>
     </article>
 
     <article class="panel-card">

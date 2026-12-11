@@ -25,9 +25,9 @@ export const SITE_META = {
   gumroadBookUrl: "https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents",
   linkedinUrl: "https://www.linkedin.com/in/william-todd-aston-448652116/",
   description:
-    "Engineering notes, production postmortems, and architecture case studies on long-horizon coding agents, zero-trust sandboxing, and crash-safe PostgreSQL & POSIX systems by Todd Aston.",
+    "Engineering notes, production postmortems, and architecture case studies on long-horizon coding agents, zero-trust sandboxing, and deterministic verification by Todd Aston.",
   bioIntro:
-    "I design and test long-running autonomous software harnesses, zero-trust container sandboxes, and crash-safe PostgreSQL & POSIX state machines. This site is my working engineering log—mostly empirical benchmarks, negative results, and what actually breaks after hour four.",
+    "I design and test long-running autonomous software harnesses, zero-trust container sandboxes, and deterministic verification gates. This site is my working engineering log, mostly empirical benchmarks, negative results, and what actually breaks after hour four.",
 } as const;
 
 export const PRIMARY_NAV: readonly NavItem[] = [

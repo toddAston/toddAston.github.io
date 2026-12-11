@@ -90,36 +90,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       { label: "Essay: Seven Bugs After Hour Four", href: "/posts/seven-bugs-after-hour-four/" },
     ],
   },
-  {
-    id: "pg17-posix-outbox",
-    title: "PostgreSQL 17 Financial Outbox & Crash-Safe Reconciler",
-    subtitle: "Least-Privilege Catalog Audits, Fault-Injected POSIX fsync Receipts & Offline ECS Forensics",
-    domain: "PostgreSQL Internals · Distributed State · Cloud Recovery",
-    summary:
-      "Engineered schema cutovers, zero-Stripe worker isolation, rolling tariff retention, and crash-safe local/cloud reconciliation for financial outbox processing on PostgreSQL 17 and AWS ECS Fargate.",
-    metrics: [
-      { value: "99 sec", label: "Time from 288 lines of green mocked SQL tests to live PG17 WHERE crash" },
-      { value: "9.37 days", label: "Financial outbox backlog drained cleanly to PendingCount: 0 in two passes" },
-      { value: "33 layers", label: "Digest-verified OCI container layers audited offline for MISSING ECS task" },
-      { value: "30 / 30", label: "Concurrent worktree Postgres test suites green after eliminating DDL deadlocks" },
-    ],
-    architectureFlow: [
-      "Sequential CASE WHEN Catalog Privilege Audit",
-      "Zero-Stripe Compute Worker Admission Split",
-      "Out-of-Band SHA-256 Receipt Chain (previous_ready_sha256)",
-      "Ephemeral Unix-Socket PG17 Planner Integration Gate",
-    ],
-    whatBroke: [
-      "PostgreSQL WHERE c.relkind = 'S' AND has_sequence_privilege(...) reordered predicates and crashed on regular tables—invisible to 288 lines of mocked Python cursor tests.",
-      "Fault-injecting os.replace() followed by a failed directory fsync and failed compensating rollback left a ghost \"phase\": \"ready\" file on disk while returning error to the caller, causing double reconciliation.",
-      "botocore's InstanceMetadataFetcher(env={}) still routed IMDSv2 credentials (169.254.169.254) through mixed-case Http_Proxy until explicit URLLib3Session(proxies={}) injection was added.",
-    ],
-    outcome:
-      "Eliminated compensating state-file writes in favor of hash-chained receipts, separated financial settlement keys from compute workers, and replaced mocked SQL checks with real PG17 planner gates.",
-    artifactLinks: [
-      { label: "Volume 001 & Companion Packages", href: "/books/" },
-    ],
-  },
 ] as const;
 
 export const PRODUCTION_KITS: readonly ProductionKitInfo[] = [
