@@ -15,9 +15,9 @@ export interface NavItem {
 }
 
 export const SITE_META = {
-  title: "Todd Aston — Engineering Notes & Systems",
+  title: "Todd Aston — Engineering Notes & Projects",
   author: "Todd Aston",
-  roleLine: "Systems & Autonomous Agent Infrastructure",
+  roleLine: "Systems Around Coding Agents",
   siteUrl: "https://toddaston.github.io",
   email: "toadxaston@gmail.com",
   githubProfileUrl: "https://github.com/toddAston",
@@ -25,9 +25,9 @@ export const SITE_META = {
   gumroadBookUrl: "https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents",
   linkedinUrl: "https://www.linkedin.com/in/william-todd-aston-448652116/",
   description:
-    "Engineering notes, production postmortems, and architecture case studies on long-horizon coding agents, zero-trust sandboxing, and deterministic verification by Todd Aston.",
+    "Working log and project notes on the systems and subsystems around coding agents by Todd Aston.",
   bioIntro:
-    "I design and test long-running autonomous software harnesses, zero-trust container sandboxes, and deterministic verification gates. This site is my working engineering log, mostly empirical benchmarks, negative results, and what actually breaks after hour four.",
+    "I’m Todd Aston. I build and experiment with the systems and subsystems around coding agents. I’m taking some time to rewrite this intro in my own words; in the meantime, my recent writing and project notes are below.",
 } as const;
 
 export const PRIMARY_NAV: readonly NavItem[] = [
