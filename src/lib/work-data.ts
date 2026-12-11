@@ -120,36 +120,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       { label: "Volume 001 & Companion Packages", href: "/books/" },
     ],
   },
-  {
-    id: "velocity-observability-diffusion",
-    title: "Zero-Bloat Ops, Retrieval Economics & Controlled-Grid Media",
-    subtitle: "198-Line Tailscale Triage Queue, 54-Run RAG A/Bs & Distilled Video Interior Optima",
-    domain: "Developer Velocity · Observability · Applied ML Systems",
-    summary:
-      "A collection of focused systems and applied-ML tools built with minimal moving parts: turning server alerts into a stateful mobile SQL queue, proving when to withhold RAG tool schemas, and characterizing step-distilled diffusion trajectories.",
-    metrics: [
-      { value: "145s → 85s", label: "-41% test suite runtime for $0 by moving agent /tmp churn off DRAM-less NVMe" },
-      { value: "198 lines", label: "Zero-dependency Python + Postgres mobile port-approval queue over Tailscale" },
-      { value: "24m → 3m03s", label: "LLM requirement pipeline speedup via 1 single-flight prompt-cache warmup (467/468 hits)" },
-      { value: "13 / 13 shots", label: "Character-consistent animated short shipped in 1 night via controlled seed grids" },
-    ],
-    architectureFlow: [
-      "Full Tool-Return Body Trace Logging (TRACE_VERSION 3)",
-      "Paired Disagreement Sign Test (ab_vector.py)",
-      "Dynamic Schema Withholding (vector_min_bind_files = 25)",
-      "External Poller -> 30ms Taildrop iOS Lockscreen Push",
-    ],
-    whatBroke: [
-      "11/11 \"abandoned\" vector_search calls in a 30-run benchmark turned out to be querying an empty benchmark path; post-fix 54-run paired A/B proved aggregate 70% vs 78% was pure noise (p = 0.12) while the tool schema taxed every prompt by +8%.",
-      "Agent SDK Stop hooks silently skipped unhandled runtime error transitions, requiring external out-of-process liveness monitoring.",
-      "Doubling steps (4 -> 8) or resolution (544p -> 640p) on step-distilled Wan 2.2 Lightning washed custom character LoRAs back into the generic pretraining prior.",
-    ],
-    outcome:
-      "Gated vector tool binding by corpus size, cut cold-cache stampedes with single-flight warmups, and replaced passive dashboards with stateful phone triage.",
-    artifactLinks: [
-      { label: "brief-guard (MIT Open Source)", href: "https://github.com/toddAston/brief-guard" },
-    ],
-  },
 ] as const;
 
 export const PRODUCTION_KITS: readonly ProductionKitInfo[] = [
