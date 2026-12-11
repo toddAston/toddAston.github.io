@@ -88,26 +88,39 @@
   <section aria-labelledby="writing-heading">
     <div class="section-bar">
       <h1 id="writing-heading" class="section-eyebrow">
-        Engineering Log &amp; Production Scars (6)
+        Engineering Log &amp; Production Scars (2)
       </h1>
       <div class="filter-pills" role="toolbar" aria-label="Filter posts by engineering topic">
         <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">
-          All (6)
+          All (2)
         </button>
-        <button class="filter-pill" type="button" data-filter="Harness Architecture" aria-pressed="false">
-              Harness Architecture
-            </button><button class="filter-pill" type="button" data-filter="Multi-Agent &#38; Specs" aria-pressed="false">
+        <button class="filter-pill" type="button" data-filter="Multi-Agent &#38; Specs" aria-pressed="false">
               Multi-Agent &amp; Specs
-            </button><button class="filter-pill" type="button" data-filter="Benchmarks &#38; Cost Cliffs" aria-pressed="false">
-              Benchmarks &amp; Cost Cliffs
-            </button><button class="filter-pill" type="button" data-filter="Postgres, POSIX &#38; State" aria-pressed="false">
-              Postgres, POSIX &amp; State
+            </button><button class="filter-pill" type="button" data-filter="Harness Architecture" aria-pressed="false">
+              Harness Architecture
             </button>
       </div>
     </div>
 
     <ul class="post-list" id="post-list">
-      <li class="post-item" data-pillar="Harness Architecture">
+      <li class="post-item" data-pillar="Multi-Agent &#38; Specs">
+  <div class="post-meta-line">
+    <time datetime="2026-12-11">Dec 11, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Long-form Essay &middot; 4 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/paralysis-by-specification/">Paralysis by Specification: Testing 5 Classic Requirements Formats on Identical Coding Agents, and Why Combining All 5 Tied for Dead Last</a>
+  </h2>
+  <p class="post-summary">A blinded 6-arm experiment comparing EARS, BDD, Design by Contract, arc42, ISO 29148, and all five specifications combined (8,945 words) across 9 stored-state boundary fixtures.</p>
+  <div class="metric-strip">
+    <span>Result: BDD passed 9/9 (16.29m); DbC fastest at 7.18m (7/9); All five combined tied dead last at 5/9 (2.38M tokens)</span>
+  </div>
+</li><li class="post-item" data-pillar="Harness Architecture">
   <div class="post-meta-line">
     <time datetime="2026-12-10">Dec 10, 2026</time>
     <span>&middot;</span>
@@ -123,91 +136,6 @@
   <p class="post-summary">Seven production failures across process restarts, linked git worktrees, dirty legacy baselines, post-send HTTP timeouts, and Windows TLS scrubbing, and why authority boundaries belong in deterministic code.</p>
   <div class="metric-strip">
     <span>Result: 22.5% silent scope invention (142 runs); 0-for-20 spec drag (p = 0.0156); 21.7% cache-token overcount</span>
-  </div>
-</li><li class="post-item" data-pillar="Multi-Agent &#38; Specs">
-  <div class="post-meta-line">
-    <time datetime="2026-12-09">Dec 9, 2026</time>
-    <span>&middot;</span>
-    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
-    <span>&middot;</span>
-    <span class="kind-tag">
-      Long-form Essay &middot; 4 min
-    </span>
-  </div>
-  <h2 class="post-title">
-    <a href="/posts/paralysis-by-specification/">Paralysis by Specification: Testing 5 Classic Requirements Formats on Identical Coding Agents, and Why Combining All 5 Tied for Dead Last</a>
-  </h2>
-  <p class="post-summary">A blinded 6-arm experiment comparing EARS, BDD, Design by Contract, arc42, ISO 29148, and all five specifications combined (8,945 words) across 9 stored-state boundary fixtures.</p>
-  <div class="metric-strip">
-    <span>Result: BDD passed 9/9 (16.29m); DbC fastest at 7.18m (7/9); All five combined tied dead last at 5/9 (2.38M tokens)</span>
-  </div>
-</li><li class="post-item" data-pillar="Benchmarks &#38; Cost Cliffs">
-  <div class="post-meta-line">
-    <time datetime="2026-12-08">Dec 8, 2026</time>
-    <span>&middot;</span>
-    <span class="pillar-tag">Benchmarks &amp; Cost Cliffs</span>
-    <span>&middot;</span>
-    <span class="kind-tag">
-      Long-form Essay &middot; 4 min
-    </span>
-  </div>
-  <h2 class="post-title">
-    <a href="/posts/two-expensive-agent-tools-that-lost-to-grep/">Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge Tree-Sitter Graph and a 54-Run Paired RAG A/B</a>
-  </h2>
-  <p class="post-summary">Why our 127,059-symbol / 711,101-edge static AST call-graph index and our semantic vector-search tool both lost paid paired A/B evaluations to plain lexical search on ordinary repositories.</p>
-  <div class="metric-strip">
-    <span>Result: 711,101 AST edges lost 0-2 to grep ($3.98/$4.00 cap burned); 54-run RAG A/B p = 0.12 with +8% token tax</span>
-  </div>
-</li><li class="post-item" data-pillar="Postgres, POSIX &#38; State">
-  <div class="post-meta-line">
-    <time datetime="2026-12-06">Dec 6, 2026</time>
-    <span>&middot;</span>
-    <span class="pillar-tag">Postgres, POSIX &amp; State</span>
-    <span>&middot;</span>
-    <span class="kind-tag">
-      Field Note &middot; 2 min
-    </span>
-  </div>
-  <h2 class="post-title">
-    <a href="/posts/postgres-where-short-circuit-99-seconds/">288 Lines of Mocked Unit Tests Passed. 99 Seconds Later, Real PostgreSQL 17 Blew Up on WHERE.</a>
-  </h2>
-  <p class="post-summary">Why SQL WHERE ... AND does not short-circuit left-to-right, why has_sequence_privilege() raises a fatal error on ordinary tables, and why mocked database cursor tests miss planner behavior.</p>
-  <div class="metric-strip">
-    <span>Result: 288 lines of green mocked unit tests -&gt; live PostgreSQL 17 planner crash in 99 seconds</span>
-  </div>
-</li><li class="post-item" data-pillar="Multi-Agent &#38; Specs">
-  <div class="post-meta-line">
-    <time datetime="2026-12-04">Dec 4, 2026</time>
-    <span>&middot;</span>
-    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
-    <span>&middot;</span>
-    <span class="kind-tag">
-      Field Note &middot; 2 min
-    </span>
-  </div>
-  <h2 class="post-title">
-    <a href="/posts/epistemic-paralysis-10-llms-2-plus-2/">Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0</a>
-  </h2>
-  <p class="post-summary">When one agent role is rewarded for inventing alternative explanations and a downstream synthesizer is told to decline unsupported claims, speculative caveats mutate into counterevidence.</p>
-  <div class="metric-strip">
-    <span>Result: 10 frontier LLM calls, $0.0165, 28 API requests, 0 AWS tasks launched on a 1-character bug</span>
-  </div>
-</li><li class="post-item" data-pillar="Multi-Agent &#38; Specs">
-  <div class="post-meta-line">
-    <time datetime="2026-12-02">Dec 2, 2026</time>
-    <span>&middot;</span>
-    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
-    <span>&middot;</span>
-    <span class="kind-tag">
-      Field Note &middot; 2 min
-    </span>
-  </div>
-  <h2 class="post-title">
-    <a href="/posts/subagents-invented-bureaucracy-9-review-rounds/">The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File, and the -364-Line Commit 3 Hours Later</a>
-  </h2>
-  <p class="post-summary">How a mandatory pre-task reviewer rule spiraled a tiny read-only failure catalog into 18+ critic sessions, 28 meta-process findings, a rule waiver, and a .git/index ctime failure.</p>
-  <div class="metric-strip">
-    <span>Result: 9 formal review rounds &amp; 28 findings for 1 read-only JSON file -&gt; -364-line deletion 3 hours later</span>
   </div>
 </li>
     </ul>

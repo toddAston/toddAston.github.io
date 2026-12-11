@@ -117,7 +117,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     outcome:
       "Eliminated compensating state-file writes in favor of hash-chained receipts, separated financial settlement keys from compute workers, and replaced mocked SQL checks with real PG17 planner gates.",
     artifactLinks: [
-      { label: "Field Note: PostgreSQL 17 WHERE Crash", href: "/posts/postgres-where-short-circuit-99-seconds/" },
+      { label: "Volume 001 & Companion Packages", href: "/books/" },
     ],
   },
   {
@@ -147,7 +147,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     outcome:
       "Gated vector tool binding by corpus size, cut cold-cache stampedes with single-flight warmups, and replaced passive dashboards with stateful phone triage.",
     artifactLinks: [
-      { label: "Essay: 711k-Edge AST Graph & 54-Run RAG A/B vs grep", href: "/posts/two-expensive-agent-tools-that-lost-to-grep/" },
+      { label: "brief-guard (MIT Open Source)", href: "https://github.com/toddAston/brief-guard" },
     ],
   },
 ] as const;

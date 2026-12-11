@@ -5,8 +5,16 @@
     <link>https://toddaston.github.io/</link>
     <description>Engineering notes, production postmortems, and architecture case studies on long-horizon coding agents, zero-trust sandboxing, and crash-safe PostgreSQL &amp; POSIX systems by Todd Aston.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://toddaston.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Paralysis by Specification: Testing 5 Classic Requirements Formats on Identical Coding Agents, and Why Combining All 5 Tied for Dead Last</title>
+      <link>https://toddaston.github.io/posts/paralysis-by-specification/</link>
+      <guid isPermaLink="true">https://toddaston.github.io/posts/paralysis-by-specification/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Multi-Agent &amp; Specs</category>
+      <description>A blinded 6-arm experiment comparing EARS, BDD, Design by Contract, arc42, ISO 29148, and all five specifications combined (8,945 words) across 9 stored-state boundary fixtures. [BDD passed 9/9 (16.29m); DbC fastest at 7.18m (7/9); All five combined tied dead last at 5/9 (2.38M tokens)]</description>
+    </item>
     <item>
       <title>Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs</title>
       <link>https://toddaston.github.io/posts/seven-bugs-after-hour-four/</link>
@@ -14,46 +22,6 @@
       <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
       <category>Harness Architecture</category>
       <description>Seven production failures across process restarts, linked git worktrees, dirty legacy baselines, post-send HTTP timeouts, and Windows TLS scrubbing, and why authority boundaries belong in deterministic code. [22.5% silent scope invention (142 runs); 0-for-20 spec drag (p = 0.0156); 21.7% cache-token overcount]</description>
-    </item>
-    <item>
-      <title>Paralysis by Specification: Testing 5 Classic Requirements Formats on Identical Coding Agents, and Why Combining All 5 Tied for Dead Last</title>
-      <link>https://toddaston.github.io/posts/paralysis-by-specification/</link>
-      <guid isPermaLink="true">https://toddaston.github.io/posts/paralysis-by-specification/</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Multi-Agent &amp; Specs</category>
-      <description>A blinded 6-arm experiment comparing EARS, BDD, Design by Contract, arc42, ISO 29148, and all five specifications combined (8,945 words) across 9 stored-state boundary fixtures. [BDD passed 9/9 (16.29m); DbC fastest at 7.18m (7/9); All five combined tied dead last at 5/9 (2.38M tokens)]</description>
-    </item>
-    <item>
-      <title>Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge Tree-Sitter Graph and a 54-Run Paired RAG A/B</title>
-      <link>https://toddaston.github.io/posts/two-expensive-agent-tools-that-lost-to-grep/</link>
-      <guid isPermaLink="true">https://toddaston.github.io/posts/two-expensive-agent-tools-that-lost-to-grep/</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Benchmarks &amp; Cost Cliffs</category>
-      <description>Why our 127,059-symbol / 711,101-edge static AST call-graph index and our semantic vector-search tool both lost paid paired A/B evaluations to plain lexical search on ordinary repositories. [711,101 AST edges lost 0-2 to grep ($3.98/$4.00 cap burned); 54-run RAG A/B p = 0.12 with +8% token tax]</description>
-    </item>
-    <item>
-      <title>288 Lines of Mocked Unit Tests Passed. 99 Seconds Later, Real PostgreSQL 17 Blew Up on WHERE.</title>
-      <link>https://toddaston.github.io/posts/postgres-where-short-circuit-99-seconds/</link>
-      <guid isPermaLink="true">https://toddaston.github.io/posts/postgres-where-short-circuit-99-seconds/</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Postgres, POSIX &amp; State</category>
-      <description>Why SQL WHERE ... AND does not short-circuit left-to-right, why has_sequence_privilege() raises a fatal error on ordinary tables, and why mocked database cursor tests miss planner behavior. [288 lines of green mocked unit tests -&gt; live PostgreSQL 17 planner crash in 99 seconds]</description>
-    </item>
-    <item>
-      <title>Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0</title>
-      <link>https://toddaston.github.io/posts/epistemic-paralysis-10-llms-2-plus-2/</link>
-      <guid isPermaLink="true">https://toddaston.github.io/posts/epistemic-paralysis-10-llms-2-plus-2/</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Multi-Agent &amp; Specs</category>
-      <description>When one agent role is rewarded for inventing alternative explanations and a downstream synthesizer is told to decline unsupported claims, speculative caveats mutate into counterevidence. [10 frontier LLM calls, $0.0165, 28 API requests, 0 AWS tasks launched on a 1-character bug]</description>
-    </item>
-    <item>
-      <title>The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File, and the -364-Line Commit 3 Hours Later</title>
-      <link>https://toddaston.github.io/posts/subagents-invented-bureaucracy-9-review-rounds/</link>
-      <guid isPermaLink="true">https://toddaston.github.io/posts/subagents-invented-bureaucracy-9-review-rounds/</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Multi-Agent &amp; Specs</category>
-      <description>How a mandatory pre-task reviewer rule spiraled a tiny read-only failure catalog into 18+ critic sessions, 28 meta-process findings, a rule waiver, and a .git/index ctime failure. [9 formal review rounds &amp; 28 findings for 1 read-only JSON file -&gt; -364-line deletion 3 hours later]</description>
     </item>
   </channel>
 </rss>

@@ -61,7 +61,7 @@ describe("frontmatter parser (fail-closed)", () => {
 describe("seeded production posts & XML feeds", () => {
   it("loads all seeded posts in reverse-chronological order with zero leaks", async () => {
     const posts = await loadAllPostsFromDisk();
-    assert.ok(posts.length >= 6, `expected at least 6 seeded posts, got ${posts.length}`);
+    assert.ok(posts.length >= 2, `expected at least 2 published posts, got ${posts.length}`);
 
     for (let i = 1; i < posts.length; i += 1) {
       const prev = posts[i - 1]!;

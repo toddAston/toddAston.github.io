@@ -2,7 +2,7 @@
 title: "Paralysis by Specification: Testing 5 Classic Requirements Formats on Identical Coding Agents, and Why Combining All 5 Tied for Dead Last"
 slug: "paralysis-by-specification"
 scarId: "SCAR-02"
-pubDate: "2026-12-09"
+pubDate: "2026-12-11"
 kind: "essay"
 pillar: "Multi-Agent & Specs"
 summary: "A blinded 6-arm experiment comparing EARS, BDD, Design by Contract, arc42, ISO 29148, and all five specifications combined (8,945 words) across 9 stored-state boundary fixtures."
