@@ -1,0 +1,94 @@
+---
+import { PRIMARY_NAV, SITE_META } from "../lib/site.ts";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isCurrentRoute(navHref: string, pathname: string): boolean {
+  if (navHref === "/") {
+    return pathname === "/" || pathname.startsWith("/posts/");
+  }
+  return pathname === navHref || pathname.startsWith(navHref);
+}
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand-group">
+      <a class="brand-name" href="/">{SITE_META.author}</a>
+      <span class="brand-role">{SITE_META.roleLine}</span>
+    </div>
+
+    <div class="nav-row">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          {
+            PRIMARY_NAV.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isCurrentRoute(item.href, currentPath) ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="util-links">
+        <a class="rss-link" href="/rss.xml" aria-label="RSS Feed">RSS</a>
+        <button class="theme-toggle" type="button" id="theme-toggle">
+          <span class="theme-label-dark">Dark</span>
+          <span class="theme-label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("theme-toggle");
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function getRenderedScheme(): "light" | "dark" {
+    const content = meta?.content ?? "light dark";
+    if (content === "dark" || content === "light") {
+      return content;
+    }
+    return mql.matches ? "dark" : "light";
+  }
+
+  btn?.addEventListener("click", () => {
+    if (!meta) return;
+    const current = getRenderedScheme();
+    const target: "light" | "dark" = current === "dark" ? "light" : "dark";
+    const systemCurrent: "light" | "dark" = mql.matches ? "dark" : "light";
+
+    try {
+      if (target === systemCurrent) {
+        localStorage.removeItem("color-scheme");
+        meta.content = "light dark";
+      } else {
+        localStorage.setItem("color-scheme", target);
+        meta.content = target;
+      }
+    } catch {
+      meta.content = target;
+    }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "color-scheme" && meta) {
+      meta.content =
+        event.newValue === "light" || event.newValue === "dark"
+          ? event.newValue
+          : "light dark";
+    }
+  });
+</script>

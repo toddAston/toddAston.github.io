@@ -1,0 +1,15 @@
+---
+import { SITE_META } from "../lib/site.ts";
+---
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>&copy; 2026 {SITE_META.author} &middot; Built with TypeScript, Node.js &amp; zero runtime bloat.</span>
+    <div class="footer-links">
+      <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
+      <a href={SITE_META.githubProfileUrl}>GitHub</a>
+      <a href={SITE_META.linkedinUrl}>LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>

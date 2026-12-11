@@ -1,0 +1,27 @@
+{
+  "name": "todd-aston-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal engineering blog, systems case studies, and open-source/publication catalog for Todd Aston.",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/verify-build.ts",
+    "preview": "astro preview",
+    "start": "node scripts/serve-static.ts",
+    "typecheck": "astro check || tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "verify": "tsc --noEmit && node --test tests/*.test.ts && npm run build",
+    "publish:pages": "npm run verify && node scripts/sync-pages-root.ts"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}

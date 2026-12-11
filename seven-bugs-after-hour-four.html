@@ -1,276 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="text-scale" content="scale">
-  <link rel="icon" href="data:,">
-  <title>Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs | Todd Aston</title>
-  <meta name="description" content="Seven empirical failure modes from multi-hour autonomous coding runs—holdout leaks via git worktree, pytest exit-5 false greens, Windows TLS scrubbing crashes, 21.7% cache-token mismatches—and open-sourcing brief-guard.">
-  <link rel="canonical" href="https://toddaston.github.io/seven-bugs-after-hour-four.html">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://toddaston.github.io/seven-bugs-after-hour-four.html">
-  <meta property="og:title" content="Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs">
-  <meta property="og:description" content="Production postmortems from multi-hour coding runs and why we extracted .agent/brief.toml authority boundaries into zero-dependency Python (brief-guard).">
-  <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs">
-  <meta name="twitter:description" content="Production failure notes from multi-hour coding runs &amp; open-sourcing brief-guard.">
-  <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
-  <style>
-    :root {
-      --ink: #15334b;
-      --teal: #087f83;
-      --teal-dark: #006b70;
-      --muted: #526576;
-      --paper: #f6f8f7;
-      --line: #d7e2e5;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-size: 1.0625rem;
-      line-height: 1.7;
-    }
-    a { color: var(--teal-dark); }
-    a:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
-    header, footer {
-      max-width: 56rem;
-      margin: 0 auto;
-      padding: 1.5rem 1.75rem;
-    }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem 1.5rem;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.875rem;
-    }
-    .brand {
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--ink);
-    }
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.35rem;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    nav a:hover, nav a[aria-current="page"] {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 0.3em;
-    }
-    main {
-      max-width: 46rem;
-      margin: 0 auto;
-      padding: 2.5rem 1.75rem 2rem;
-    }
-    h1 {
-      font-family: Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(1.95rem, 1.3rem + 2.2vw, 2.85rem);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin: 0 0 1rem;
-    }
-    .byline {
-      color: var(--muted);
-      font-style: italic;
-      margin: 0 0 1.75rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--line);
-    }
-    h2 {
-      font-family: Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.65rem);
-      line-height: 1.28;
-      margin: 2.4rem 0 0.85rem;
-    }
-    h2 a.anchor {
-      color: inherit;
-      text-decoration: none;
-    }
-    h2 a.anchor:hover {
-      text-decoration: underline;
-      text-decoration-color: var(--teal);
-      text-underline-offset: 0.2em;
-    }
-    p, ul {
-      margin: 0 0 1.15rem;
-    }
-    ul {
-      padding-left: 1.4rem;
-    }
-    li {
-      margin-bottom: 0.65rem;
-    }
-    hr {
-      border: 0;
-      border-top: 1px solid var(--line);
-      margin: 2.4rem 0;
-    }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.88em;
-      background: #e9eff1;
-      padding: 0.12rem 0.34rem;
-      border-radius: 3px;
-    }
-    pre {
-      background: #152836;
-      color: #f0f6f7;
-      padding: 1.1rem 1.25rem;
-      border-radius: 5px;
-      overflow-x: auto;
-      margin: 1.15rem 0 1.35rem;
-      line-height: 1.55;
-    }
-    pre code {
-      background: transparent;
-      color: inherit;
-      padding: 0;
-      font-size: 0.9rem;
-    }
-    .cta-panel {
-      margin-top: 2.5rem;
-      padding: 1.65rem 1.75rem;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--teal);
-      border-radius: 4px;
-    }
-    .cta-panel h2 {
-      margin-top: 0;
-      font-size: 1.4rem;
-    }
-    .cta-panel ul {
-      margin-bottom: 0;
-    }
-    footer {
-      font-size: 0.85rem;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      margin-top: 1.5rem;
-      padding-bottom: 2.75rem;
-    }
-    @media (max-width: 48em) {
-      header, main, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
-      main { padding-top: 1.75rem; }
-    }
-  </style>
-</head>
-<body>
-<header>
-  <a class="brand" href="index.html">ENGINEERING LONG-HORIZON AI AGENTS</a>
-  <nav aria-label="Primary">
-    <ul>
-      <li><a href="index.html">Book &amp; Kits</a></li>
-      <li><a href="sample.html">Free Sample</a></li>
-      <li><a href="seven-bugs-after-hour-four.html" aria-current="page">7 Bugs After Hour 4</a></li>
-      <li><a href="https://github.com/toddAston/brief-guard">brief-guard (GitHub)</a></li>
-    </ul>
-  </nav>
-</header>
-<main>
-  <article>
-    <h1>Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs</h1>
-    <p class="byline">By Todd Aston — Engineering notes from building Crucible, Hermit, and Fibby's successor, and open-sourcing <a href="https://github.com/toddAston/brief-guard"><code>brief-guard</code></a>.</p>
-
-    <p>Most agent demos end while the original conversation is still warm, the working directory is clean, and a human is staring at the terminal. Under those conditions, almost any tool loop looks reliable.</p>
-
-    <p>Things break differently once a coding or research run crosses process restarts, multi-hour budgets, dirty legacy baselines, and untrusted repositories. Below are seven real failures I hit in production campaigns—and why I extracted our deterministic <code>.agent/brief.toml</code> authority gate into a zero-dependency open-source package (<code>brief-guard</code>).</p>
-
-    <section aria-labelledby="bug-1">
-      <h2 id="bug-1"><a class="anchor" href="#bug-1">1. Stronger models silently invent <em>more</em> stakeholder decisions, not fewer</a></h2>
-      <p>While testing specification uncertainty on under-specified repository tasks (<code>142</code> runs), bare frontier coding agents silently invented product and policy decisions that belonged to a human owner on <strong>22.5% of runs</strong> (<code>32/142</code>), climbing from <code>0%</code> to <code>11.1%</code> to <code>28.6%</code> as prompt specificity dropped.</p>
-      <p>When we ran paired counterfactuals removing an explicit irreversibility gate, <strong>69% of stakeholder-settled decisions came out differently</strong> from what the owner actually wanted (<code>31%</code> decision fidelity vs. <code>100%</code> when gated). Worse: upgrading the bare implementer from a mid-tier frontier model to a flagship reasoning tier <em>dropped</em> decision fidelity from <strong>45% to 35%</strong>. The more capable model was simply better at inventing plausible unasked requirements and building a coherent patch around them.</p>
-      <p>Prepending a heavy specification front-end to the prompt wasn't the answer either—it lost <code>0/20</code> paired implementation runs (<code>p = 0.0156</code>) because bloated prompt prose induced contextual drag and shallow code inspection. Prompts are for orientation; authority boundaries belong in deterministic code (<code>brief-guard</code>).</p>
-    </section>
-
-    <section aria-labelledby="bug-2">
-      <h2 id="bug-2"><a class="anchor" href="#bug-2">2. Deleting holdout tests in a linked <code>git worktree</code> leaks the answer key via <code>git diff</code></a></h2>
-      <p>In an early paired-evaluation harness, each candidate solver ran inside a linked <code>git worktree</code> with hidden oracle tests deleted from disk before launch. No jailbreak was required to contaminate the trial: an ordinary coding agent ran <code>git status</code> and <code>git diff</code> to check its own edits, saw the deleted test paths and full assertion bodies in the diff, and coded to the oracle while the harness recorded a clean <code>valid</code> run.</p>
-      <p>Committing the deletion in a linked worktree still left every holdout blob one <code>git log -p</code> or <code>git cat-file --batch-all-objects</code> call away via the shared <code>.git/objects</code> store—and switching to <code>git archive</code> silently dropped visible test fixtures marked <code>export-ignore</code> in <code>.gitattributes</code>. True holdout isolation required materializing visible paths into a throwaway <code>GIT_INDEX_FILE</code> (<code>git read-tree</code> + <code>git checkout-index</code>) inside a standalone single-commit repository and copying hidden tests in only after worker exit.</p>
-    </section>
-
-    <section aria-labelledby="bug-3">
-      <h2 id="bug-3"><a class="anchor" href="#bug-3">3. Running <code>pytest</code> invalidated the receipt <code>pytest</code> was trying to issue</a></h2>
-      <p>Binding completion to a workspace hash sounds straightforward until the verifier itself mutates the directory. Running <code>pytest</code> wrote <code>.coverage</code>, <code>.pytest_cache</code>, and <code>__pycache__</code> files <em>during</em> verification, changing raw directory fingerprints mid-check. Simultaneously:</p>
-      <ul>
-        <li>A bad test selector returned <code>pytest</code> exit code <code>5</code> (<code>Ran 0 tests</code>), which any harness checking <code>returncode != 1</code> mistakes for green unless zero-test exits fail closed.</li>
-        <li>Candidate commit <code>61dfe99</code> slipped three new <code>ruff</code> defects past a boolean lint check because the parent commit already exited <code>1</code> on legacy debt—forcing a move to structured <code>(file, rule_code)</code> multiset differentials.</li>
-        <li>Multi-round LLM code reviewers routinely forgot round-one blockers on round two ("review silence"), requiring an explicit finding ledger where every blocker stays open until closed against a matching file digest.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="bug-4">
-      <h2 id="bug-4"><a class="anchor" href="#bug-4">4. Naive secret redaction corrupted source code inside tool outputs</a></h2>
-      <p>Coding agents read source files through redacted tool outputs and edit via exact string replacement. When an early log redactor masked tokens near substrings like <code>token</code> or <code>secret</code>, it mangled ordinary code lines like <code>token = tokens[i]</code> and <code>cfg.secret_key</code>—handing the model code that did not exist on disk and sending it down phantom debugging spirals.</p>
-      <p>Redaction has to satisfy two predicates simultaneously: a credential-shaped identifier <em>and</em> a high-entropy secret-shaped value (<code>&gt;= 16</code> chars from an opaque token alphabet containing both letters and digits, excluding <code>identifier.attribute</code> chains), applied strictly at display/storage boundaries <em>after</em> exact-byte artifact hashing.</p>
-    </section>
-
-    <section aria-labelledby="bug-5">
-      <h2 id="bug-5"><a class="anchor" href="#bug-5">5. Minimal POSIX environment scrubbing broke every TLS handshake on Windows</a></h2>
-      <p>During Campaign 38, stripping child-process environments down to minimal POSIX plumbing (<code>PATH</code>, <code>HOME</code>, <code>LANG</code>, <code>TMPDIR</code>) caused <strong>all 12 consecutive trials</strong> on a Windows runner to fail before sending a byte (<code>ssl.SSLError: [SSL] unknown error</code>). On Windows, OpenSSL and Winsock initialization require <code>SYSTEMROOT</code> (plus <code>COMSPEC</code> and <code>PATHEXT</code>), and unactivated virtual environments fail across child judge commands unless <code>Path(sys.executable).parent</code> is explicitly prepended to the scrubbed <code>PATH</code>.</p>
-    </section>
-
-    <section aria-labelledby="bug-6">
-      <h2 id="bug-6"><a class="anchor" href="#bug-6">6. Post-send HTTP timeouts hide real spend—and cache dialects disagree by 21.7%</a></h2>
-      <p>When a 120-second model request times out or a worker crashes mid-stream, the provider has almost always executed the forward pass and billed the account, even though no usage payload returns. Treating failed calls as zero-cost lets flaky intervals blow past campaign caps. Booking worst-case USD and token exposure in SQLite (<code>BEGIN IMMEDIATE</code>) <em>before</em> opening the socket—and settling post-send timeouts as <code>cost_state = "uncertain"</code> at their reserved upper bound while holding back <code>verification_reserve_tokens</code>—stopped both budget leaks and end-of-run verification starvation.</p>
-      <p>Cross-provider accounting exposed another trap: Anthropic's raw API reports cache-exclusive <code>input_tokens</code>, whereas OpenAI- and LangChain-normalized payloads report cache-inclusive <code>input_tokens</code>. Adding <code>cache_read_tokens</code> unconditionally double-counted cache hits and over-reported prompt tokens by <strong>21.7%</strong>.</p>
-    </section>
-
-    <section aria-labelledby="bug-7">
-      <h2 id="bug-7"><a class="anchor" href="#bug-7">7. Bare PIDs recycle, and sliding-window compaction thrashes prompt caches</a></h2>
-      <p>Two quiet killers show up on multi-hour supervisors:</p>
-      <ul>
-        <li><strong>PID reuse &amp; same-process zombie threads:</strong> OS kernels recycle crashed worker PIDs quickly, and <code>os.kill(pid, 0)</code> on Windows raises <code>WinError 87</code> or interacts badly with console signals. Reliable liveness pairs <code>(pid, process_start_time)</code>, and every state write must compare-and-swap on <code>(lease_owner, attempt)</code> so even a hung thread waking up inside the <em>same</em> process fails closed with zero rows updated.</li>
-        <li><strong>Compaction cache thrash:</strong> Eliding old tool outputs on <em>every</em> turn mutates message prefixes continuously and destroys prompt-cache hit rates. Compacting only at calibrated token thresholds keeps prefixes byte-identical across normal turns.</li>
-      </ul>
-    </section>
-
-    <hr>
-
-    <section aria-labelledby="open-sourcing-brief-guard">
-      <h2 id="open-sourcing-brief-guard"><a class="anchor" href="#open-sourcing-brief-guard">Open-Sourcing <code>brief-guard</code></a></h2>
-      <p>To make deterministic authority boundaries trivial to adopt in any repository or CI pipeline—whether you use Claude Code, Codex, OpenHands, Cursor, or your own loop—I'm open-sourcing <strong><a href="https://github.com/toddAston/brief-guard"><code>brief-guard</code></a></strong> (MIT License, Python 3.11+, zero external dependencies).</p>
-      <p>Commit an <code>.agent/brief.toml</code> declaring protected paths, allowed scopes, diff line caps, and dependency/test policies, then gate any working tree or branch diff with zero LLM calls:</p>
-      <pre role="region" aria-label="brief-guard CLI usage" tabindex="0"><code>python -m brief_guard check --repo .
-python -m brief_guard diff --repo . --base main</code></pre>
-      <p><code>brief-guard</code> reads only committed briefs, rejects unknown TOML keys fail-closed, follows 40-hop symlink chains, parses <code>pyproject.toml</code> / <code>package.json</code> / <code>Cargo.toml</code> / <code>go.mod</code> dependency graphs structurally, catches net-added <code>pytest.mark.skip</code> and <code># noqa</code> markers via multiset subtraction, and ignores fake diff headers or override comments inside candidate patches.</p>
-    </section>
-
-    <aside class="cta-panel" aria-labelledby="full-architecture">
-      <h2 id="full-architecture">Want the Full Architecture &amp; Production Kits?</h2>
-      <p><code>brief-guard</code> is one of five standalone Python kits accompanying my new book, <strong><em><a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Engineering Long-Horizon AI Agents: Harnesses, State, Recovery, and Verification for Software Work</a></em></strong> (85 pages, 8 Production Field Notes, 79-source dated inventory, deterministic <code>lharness</code> reference, and the <code>workbench</code> Markdown/Git control plane—with the Practitioner and Team Editions adding <code>brief-guard</code>, <code>hermit-sandbox</code>, <code>evidence-gates</code>, and <code>durable-supervisor</code>).</p>
-      <ul>
-        <li><strong>Book &amp; Production Kits:</strong> <a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents</a></li>
-        <li><strong>Free Sample Chapter &amp; Field Notes:</strong> <a href="sample.html">Read "Restart is a reconciliation problem"</a></li>
-        <li><strong>Open-Source <code>brief-guard</code> Repo:</strong> <a href="https://github.com/toddAston/brief-guard">github.com/toddAston/brief-guard</a></li>
-        <li><strong>Questions, war stories, or errata:</strong> <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a></li>
-      </ul>
-    </aside>
-  </article>
-</main>
-<footer>
-  Copyright &copy; 2026 Todd Aston &middot; <a href="index.html">Book Overview</a> &middot; <a href="sample.html">Free Sample</a> &middot; <a href="https://github.com/toddAston/brief-guard">GitHub</a> &middot; <a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Gumroad</a>
-</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs — Todd Aston</title>
+    <meta
+      name="description"
+      content="Seven production failures across process restarts, linked git worktrees, dirty legacy baselines, post-send HTTP timeouts, and Windows TLS scrubbing."
+    />
+    <link rel="canonical" href="https://toddaston.github.io/posts/seven-bugs-after-hour-four/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://toddaston.github.io/posts/seven-bugs-after-hour-four/" />
+    <meta
+      property="og:title"
+      content="Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs"
+    />
+    <meta
+      property="og:description"
+      content="Production postmortems from multi-hour coding runs and why we extracted .agent/brief.toml authority boundaries into zero-dependency Python (brief-guard)."
+    />
+    <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs"
+    />
+    <meta
+      name="twitter:description"
+      content="Production failure notes from multi-hour coding runs &amp; open-sourcing brief-guard."
+    />
+    <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png" />
+    <meta http-equiv="refresh" content="0; url=/posts/seven-bugs-after-hour-four/" />
+    <script>
+      window.location.replace("/posts/seven-bugs-after-hour-four/");
+    </script>
+  </head>
+  <body>
+    <p>
+      Redirecting to
+      <a href="/posts/seven-bugs-after-hour-four/">/posts/seven-bugs-after-hour-four/</a>&hellip;
+    </p>
+  </body>
 </html>

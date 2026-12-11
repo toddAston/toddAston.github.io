@@ -1,0 +1,240 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PRODUCTION_KITS } from "../../lib/work-data.ts";
+import { SITE_META } from "../../lib/site.ts";
+---
+
+<BaseLayout
+  title="Books & Open-Source Code"
+  description="Open-source zero-dependency Python tooling (brief-guard) and the 85-page technical monograph Engineering Long-Horizon AI Agents, including a full chapter excerpt."
+  canonicalPath="/books/"
+>
+  <header class="notebook-intro">
+    <p class="section-eyebrow">Code &amp; Monograph</p>
+    <h1>Open-Source Tooling &amp; Technical Monograph</h1>
+    <p class="post-summary" style="margin-block-end: 0;">
+      Standalone zero-dependency Python packages and architecture documentation extracted from
+      running autonomous software harnesses across restarts, budgets, and untrusted diffs.
+    </p>
+  </header>
+
+  <section aria-labelledby="oss-heading">
+    <p class="section-eyebrow">MIT Open Source &middot; Python 3.11+ &middot; Zero Dependencies</p>
+    <h2 id="oss-heading" style="margin-block-start: 0.3rem;">
+      <code>brief-guard</code> (<code>v1.0.0</code>)
+    </h2>
+    <p style="max-inline-size: 48rem;">
+      In 142 under-specified repository runs, bare coding agents silently invented product and
+      policy decisions on 22.5% of runs—and upgrading to a stronger reasoning model lowered
+      stakeholder decision fidelity from 45% to 35% when boundaries lived only in prompt text.
+      <code>brief-guard</code> moves repository authority out of prompt prose into a committed
+      <code>.agent/brief.toml</code> contract enforced with zero LLM calls.
+    </p>
+
+    <pre class="astro-code" tabindex="0"><code>python -m brief_guard check --repo .
+python -m brief_guard diff --repo . --base main</code></pre>
+
+    <ul class="compact-list" style="max-inline-size: 48rem;">
+      <li>
+        <strong>Fail-closed TOML brief validation:</strong> Reads only committed
+        <code>.agent/brief.toml</code> policies and rejects unknown keys or patch-embedded overrides.
+      </li>
+      <li>
+        <strong>40-hop symlink &amp; path containment:</strong> Resolves multi-hop relative symlink
+        chains before checking protected paths and allowed edit scopes.
+      </li>
+      <li>
+        <strong>Structural manifest diffing:</strong> Parses <code>pyproject.toml</code>,
+        <code>package.json</code>, <code>Cargo.toml</code>, and <code>go.mod</code> dependency
+        changes structurally rather than via brittle line regexes.
+      </li>
+      <li>
+        <strong>Multiset check-integrity guard:</strong> Detects net-added
+        <code>pytest.mark.skip</code>, <code>xfail</code>, and <code># noqa</code> suppressions.
+      </li>
+    </ul>
+    <p class="mono" style="font-size: 0.83rem;">
+      Repository &amp; tests: <a href={SITE_META.briefGuardRepoUrl}>github.com/toddAston/brief-guard</a>
+    </p>
+  </section>
+
+  <hr style="border: 0; border-block-start: 1px solid var(--line); margin-block: 2.5rem;" />
+
+  <section aria-labelledby="monograph-heading">
+    <div class="book-layout">
+      <div>
+        <p class="section-eyebrow">Technical Monograph &middot; First Edition 1.0.0 &middot; 85 Pages</p>
+        <h2 id="monograph-heading" style="margin-block-start: 0.3rem;">
+          Engineering Long-Horizon AI Agents
+        </h2>
+        <p class="case-subtitle">
+          Harnesses, State, Recovery, and Verification for Software Work
+        </p>
+        <p>
+          A systems manual for engineers building software agents that have to account for their
+          work after the original conversation moves on. Covers durable task contracts, context
+          compaction without prompt-cache thrash, lease-fenced crash reconciliation, evidence-bound
+          verification, rootless container containment, and uncertain-spend budget ledgers.
+        </p>
+        <p>
+          Grounded in a dated 79-source primary inventory (including pinned comparisons across
+          OpenHands Software Agent SDK, Microsoft Agent Framework Python, OpenAI Agents SDK, and
+          LangGraph), eight Production Field Notes, vector schematics, the deterministic
+          <code>lharness</code> reference, and five standalone MIT Python packages.
+        </p>
+        <p class="mono" style="font-size: 0.83rem;">
+          <a href="#excerpt">Read inline chapter excerpt below &darr;</a>
+          <span> &middot; </span>
+          <a href={SITE_META.gumroadBookUrl}>Editions &amp; companion archives on Gumroad &rarr;</a>
+        </p>
+      </div>
+
+      <aside class="monograph-spine" aria-label="Monograph metadata">
+        <small>VOLUME 01 &middot; 1.0.0</small>
+        <h3>Engineering Long-Horizon AI Agents</h3>
+        <div class="rule"></div>
+        <p style="margin-block-end: 0.85rem; color: #dbe9eb;">
+          10 chapters, 8 Production Field Notes, 4 operating worksheets, 79 dated primary sources.
+        </p>
+        <small>Todd Aston &middot; Dec 2026</small>
+      </aside>
+    </div>
+
+    <h3 id="kits-table-caption">Companion Python Packages (Stdlib-Only, MIT Licensed)</h3>
+    <div tabindex="0" role="region" aria-labelledby="kits-table-caption" class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Package</th>
+            <th scope="col">Suite</th>
+            <th scope="col">Availability</th>
+            <th scope="col">Failure Mode Addressed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            PRODUCTION_KITS.map((kit) => (
+              <tr>
+                <th scope="row">
+                  <code>{kit.code}</code>
+                </th>
+                <td class="mono" style="white-space: nowrap;">{kit.tests}</td>
+                <td>{kit.availability}</td>
+                <td>{kit.problemSolved}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr style="border: 0; border-block-start: 1px solid var(--line); margin-block: 2.5rem;" />
+
+  <section id="excerpt" class="article-wrap prose" aria-labelledby="excerpt-heading">
+    <p class="section-eyebrow">Full Excerpt from Chapter 5</p>
+    <h2 id="excerpt-heading" style="margin-block-start: 0.3rem;">
+      Restart Is a Reconciliation Problem
+    </h2>
+
+    <p>
+      Imagine that a worker repairs a file, then crashes before its controller records the result.
+      The durable run still says &ldquo;working.&rdquo; The edit is already on disk. Starting
+      another attempt immediately could repeat a change that has already succeeded. Recovery needs
+      to establish what happened before deciding what to do next.
+    </p>
+
+    <h3>Check the workspace first</h3>
+    <p>
+      Follow an attempt through its important boundaries: charge the attempt, dispatch the worker,
+      produce an effect, receive the result, verify the artifacts, and record completion. A stop at
+      each boundary leaves a different observation for the next controller.
+    </p>
+    <p>
+      The difficult gap lies between an effect and its durable acknowledgement. SQLite can commit
+      the controller&rsquo;s state update atomically under its documented assumptions. An
+      independent repository edit or service request remains outside that transaction. For a
+      controlled local repair, use this recovery sequence:
+    </p>
+    <ol>
+      <li>Read the saved task contract and retained attempt budget.</li>
+      <li>Establish that earlier actors can no longer modify the workspace.</li>
+      <li>Inspect current artifacts and run the independently controlled acceptance checks.</li>
+      <li>If acceptance passes, record which artifacts and verifier environment were checked.</li>
+      <li>
+        If acceptance rejects the candidate and the retained budget permits another attempt, choose
+        only operations whose effects and replay behavior are understood.
+      </li>
+      <li>
+        If the check cannot produce a trustworthy verdict, repair or escalate the checking problem
+        before ordering more worker edits.
+      </li>
+    </ol>
+
+    <aside class="field-note-callout">
+      <span class="field-note-eyebrow">Production Field Note</span>
+      <span class="field-note-title">
+        Accounting for post-send timeouts without losing real provider spend
+      </span>
+      <p style="margin-block-end: 0.65rem;">
+        When an LLM HTTP request times out at 120 seconds or a worker dies mid-stream, the provider
+        has usually already executed the forward pass and billed the account—yet no usage payload
+        ever arrives. Early iterations that treated failed requests as zero-cost allowed flaky
+        network intervals to silently overspend campaign caps, while runs that spent their entire
+        token pool exploring left zero budget for the final test gate.
+      </p>
+      <p style="margin-block-end: 0;">
+        Crucible&rsquo;s budget ledger resolved both by booking worst-case USD and token exposure
+        inside <code>BEGIN IMMEDIATE</code> <em>before</em> opening the socket, holding back an
+        explicit <code>verification_reserve_tokens</code> slice that exploration turns cannot
+        consume, and settling post-send timeouts as <code>cost_state = "uncertain"</code> at their
+        reserved upper bound rather than releasing them. Normalizing multi-provider usage reports
+        also exposed a <code>21.7%</code> prompt-token overcount caused by adding
+        <code>cache_read_tokens</code> onto OpenAI-dialect <code>input_tokens</code> (which already
+        include cache reads) the way Anthropic-dialect <code>input_tokens</code> (which exclude
+        them) require.
+      </p>
+    </aside>
+
+    <h3>Keep completion tied to current artifacts</h3>
+    <p>
+      Let the worker&rsquo;s success message request verification, and give the acceptance
+      procedure sole authority over the completion decision. After an interruption, the controller
+      can recognize an already accepted artifact and record completion without dispatching another
+      worker attempt. Charges persisted before dispatch remain spent across restarts.
+    </p>
+
+    <aside class="field-note-callout">
+      <span class="field-note-eyebrow">Production Field Note</span>
+      <span class="field-note-title">
+        Self-invalidating receipts, the red-baseline lint slip, and reviewer amnesia
+      </span>
+      <p style="margin-block-end: 0.65rem;">
+        Binding completion to workspace hashes exposed four subtle failure modes once real
+        repositories met automated gates. First, running <code>pytest</code> wrote
+        <code>.coverage</code>, <code>.pytest_cache</code>, and <code>__pycache__</code> files
+        <em>during</em> verification, mutating raw directory hashes and invalidating the receipt the
+        check was trying to issue until incidental tool artifacts were filtered from the canonical
+        Git tree digest. Second, a misconfigured test selector exited with <code>pytest</code> code
+        <code>5</code> (<code>Ran 0 tests</code>); harnesses checking only
+        <code>returncode != 1</code> risk treating an empty run as green unless zero-check exits
+        fail closed.
+      </p>
+      <p style="margin-block-end: 0;">
+        Third, candidate commit <code>61dfe99</code> slipped three new <code>ruff</code> defects
+        past a boolean lint check because the parent repository already exited <code>1</code> on
+        legacy debt—forcing a switch to structured <code>(file, rule_code)</code> multiset
+        differentials. Fourth, multi-round LLM code reviewers routinely forgot round-one blockers
+        on round two (&ldquo;review silence&rdquo;), requiring an explicit finding ledger where
+        every raised issue stays open until closed against a matching file digest.
+      </p>
+    </aside>
+
+    <p class="mono" style="font-size: 0.83rem;">
+      Complete monograph &amp; companion ZIP archives:
+      <a href={SITE_META.gumroadBookUrl}>toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents</a>
+      &middot; Open-source <code>brief-guard</code>:
+      <a href={SITE_META.briefGuardRepoUrl}>github.com/toddAston/brief-guard</a>
+    </p>
+  </section>
+</BaseLayout>

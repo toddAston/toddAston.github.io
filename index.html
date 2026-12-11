@@ -1,375 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="text-scale" content="scale">
-  <link rel="icon" href="data:,">
-  <title>Engineering Long-Horizon AI Agents — Volume 01 | Todd Aston</title>
-  <meta name="description" content="An 85-page technical book and five zero-dependency Python production kits for durable progress, crash recovery, containment, and verification in long-running software agents.">
-  <link rel="canonical" href="https://toddaston.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://toddaston.github.io/">
-  <meta property="og:title" content="Engineering Long-Horizon AI Agents — Harnesses, State, Recovery, and Verification">
-  <meta property="og:description" content="85-page technical book, 8 real Production Field Notes from multi-hour coding runs, and 5 zero-dependency MIT Python kits by Todd Aston.">
-  <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Engineering Long-Horizon AI Agents — Volume 01">
-  <meta name="twitter:description" content="Harnesses, State, Recovery, and Verification for Software Work. 85 pages + 5 zero-dependency MIT Python kits.">
-  <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
-  <style>
-    :root {
-      --ink: #15334b;
-      --teal: #087f83;
-      --teal-dark: #006b70;
-      --muted: #526576;
-      --paper: #f6f8f7;
-      --line: #d7e2e5;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-size: 1.0625rem;
-      line-height: 1.65;
-    }
-    a { color: var(--teal-dark); }
-    a:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
-    header, main, footer {
-      max-width: 73.75rem;
-      margin: 0 auto;
-      padding: 1.5rem 2.25rem;
-    }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem 1.5rem;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.875rem;
-    }
-    .brand {
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--ink);
-    }
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.35rem;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    nav a:hover, nav a[aria-current="page"] {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 0.3em;
-    }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 3.75rem;
-      padding: 3.25rem 0 2.75rem;
-      align-items: center;
-    }
-    .eyebrow {
-      color: var(--teal);
-      font-size: 0.8125rem;
-      letter-spacing: 0.15em;
-      font-weight: 750;
-      margin: 0;
-    }
-    h1 {
-      font-family: Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(2.25rem, 1.35rem + 3.1vw, 4.1rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin: 1.15rem 0;
-    }
-    h2 {
-      font-family: Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(1.6rem, 1.25rem + 1vw, 2rem);
-      line-height: 1.2;
-      margin: 0 0 1.25rem;
-    }
-    h3 {
-      font-size: 1.1875rem;
-      margin-top: 0;
-      line-height: 1.35;
-    }
-    .dek {
-      font-size: 1.35rem;
-      line-height: 1.48;
-      color: #3b5366;
-      margin: 0.75rem 0;
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
-    .button {
-      display: inline-block;
-      background: var(--teal);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.8rem 1.35rem;
-      border-radius: 4px;
-      font-weight: 650;
-      border: 1px solid var(--teal);
-    }
-    .button:hover { background: var(--teal-dark); }
-    .button.ghost {
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-    .button.ghost:hover { border-color: var(--teal); }
-    .postmortem-callout {
-      margin-top: 1.25rem;
-      padding: 0.85rem 1.1rem;
-      background: #fff;
-      border-left: 4px solid var(--teal);
-      border-top: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      border-radius: 0 4px 4px 0;
-      font-size: 0.95rem;
-    }
-    .cover {
-      background: var(--ink);
-      color: #fff;
-      padding: 2.5rem 1.875rem;
-      border-radius: 6px;
-      box-shadow: 14px 18px 0 #d9e6e6;
-      min-height: 26rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .cover h2 {
-      font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.2rem);
-      color: #fff;
-    }
-    .cover small { color: #c3e1e2; }
-    .cover .rule {
-      width: 3.75rem;
-      height: 4px;
-      background: #59c4c0;
-      margin: 1.5rem 0;
-    }
-    .section {
-      padding: 2.75rem 0;
-      border-top: 1px solid var(--line);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
-      gap: 1.75rem;
-    }
-    .grid article {
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .grid article.featured {
-      border: 2px solid var(--teal);
-      box-shadow: 0 8px 24px rgba(8, 127, 131, 0.08);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 750;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 0.5rem;
-    }
-    .grid p { color: var(--muted); }
-    .contents {
-      columns: 2;
-      column-gap: 3.5rem;
-      padding-left: 1.5rem;
-    }
-    .contents li {
-      padding: 0.45rem 0 0.45rem 0.5rem;
-      break-inside: avoid;
-    }
-    .price {
-      font-family: Georgia, serif;
-      font-weight: 700;
-      font-size: 2.5rem;
-      line-height: 1.1;
-      margin: 0.6rem 0 0.9rem;
-      color: var(--ink) !important;
-    }
-    .fine {
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.9em;
-      background: #eef3f4;
-      padding: 0.12rem 0.32rem;
-      border-radius: 3px;
-    }
-    footer {
-      font-size: 0.85rem;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      margin-top: 1.875rem;
-      padding-bottom: 2.875rem;
-    }
-    @media (max-width: 54em) {
-      header, main, footer { padding-left: 1.35rem; padding-right: 1.35rem; }
-      .hero { grid-template-columns: 1fr; gap: 2.2rem; padding-top: 2rem; }
-      .cover { min-height: 20rem; }
-      .contents { columns: 1; }
-      .dek { font-size: 1.2rem; }
-    }
-  </style>
-</head>
-<body>
-<header>
-  <a class="brand" href="index.html">VOLUME 01 / ENGINEERING PUBLICATION</a>
-  <nav aria-label="Primary">
-    <ul>
-      <li><a href="index.html" aria-current="page">Book &amp; Kits</a></li>
-      <li><a href="sample.html">Free Sample</a></li>
-      <li><a href="seven-bugs-after-hour-four.html">7 Bugs After Hour 4</a></li>
-      <li><a href="https://github.com/toddAston/brief-guard">brief-guard (GitHub)</a></li>
-    </ul>
-  </nav>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="data:,">
+    <title>Todd Aston — Engineering Notes &amp; Systems</title>
+    <meta name="description" content="Engineering notes, production postmortems, and architecture case studies on long-horizon coding agents, zero-trust sandboxing, and crash-safe PostgreSQL &#38; POSIX systems by Todd Aston.">
+    <meta name="author" content="Todd Aston">
+    <link rel="canonical" href="https://toddaston.github.io/">
+    <link rel="alternate" type="application/rss+xml" title="Todd Aston — Engineering Notes RSS" href="/rss.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Todd Aston — Engineering Notes &#38; Systems">
+    <meta property="og:description" content="Engineering notes, production postmortems, and architecture case studies on long-horizon coding agents, zero-trust sandboxing, and crash-safe PostgreSQL &#38; POSIX systems by Todd Aston.">
+    <meta property="og:url" content="https://toddaston.github.io/">
+    <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Todd Aston — Engineering Notes &#38; Systems">
+    <meta name="twitter:description" content="Engineering notes, production postmortems, and architecture case studies on long-horizon coding agents, zero-trust sandboxing, and crash-safe PostgreSQL &#38; POSIX systems by Todd Aston.">
+    <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+  <link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand-group">
+      <a class="brand-name" href="/">Todd Aston</a>
+      <span class="brand-role">Systems &amp; Autonomous Agent Infrastructure</span>
+    </div>
+
+    <div class="nav-row">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+                <a href="/" aria-current="page">
+                  Writing
+                </a>
+              </li><li>
+                <a href="/work/">
+                  Work
+                </a>
+              </li><li>
+                <a href="/books/">
+                  Books &amp; Code
+                </a>
+              </li><li>
+                <a href="/about/">
+                  About
+                </a>
+              </li>
+        </ul>
+      </nav>
+
+      <div class="util-links">
+        <a class="rss-link" href="/rss.xml" aria-label="RSS Feed">RSS</a>
+        <button class="theme-toggle" type="button" id="theme-toggle">
+          <span class="theme-label-dark">Dark</span>
+          <span class="theme-label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
 </header>
-<main>
-  <section class="hero" aria-labelledby="title">
-    <div>
-      <p class="eyebrow">DURABLE PROGRESS · RECOVERY · VERIFICATION</p>
-      <h1 id="title">Engineering Long-Horizon AI Agents</h1>
-      <p class="dek">Harnesses, State, Recovery, and Verification for Software Work</p>
-      <p><strong>By Todd Aston</strong> · <span class="fine">First Edition 1.0.0 · 85 pages + 5 MIT Python kits</span></p>
-      <p>Design an agent that can account for its work after the conversation moves on. Grounded in 79 dated primary sources, eight real Production Field Notes from multi-hour autonomous coding runs, original vector architecture diagrams, and zero-dependency MIT-licensed Python packages.</p>
-      <div class="cta-row">
-        <a class="button" href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Get the book &amp; kits on Gumroad</a>
-        <a class="button ghost" href="sample.html">Read the free sample &amp; Field Notes</a>
-      </div>
-      <div class="postmortem-callout">
-        <strong>Field Postmortem:</strong> <a href="seven-bugs-after-hour-four.html">Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs</a> — empirical failure notes &amp; why we open-sourced <a href="https://github.com/toddAston/brief-guard"><code>brief-guard</code></a>.
+
+<script type="module">const o=document.getElementById("theme-toggle"),t=document.querySelector('meta[name="color-scheme"]'),c=window.matchMedia("(prefers-color-scheme: dark)");function a(){const e=t?.content??"light dark";return e==="dark"||e==="light"?e:c.matches?"dark":"light"}o?.addEventListener("click",()=>{if(!t)return;const r=a()==="dark"?"light":"dark",n=c.matches?"dark":"light";try{r===n?(localStorage.removeItem("color-scheme"),t.content="light dark"):(localStorage.setItem("color-scheme",r),t.content=r)}catch{t.content=r}});window.addEventListener("storage",e=>{e.key==="color-scheme"&&t&&(t.content=e.newValue==="light"||e.newValue==="dark"?e.newValue:"light dark")});</script>
+    <main id="main-content" class="shell">
+      
+  <section class="notebook-intro" aria-label="Introduction">
+    <p>I design and test long-running autonomous software harnesses, zero-trust container sandboxes, and crash-safe PostgreSQL &amp; POSIX state machines. This site is my working engineering log—mostly empirical benchmarks, negative results, and what actually breaks after hour four.</p>
+    <div class="notebook-meta">
+      <span>Focus: Agent Harnesses &middot; Zero-Trust Sandboxes &middot; PostgreSQL &amp; POSIX Recovery</span>
+      <span>&middot;</span>
+      <a href="https://github.com/toddAston">GitHub</a>
+      <a href="/rss.xml">RSS Feed</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="writing-heading">
+    <div class="section-bar">
+      <h1 id="writing-heading" class="section-eyebrow">
+        Engineering Log &amp; Production Scars (6)
+      </h1>
+      <div class="filter-pills" role="toolbar" aria-label="Filter posts by engineering topic">
+        <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">
+          All (6)
+        </button>
+        <button class="filter-pill" type="button" data-filter="Harness Architecture" aria-pressed="false">
+              Harness Architecture
+            </button><button class="filter-pill" type="button" data-filter="Multi-Agent &#38; Specs" aria-pressed="false">
+              Multi-Agent &amp; Specs
+            </button><button class="filter-pill" type="button" data-filter="Benchmarks &#38; Cost Cliffs" aria-pressed="false">
+              Benchmarks &amp; Cost Cliffs
+            </button><button class="filter-pill" type="button" data-filter="Postgres, POSIX &#38; State" aria-pressed="false">
+              Postgres, POSIX &amp; State
+            </button>
       </div>
     </div>
-    <aside class="cover" aria-label="Publication cover preview">
-      <small>VOLUME 01 · FIRST EDITION</small>
+
+    <ul class="post-list" id="post-list">
+      <li class="post-item" data-pillar="Harness Architecture">
+  <div class="post-meta-line">
+    <time datetime="2026-12-10">Dec 10, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Harness Architecture</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Long-form Essay &middot; 6 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/seven-bugs-after-hour-four/">Seven Bugs You Only Hit After Hour Four of Autonomous Coding Runs</a>
+  </h2>
+  <p class="post-summary">Seven production failures across process restarts, linked git worktrees, dirty legacy baselines, post-send HTTP timeouts, and Windows TLS scrubbing, and why authority boundaries belong in deterministic code.</p>
+  <div class="metric-strip">
+    <span>Result: 22.5% silent scope invention (142 runs); 0-for-20 spec drag (p = 0.0156); 21.7% cache-token overcount</span>
+  </div>
+</li><li class="post-item" data-pillar="Multi-Agent &#38; Specs">
+  <div class="post-meta-line">
+    <time datetime="2026-12-09">Dec 9, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Long-form Essay &middot; 4 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/paralysis-by-specification/">Paralysis by Specification: Testing 5 Classic Requirements Formats on Identical Coding Agents, and Why Combining All 5 Tied for Dead Last</a>
+  </h2>
+  <p class="post-summary">A blinded 6-arm experiment comparing EARS, BDD, Design by Contract, arc42, ISO 29148, and all five specifications combined (8,945 words) across 9 stored-state boundary fixtures.</p>
+  <div class="metric-strip">
+    <span>Result: BDD passed 9/9 (16.29m); DbC fastest at 7.18m (7/9); All five combined tied dead last at 5/9 (2.38M tokens)</span>
+  </div>
+</li><li class="post-item" data-pillar="Benchmarks &#38; Cost Cliffs">
+  <div class="post-meta-line">
+    <time datetime="2026-12-08">Dec 8, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Benchmarks &amp; Cost Cliffs</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Long-form Essay &middot; 4 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/two-expensive-agent-tools-that-lost-to-grep/">Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge Tree-Sitter Graph and a 54-Run Paired RAG A/B</a>
+  </h2>
+  <p class="post-summary">Why our 127,059-symbol / 711,101-edge static AST call-graph index and our semantic vector-search tool both lost paid paired A/B evaluations to plain lexical search on ordinary repositories.</p>
+  <div class="metric-strip">
+    <span>Result: 711,101 AST edges lost 0-2 to grep ($3.98/$4.00 cap burned); 54-run RAG A/B p = 0.12 with +8% token tax</span>
+  </div>
+</li><li class="post-item" data-pillar="Postgres, POSIX &#38; State">
+  <div class="post-meta-line">
+    <time datetime="2026-12-06">Dec 6, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Postgres, POSIX &amp; State</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Field Note &middot; 2 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/postgres-where-short-circuit-99-seconds/">288 Lines of Mocked Unit Tests Passed. 99 Seconds Later, Real PostgreSQL 17 Blew Up on WHERE.</a>
+  </h2>
+  <p class="post-summary">Why SQL WHERE ... AND does not short-circuit left-to-right, why has_sequence_privilege() raises a fatal error on ordinary tables, and why mocked database cursor tests miss planner behavior.</p>
+  <div class="metric-strip">
+    <span>Result: 288 lines of green mocked unit tests -&gt; live PostgreSQL 17 planner crash in 99 seconds</span>
+  </div>
+</li><li class="post-item" data-pillar="Multi-Agent &#38; Specs">
+  <div class="post-meta-line">
+    <time datetime="2026-12-04">Dec 4, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Field Note &middot; 2 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/epistemic-paralysis-10-llms-2-plus-2/">Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0</a>
+  </h2>
+  <p class="post-summary">When one agent role is rewarded for inventing alternative explanations and a downstream synthesizer is told to decline unsupported claims, speculative caveats mutate into counterevidence.</p>
+  <div class="metric-strip">
+    <span>Result: 10 frontier LLM calls, $0.0165, 28 API requests, 0 AWS tasks launched on a 1-character bug</span>
+  </div>
+</li><li class="post-item" data-pillar="Multi-Agent &#38; Specs">
+  <div class="post-meta-line">
+    <time datetime="2026-12-02">Dec 2, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Field Note &middot; 2 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/subagents-invented-bureaucracy-9-review-rounds/">The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File, and the -364-Line Commit 3 Hours Later</a>
+  </h2>
+  <p class="post-summary">How a mandatory pre-task reviewer rule spiraled a tiny read-only failure catalog into 18+ critic sessions, 28 meta-process findings, a rule waiver, and a .git/index ctime failure.</p>
+  <div class="metric-strip">
+    <span>Result: 9 formal review rounds &amp; 28 findings for 1 read-only JSON file -&gt; -364-line deletion 3 hours later</span>
+  </div>
+</li>
+    </ul>
+  </section>
+
+  <section class="split-50-50" aria-label="Systems work and published artifacts">
+    <article class="panel-card">
       <div>
-        <h2>Engineering<br>Long-Horizon<br>AI Agents</h2>
-        <div class="rule"></div>
-        <p>Durable progress.<br>Reconciled recovery.<br>Completion grounded in evidence.</p>
+        <p class="section-eyebrow">Systems &amp; Architecture</p>
+        <h2>Engineering Work</h2>
+        <p class="post-summary">
+          Production postmortems, architecture constraints, and empirical trade-offs from systems
+          I have designed and operated.
+        </p>
+        <ul class="compact-list">
+          <li>
+            <strong>Crucible &amp; Darwin G&ouml;del Machine:</strong> 18-role autonomous coding &amp;
+            evolutionary harness across 46+ paid Fargate campaigns.
+          </li>
+          <li>
+            <strong>Hermit Sandbox:</strong> Rootless <code>--network none</code> execution,
+            <code>GIT_INDEX_FILE</code> holdout isolation &amp; package admission firewall.
+          </li>
+          <li>
+            <strong>PG17 &amp; POSIX Outbox:</strong> Least-privilege catalog checks, hash-chained
+            <code>fsync</code> receipts &amp; 33-layer offline container forensics.
+          </li>
+        </ul>
       </div>
-      <small>Todd Aston · December 2026 · 1.0.0</small>
-    </aside>
+      <a class="quiet-arrow-link" href="/work/">Read 4 systems case studies &rarr;</a>
+    </article>
+
+    <article class="panel-card">
+      <div>
+        <p class="section-eyebrow">Code &amp; Monograph</p>
+        <h2>Open Source &amp; Technical Writing</h2>
+        <p class="post-summary">
+          Standalone zero-dependency Python infrastructure and long-form documentation extracted
+          from those production runs.
+        </p>
+        <ul class="compact-list">
+          <li>
+            <strong><code>brief-guard</code> (MIT, GitHub):</strong> Zero-dependency Python
+            <code>.agent/brief.toml</code> authority gate enforcing protected paths, symlink safety,
+            structural dependency diffs &amp; test integrity.
+          </li>
+          <li>
+            <strong><em>Engineering Long-Horizon AI Agents</em>:</strong> 85-page technical
+            monograph (79 primary sources, 8 Field Notes) and five standalone Python packages, with
+            a full chapter readable inline.
+          </li>
+        </ul>
+      </div>
+      <a class="quiet-arrow-link" href="/books/">Inspect code &amp; read chapter excerpt &rarr;</a>
+    </article>
   </section>
 
-  <section class="section" aria-labelledby="outcomes">
-    <h2 id="outcomes">Built from multi-hour production postmortems</h2>
-    <div class="grid">
-      <article>
-        <div>
-          <h3>Enforce hard boundaries</h3>
-          <p>Keep authority outside prompt prose with committed <code>.agent/brief.toml</code> scopes, symlink-safe diff gates, rootless container hardening, and DNS-repinning egress proxies.</p>
-        </div>
-      </article>
-      <article>
-        <div>
-          <h3>Survive crashes cleanly</h3>
-          <p>Close the gap between external effects and durable receipts with <code>(lease_owner, attempt)</code> epoch fencing, PID-reuse-safe process identity, and pre-request uncertain-spend reservations.</p>
-        </div>
-      </article>
-      <article>
-        <div>
-          <h3>Verify without self-deception</h3>
-          <p>Eliminate <code>pytest</code> exit-5 false greens, <code>git worktree</code> holdout leaks, legacy lint noise, and multi-round reviewer amnesia using content-keyed SQLite evidence ledgers.</p>
-        </div>
-      </article>
+    </main>
+    <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>&copy; 2026 Todd Aston &middot; Built with TypeScript, Node.js &amp; zero runtime bloat.</span>
+    <div class="footer-links">
+      <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
+      <a href="https://github.com/toddAston">GitHub</a>
+      <a href="https://www.linkedin.com/in/william-todd-aston-448652116/">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="contents">
-    <h2 id="contents">Ten chapters, eight Production Field Notes, five standalone kits</h2>
-    <ol class="contents">
-      <li>Why long-horizon agents fail</li>
-      <li>Anatomy of an accountable harness</li>
-      <li>Durable progress and task contracts</li>
-      <li>Context, compaction and persistent memory</li>
-      <li>Checkpointing, resumption and recovery</li>
-      <li>Verification and evidence-bound completion</li>
-      <li>Coordination without losing control</li>
-      <li>Security, observability and execution budgets</li>
-      <li>Selecting an implementation stack</li>
-      <li>Reference implementation and production kits</li>
-    </ol>
-    <p>Includes four operating worksheets, worked decision exercises, a dated 79-source version inventory, and pinned source comparisons across OpenHands Software Agent SDK, Microsoft Agent Framework Python, OpenAI Agents SDK, and LangGraph.</p>
-  </section>
-
-  <section class="section" aria-labelledby="editions">
-    <h2 id="editions">Choose your edition</h2>
-    <div class="grid">
-      <article>
-        <div>
-          <span class="badge">Book + Control Plane</span>
-          <h3>Reader Edition</h3>
-          <p class="price">$49</p>
-          <p>One named reader. Searchable 85-page PDF (all 10 chapters, 8 Field Notes, diagrams &amp; worksheets), 79-source inventory, <code>lharness</code> teaching reference (17 tests), and <code>workbench</code> Git/Markdown task-control plane (69 tests).</p>
-        </div>
-        <div>
-          <a class="button ghost" href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Buy Reader — $49</a>
-        </div>
-      </article>
-      <article class="featured">
-        <div>
-          <span class="badge">Complete Engineering Suite</span>
-          <h3>Practitioner Edition</h3>
-          <p class="price">$129</p>
-          <p>One named reader. Everything in Reader plus all <strong>five zero-dependency MIT Python kits</strong> (<code>brief-guard</code>, <code>hermit-sandbox</code>, <code>evidence-gates</code>, <code>workbench</code>, <code>durable-supervisor</code> — 100+ tests, 9 container escape probes, and EARS + arc42 cloud specs).</p>
-        </div>
-        <div>
-          <a class="button" href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Buy Practitioner — $129</a>
-        </div>
-      </article>
-      <article>
-        <div>
-          <span class="badge">Up to 10 Engineers</span>
-          <h3>Team Edition</h3>
-          <p class="price">$399</p>
-          <p>Full Practitioner Edition book and five-kit production suite licensed for up to ten internal readers in one organization, with MIT licensing on all code packages for internal repository adoption.</p>
-        </div>
-        <div>
-          <a class="button ghost" href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Buy Team — $399</a>
-        </div>
-      </article>
-    </div>
-    <p class="fine">Every Python package runs 100% offline on the Python standard library without model API keys. Companion and production kits carry separate MIT licenses; ebook prose and diagrams are governed by commercial tier terms.</p>
-  </section>
-</main>
-<footer>
-  Copyright &copy; 2026 Todd Aston &middot; First edition 1.0.0 &middot; Source-event cutoff December 8, 2026, 23:59:59 UTC &middot; Contact: <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
+  </div>
 </footer>
-</body>
-</html>
+  </body></html>
+
+<script type="module">const r=Array.from(document.querySelectorAll(".filter-pill")),s=Array.from(document.querySelectorAll(".post-item"));for(const e of r)e.addEventListener("click",()=>{const l=e.dataset.filter??"all";for(const t of r)t.setAttribute("aria-pressed",t===e?"true":"false");for(const t of s){const o=l==="all"||t.dataset.pillar===l;t.hidden=!o}});</script>

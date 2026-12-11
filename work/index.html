@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="data:,">
+    <title>Systems &amp; Architecture — Todd Aston</title>
+    <meta name="description" content="Architecture case studies and production postmortems across autonomous coding harnesses, zero-trust container sandboxes, PostgreSQL 17 outboxes, and retrieval benchmarks.">
+    <meta name="author" content="Todd Aston">
+    <link rel="canonical" href="https://toddaston.github.io/work/">
+    <link rel="alternate" type="application/rss+xml" title="Todd Aston — Engineering Notes RSS" href="/rss.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Systems &#38; Architecture — Todd Aston">
+    <meta property="og:description" content="Architecture case studies and production postmortems across autonomous coding harnesses, zero-trust container sandboxes, PostgreSQL 17 outboxes, and retrieval benchmarks.">
+    <meta property="og:url" content="https://toddaston.github.io/work/">
+    <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Systems &#38; Architecture — Todd Aston">
+    <meta name="twitter:description" content="Architecture case studies and production postmortems across autonomous coding harnesses, zero-trust container sandboxes, PostgreSQL 17 outboxes, and retrieval benchmarks.">
+    <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+  <link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand-group">
+      <a class="brand-name" href="/">Todd Aston</a>
+      <span class="brand-role">Systems &amp; Autonomous Agent Infrastructure</span>
+    </div>
+
+    <div class="nav-row">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+                <a href="/">
+                  Writing
+                </a>
+              </li><li>
+                <a href="/work/" aria-current="page">
+                  Work
+                </a>
+              </li><li>
+                <a href="/books/">
+                  Books &amp; Code
+                </a>
+              </li><li>
+                <a href="/about/">
+                  About
+                </a>
+              </li>
+        </ul>
+      </nav>
+
+      <div class="util-links">
+        <a class="rss-link" href="/rss.xml" aria-label="RSS Feed">RSS</a>
+        <button class="theme-toggle" type="button" id="theme-toggle">
+          <span class="theme-label-dark">Dark</span>
+          <span class="theme-label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script type="module">const o=document.getElementById("theme-toggle"),t=document.querySelector('meta[name="color-scheme"]'),c=window.matchMedia("(prefers-color-scheme: dark)");function a(){const e=t?.content??"light dark";return e==="dark"||e==="light"?e:c.matches?"dark":"light"}o?.addEventListener("click",()=>{if(!t)return;const r=a()==="dark"?"light":"dark",n=c.matches?"dark":"light";try{r===n?(localStorage.removeItem("color-scheme"),t.content="light dark"):(localStorage.setItem("color-scheme",r),t.content=r)}catch{t.content=r}});window.addEventListener("storage",e=>{e.key==="color-scheme"&&t&&(t.content=e.newValue==="light"||e.newValue==="dark"?e.newValue:"light dark")});</script>
+    <main id="main-content" class="shell">
+      
+  <header class="notebook-intro">
+    <p class="section-eyebrow">Systems &amp; Architecture</p>
+    <h1>Selected Engineering Work</h1>
+    <p class="post-summary" style="margin-block-end: 0;">
+      Four systems built and operated against adversarial inputs, multi-hour failure modes, and
+      paired empirical benchmarks—including what broke along the way and what we deleted.
+    </p>
+  </header>
+
+  <div class="case-list">
+    <article class="case-card" id="crucible-dgm" aria-labelledby="crucible-dgm-title">
+          <p class="section-eyebrow">Autonomous Systems · Empirical Evaluation · Budget Ledgers</p>
+          <h2 id="crucible-dgm-title">Crucible &amp; Darwin Gödel Machine</h2>
+          <p class="case-subtitle">18-Role Autonomous Coding &amp; Evolutionary Evaluation Harness on AWS Fargate</p>
+          <p>Designed and operated a multi-hour software engineering harness coordinating 18 specialized model roles, isolated AWS Fargate verification cells, SQLite WAL lease fencing, and paired statistical promotion gates across 46+ paid evolutionary campaigns.</p>
+
+          <div class="metrics-grid" aria-label="Measured system metrics">
+            <div class="metric-box">
+                <span class="metric-value">142 runs</span>
+                <span class="metric-label">Specification-uncertainty trials measuring silent scope invention</span>
+              </div><div class="metric-box">
+                <span class="metric-value">6 arms</span>
+                <span class="metric-label">Blinded requirements-format study (BDD 9/9 vs. All-5-Combined 5/9)</span>
+              </div><div class="metric-box">
+                <span class="metric-value">711,101</span>
+                <span class="metric-label">Tree-Sitter AST edges benchmarked against plain grep in paid A/B</span>
+              </div><div class="metric-box">
+                <span class="metric-value">21.7%</span>
+                <span class="metric-label">Cross-provider prompt-cache token overcount caught &amp; normalized</span>
+              </div>
+          </div>
+
+          <h3>Control &amp; Verification Path</h3>
+          <ol class="flow-track">
+            <li class="flow-step">
+                1. Committed .agent/brief.toml Scope Gate
+              </li><li class="flow-step">
+                2. SQLite WAL (lease_owner, attempt) Supervisor
+              </li><li class="flow-step">
+                3. BEGIN IMMEDIATE Uncertain-Spend Reservation
+              </li><li class="flow-step">
+                4. Isolated Fargate / Podman Verification Cell
+              </li><li class="flow-step">
+                5. Paired McNemar + Multiset Lint Evidence Ledger
+              </li>
+          </ol>
+
+          <h3>What Broke in Production</h3>
+          <ul class="compact-list">
+            <li>Upgrading a bare implementer to a stronger reasoning model dropped stakeholder decision fidelity from 45% to 35% without an explicit authority gate, while prepending heavy pre-digested specs lost 0-for-20 (p = 0.0156).</li><li>Ten upstream discovery/skeptic roles talked themselves out of fixing add(2, 2) == 0 because speculative caveats mutated into counterevidence across handoffs.</li><li>Requiring planners to dispose of every static call-graph edge burned $3.98 of a $4.00 cap reviewing 564 helper edges before writing a single line of code.</li>
+          </ul>
+
+          <p>
+            <strong>Architectural Outcome:</strong> Replaced prose prompt rules and mandatory pre-task critic loops (-364 lines) with deterministic diff boundaries, content-addressed check ledgers, and exact paired sign/McNemar promotion gates.
+          </p>
+
+          <p class="mono" style="font-size: 0.81rem; margin-block-end: 0;">
+            <a href="https://github.com/toddAston/brief-guard">brief-guard (MIT Open Source) &rarr;</a>
+              <span> &middot; </span><a href="/posts/seven-bugs-after-hour-four/">Essay: Seven Bugs After Hour Four &rarr;</a>
+              <span> &middot; </span><a href="/posts/paralysis-by-specification/">Essay: 5 Requirements Formats Benchmark &rarr;</a>
+              
+          </p>
+        </article><article class="case-card" id="hermit-sandbox" aria-labelledby="hermit-sandbox-title">
+          <p class="section-eyebrow">Container Security · Supply-Chain Firewalls · Secret Redaction</p>
+          <h2 id="hermit-sandbox-title">Hermit Zero-Trust Execution Sandbox</h2>
+          <p class="case-subtitle">Rootless Container Containment, Zero-History Holdout Isolation &amp; Package Admission</p>
+          <p>Built a rootless Podman/Docker execution substrate for running untrusted coding agents against repositories with hidden evaluation tests, strict credential-mount refusals, in-memory symlink validation, and an authenticating PyPI/npm admission proxy.</p>
+
+          <div class="metrics-grid" aria-label="Measured system metrics">
+            <div class="metric-box">
+                <span class="metric-value">0 git blobs</span>
+                <span class="metric-label">Holdout answer-key exposure via throwaway GIT_INDEX_FILE trees</span>
+              </div><div class="metric-box">
+                <span class="metric-value">40 hops</span>
+                <span class="metric-label">In-memory Git mode 120000 &amp; tarball symlink chain validation</span>
+              </div><div class="metric-box">
+                <span class="metric-value">4 bypasses</span>
+                <span class="metric-label">pip/npm package firewall evasions closed in adversarial review</span>
+              </div><div class="metric-box">
+                <span class="metric-value">UID 999</span>
+                <span class="metric-label">Dedicated keyless Linux user running negative mount-escape probes</span>
+              </div>
+          </div>
+
+          <h3>Control &amp; Verification Path</h3>
+          <ol class="flow-track">
+            <li class="flow-step">
+                1. In-Memory Git 120000 Symlink Validator
+              </li><li class="flow-step">
+                2. GIT_INDEX_FILE Single-Commit Materializer
+              </li><li class="flow-step">
+                3. Rootless Podman --network none (--userns=keep-id:uid=1000)
+              </li><li class="flow-step">
+                4. Out-of-Band Sealed Verdict Receipt
+              </li><li class="flow-step">
+                5. Two-Predicate High-Entropy Boundary Redactor
+              </li>
+          </ol>
+
+          <h3>What Broke in Production</h3>
+          <ul class="compact-list">
+            <li>Deleting hidden holdout tests inside a linked git worktree still leaked full test assertions via ordinary git diff and shared .git/objects.</li><li>Early keyword-proximity log redaction mangled source lines like token = tokens[i], sending coding agents into phantom edit spirals.</li><li>Making missing CVSS v3 scores fail-closed in the package admission proxy immediately blocked urllib3 until numeric v3/v4 vector parsing and artifact-download pinning were separated.</li>
+          </ul>
+
+          <p>
+            <strong>Architectural Outcome:</strong> Achieved zero-leak holdout evaluation, keyless negative security testing, and non-corrupting secret scrubbing applied strictly after exact-byte artifact hashing.
+          </p>
+
+          <p class="mono" style="font-size: 0.81rem; margin-block-end: 0;">
+            <a href="/books/">Volume 001 &amp; hermit-sandbox Kit &rarr;</a>
+              <span> &middot; </span><a href="/posts/seven-bugs-after-hour-four/">Essay: Seven Bugs After Hour Four &rarr;</a>
+              
+          </p>
+        </article><article class="case-card" id="pg17-posix-outbox" aria-labelledby="pg17-posix-outbox-title">
+          <p class="section-eyebrow">PostgreSQL Internals · Distributed State · Cloud Recovery</p>
+          <h2 id="pg17-posix-outbox-title">PostgreSQL 17 Financial Outbox &amp; Crash-Safe Reconciler</h2>
+          <p class="case-subtitle">Least-Privilege Catalog Audits, Fault-Injected POSIX fsync Receipts &amp; Offline ECS Forensics</p>
+          <p>Engineered schema cutovers, zero-Stripe worker isolation, rolling tariff retention, and crash-safe local/cloud reconciliation for financial outbox processing on PostgreSQL 17 and AWS ECS Fargate.</p>
+
+          <div class="metrics-grid" aria-label="Measured system metrics">
+            <div class="metric-box">
+                <span class="metric-value">99 sec</span>
+                <span class="metric-label">Time from 288 lines of green mocked SQL tests to live PG17 WHERE crash</span>
+              </div><div class="metric-box">
+                <span class="metric-value">9.37 days</span>
+                <span class="metric-label">Financial outbox backlog drained cleanly to PendingCount: 0 in two passes</span>
+              </div><div class="metric-box">
+                <span class="metric-value">33 layers</span>
+                <span class="metric-label">Digest-verified OCI container layers audited offline for MISSING ECS task</span>
+              </div><div class="metric-box">
+                <span class="metric-value">30 / 30</span>
+                <span class="metric-label">Concurrent worktree Postgres test suites green after eliminating DDL deadlocks</span>
+              </div>
+          </div>
+
+          <h3>Control &amp; Verification Path</h3>
+          <ol class="flow-track">
+            <li class="flow-step">
+                1. Sequential CASE WHEN Catalog Privilege Audit
+              </li><li class="flow-step">
+                2. Zero-Stripe Compute Worker Admission Split
+              </li><li class="flow-step">
+                3. Out-of-Band SHA-256 Receipt Chain (previous_ready_sha256)
+              </li><li class="flow-step">
+                4. Ephemeral Unix-Socket PG17 Planner Integration Gate
+              </li>
+          </ol>
+
+          <h3>What Broke in Production</h3>
+          <ul class="compact-list">
+            <li>PostgreSQL WHERE c.relkind = &#39;S&#39; AND has_sequence_privilege(...) reordered predicates and crashed on regular tables—invisible to 288 lines of mocked Python cursor tests.</li><li>Fault-injecting os.replace() followed by a failed directory fsync and failed compensating rollback left a ghost &quot;phase&quot;: &quot;ready&quot; file on disk while returning error to the caller, causing double reconciliation.</li><li>botocore&#39;s InstanceMetadataFetcher(env={}) still routed IMDSv2 credentials (169.254.169.254) through mixed-case Http_Proxy until explicit URLLib3Session(proxies={}) injection was added.</li>
+          </ul>
+
+          <p>
+            <strong>Architectural Outcome:</strong> Eliminated compensating state-file writes in favor of hash-chained receipts, separated financial settlement keys from compute workers, and replaced mocked SQL checks with real PG17 planner gates.
+          </p>
+
+          <p class="mono" style="font-size: 0.81rem; margin-block-end: 0;">
+            <a href="/posts/postgres-where-short-circuit-99-seconds/">Field Note: PostgreSQL 17 WHERE Crash &rarr;</a>
+              
+          </p>
+        </article><article class="case-card" id="velocity-observability-diffusion" aria-labelledby="velocity-observability-diffusion-title">
+          <p class="section-eyebrow">Developer Velocity · Observability · Applied ML Systems</p>
+          <h2 id="velocity-observability-diffusion-title">Zero-Bloat Ops, Retrieval Economics &amp; Controlled-Grid Media</h2>
+          <p class="case-subtitle">198-Line Tailscale Triage Queue, 54-Run RAG A/Bs &amp; Distilled Video Interior Optima</p>
+          <p>A collection of focused systems and applied-ML tools built with minimal moving parts: turning server alerts into a stateful mobile SQL queue, proving when to withhold RAG tool schemas, and characterizing step-distilled diffusion trajectories.</p>
+
+          <div class="metrics-grid" aria-label="Measured system metrics">
+            <div class="metric-box">
+                <span class="metric-value">145s → 85s</span>
+                <span class="metric-label">-41% test suite runtime for $0 by moving agent /tmp churn off DRAM-less NVMe</span>
+              </div><div class="metric-box">
+                <span class="metric-value">198 lines</span>
+                <span class="metric-label">Zero-dependency Python + Postgres mobile port-approval queue over Tailscale</span>
+              </div><div class="metric-box">
+                <span class="metric-value">24m → 3m03s</span>
+                <span class="metric-label">LLM requirement pipeline speedup via 1 single-flight prompt-cache warmup (467/468 hits)</span>
+              </div><div class="metric-box">
+                <span class="metric-value">13 / 13 shots</span>
+                <span class="metric-label">Character-consistent animated short shipped in 1 night via controlled seed grids</span>
+              </div>
+          </div>
+
+          <h3>Control &amp; Verification Path</h3>
+          <ol class="flow-track">
+            <li class="flow-step">
+                1. Full Tool-Return Body Trace Logging (TRACE_VERSION 3)
+              </li><li class="flow-step">
+                2. Paired Disagreement Sign Test (ab_vector.py)
+              </li><li class="flow-step">
+                3. Dynamic Schema Withholding (vector_min_bind_files = 25)
+              </li><li class="flow-step">
+                4. External Poller -&gt; 30ms Taildrop iOS Lockscreen Push
+              </li>
+          </ol>
+
+          <h3>What Broke in Production</h3>
+          <ul class="compact-list">
+            <li>11/11 &quot;abandoned&quot; vector_search calls in a 30-run benchmark turned out to be querying an empty benchmark path; post-fix 54-run paired A/B proved aggregate 70% vs 78% was pure noise (p = 0.12) while the tool schema taxed every prompt by +8%.</li><li>Agent SDK Stop hooks silently skipped unhandled runtime error transitions, requiring external out-of-process liveness monitoring.</li><li>Doubling steps (4 -&gt; 8) or resolution (544p -&gt; 640p) on step-distilled Wan 2.2 Lightning washed custom character LoRAs back into the generic pretraining prior.</li>
+          </ul>
+
+          <p>
+            <strong>Architectural Outcome:</strong> Gated vector tool binding by corpus size, cut cold-cache stampedes with single-flight warmups, and replaced passive dashboards with stateful phone triage.
+          </p>
+
+          <p class="mono" style="font-size: 0.81rem; margin-block-end: 0;">
+            <a href="/posts/two-expensive-agent-tools-that-lost-to-grep/">Essay: 711k-Edge AST Graph &amp; 54-Run RAG A/B vs grep &rarr;</a>
+              
+          </p>
+        </article>
+  </div>
+
+    </main>
+    <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>&copy; 2026 Todd Aston &middot; Built with TypeScript, Node.js &amp; zero runtime bloat.</span>
+    <div class="footer-links">
+      <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
+      <a href="https://github.com/toddAston">GitHub</a>
+      <a href="https://www.linkedin.com/in/william-todd-aston-448652116/">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>
+  </body></html>

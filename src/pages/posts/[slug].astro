@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProvenanceBar from "../../components/ProvenanceBar.astro";
+import { loadAllPostsFromDisk } from "../../lib/posts-fs.ts";
+import type { ParsedPost } from "../../lib/frontmatter.ts";
+import { SITE_META } from "../../lib/site.ts";
+
+interface CompiledMarkdownModule {
+  readonly file: string;
+  readonly frontmatter: { readonly slug?: string };
+  // Astro compiled Markdown component
+  readonly Content: astroHTML.JSX.Element extends never ? unknown : any;
+}
+
+export async function getStaticPaths() {
+  const validatedPosts = await loadAllPostsFromDisk();
+  const modules = import.meta.glob<CompiledMarkdownModule>("../../posts/*.md", {
+    eager: true,
+  });
+
+  const moduleBySlug = new Map<string, CompiledMarkdownModule>();
+  for (const mod of Object.values(modules)) {
+    if (typeof mod.frontmatter?.slug === "string") {
+      moduleBySlug.set(mod.frontmatter.slug, mod);
+    }
+  }
+
+  return validatedPosts.map((post, idx) => {
+    const mod = moduleBySlug.get(post.frontmatter.slug);
+    if (!mod) {
+      throw new Error(`Missing compiled Astro Markdown module for slug "${post.frontmatter.slug}"`);
+    }
+    const newerPost = idx > 0 ? validatedPosts[idx - 1] : undefined;
+    const olderPost = idx + 1 < validatedPosts.length ? validatedPosts[idx + 1] : undefined;
+    return {
+      params: { slug: post.frontmatter.slug },
+      props: {
+        post,
+        Content: mod.Content,
+        newerPost,
+        olderPost,
+      },
+    };
+  });
+}
+
+interface Props {
+  post: ParsedPost;
+  Content: any;
+  newerPost?: ParsedPost | undefined;
+  olderPost?: ParsedPost | undefined;
+}
+
+const { post, Content, newerPost, olderPost } = Astro.props;
+const { frontmatter, readingMinutes } = post;
+---
+
+<BaseLayout
+  title={frontmatter.title}
+  description={frontmatter.summary}
+  canonicalPath={`/posts/${frontmatter.slug}/`}
+  ogType="article"
+>
+  <article class="article-wrap">
+    <a class="back-crumb" href="/">&larr; All engineering notes</a>
+    <h1>{frontmatter.title}</h1>
+    <ProvenanceBar frontmatter={frontmatter} readingMinutes={readingMinutes} />
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="article-colophon">
+      <p>
+        Written by <strong>{SITE_META.author}</strong>. Questions, corrections, or war stories:
+        <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a> &middot;
+        <a href="/rss.xml">RSS</a> &middot;
+        <a href="/work/">Systems case studies</a> &middot;
+        <a href="/books/">Open-source code &amp; monograph</a>.
+      </p>
+      {
+        (newerPost || olderPost) && (
+          <p class="mono" style="font-size: 0.8rem; margin-block-end: 0;">
+            {olderPost && (
+              <span>
+                Earlier: <a href={`/posts/${olderPost.frontmatter.slug}/`}>{olderPost.frontmatter.title}</a>
+              </span>
+            )}
+            {olderPost && newerPost && <span> &middot; </span>}
+            {newerPost && (
+              <span>
+                Newer: <a href={`/posts/${newerPost.frontmatter.slug}/`}>{newerPost.frontmatter.title}</a>
+              </span>
+            )}
+          </p>
+        )
+      }
+    </footer>
+  </article>
+</BaseLayout>

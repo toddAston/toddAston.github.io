@@ -1,0 +1,29 @@
+---
+import { formatHumanDate, type ParsedPost } from "../lib/frontmatter.ts";
+
+interface Props {
+  post: ParsedPost;
+}
+
+const { post } = Astro.props;
+const { frontmatter, readingMinutes } = post;
+---
+
+<li class="post-item" data-pillar={frontmatter.pillar}>
+  <div class="post-meta-line">
+    <time datetime={frontmatter.pubDate}>{formatHumanDate(frontmatter.pubDate)}</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">{frontmatter.pillar}</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      {frontmatter.kind === "essay" ? "Long-form Essay" : "Field Note"} &middot; {readingMinutes} min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href={`/posts/${frontmatter.slug}/`}>{frontmatter.title}</a>
+  </h2>
+  <p class="post-summary">{frontmatter.summary}</p>
+  <div class="metric-strip">
+    <span>Result: {frontmatter.headlineMetric}</span>
+  </div>
+</li>

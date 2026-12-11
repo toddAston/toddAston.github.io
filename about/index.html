@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="data:,">
+    <title>About — Todd Aston</title>
+    <meta name="description" content="Background, engineering principles, and contact details for Todd Aston.">
+    <meta name="author" content="Todd Aston">
+    <link rel="canonical" href="https://toddaston.github.io/about/">
+    <link rel="alternate" type="application/rss+xml" title="Todd Aston — Engineering Notes RSS" href="/rss.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About — Todd Aston">
+    <meta property="og:description" content="Background, engineering principles, and contact details for Todd Aston.">
+    <meta property="og:url" content="https://toddaston.github.io/about/">
+    <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About — Todd Aston">
+    <meta name="twitter:description" content="Background, engineering principles, and contact details for Todd Aston.">
+    <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+  <link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand-group">
+      <a class="brand-name" href="/">Todd Aston</a>
+      <span class="brand-role">Systems &amp; Autonomous Agent Infrastructure</span>
+    </div>
+
+    <div class="nav-row">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+                <a href="/">
+                  Writing
+                </a>
+              </li><li>
+                <a href="/work/">
+                  Work
+                </a>
+              </li><li>
+                <a href="/books/">
+                  Books &amp; Code
+                </a>
+              </li><li>
+                <a href="/about/" aria-current="page">
+                  About
+                </a>
+              </li>
+        </ul>
+      </nav>
+
+      <div class="util-links">
+        <a class="rss-link" href="/rss.xml" aria-label="RSS Feed">RSS</a>
+        <button class="theme-toggle" type="button" id="theme-toggle">
+          <span class="theme-label-dark">Dark</span>
+          <span class="theme-label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script type="module">const o=document.getElementById("theme-toggle"),t=document.querySelector('meta[name="color-scheme"]'),c=window.matchMedia("(prefers-color-scheme: dark)");function a(){const e=t?.content??"light dark";return e==="dark"||e==="light"?e:c.matches?"dark":"light"}o?.addEventListener("click",()=>{if(!t)return;const r=a()==="dark"?"light":"dark",n=c.matches?"dark":"light";try{r===n?(localStorage.removeItem("color-scheme"),t.content="light dark"):(localStorage.setItem("color-scheme",r),t.content=r)}catch{t.content=r}});window.addEventListener("storage",e=>{e.key==="color-scheme"&&t&&(t.content=e.newValue==="light"||e.newValue==="dark"?e.newValue:"light dark")});</script>
+    <main id="main-content" class="shell">
+      
+  <article class="article-wrap prose">
+    <p class="section-eyebrow">About</p>
+    <h1>Todd Aston</h1>
+
+    <p>
+      I&rsquo;m a software and systems engineer focused on autonomous coding infrastructure,
+      deterministic verification, zero-trust container sandboxing, and crash-safe state machines on
+      PostgreSQL and POSIX filesystems.
+    </p>
+
+    <p>
+      Over the past few years I&rsquo;ve spent most of my time building and measuring multi-hour
+      agentic harnesses—systems where 18+ specialized LLM roles, budget ledgers, and isolated cloud
+      workers modify and verify real repositories without a human babysitting the terminal. When
+      those campaigns fail, they rarely fail for the reasons AI demos talk about. They fail on
+      PostgreSQL lock upgrades, un-short-circuited SQL predicates, <code>os.replace</code> /
+      <code>fsync</code> split-brains, linked-worktree object leaks, and multi-agent epistemic
+      paralysis.
+    </p>
+
+    <h2>How I Prefer to Engineer</h2>
+    <ul>
+      <li>
+        <strong>Deterministic boundaries over prompt prose:</strong> Prompts orient a model; code
+        enforces authority. Hard rules—protected paths, symlink safety, dependency manifests, turn
+        caps, and check integrity—belong in fast, fail-closed deterministic validators like
+        <a href="https://github.com/toddAston/brief-guard"><code>brief-guard</code></a>.
+      </li>
+      <li>
+        <strong>Paired experiments over intuition:</strong> Whenever an agent tool looks promising
+        on paper—a 711,101-edge static call graph, a semantic RAG index, or a 9,000-word combined
+        specification—I run paired A/B trials with exact sign or McNemar tests and delete what
+        doesn&rsquo;t earn its token and complexity tax.
+      </li>
+      <li>
+        <strong>Real planners and fault injection over mocks:</strong> Mocked SQL cursors and
+        happy-path filesystem tests hide the bugs that actually wake you up. Ephemeral Unix-socket
+        Postgres instances and explicit I/O fault injection pay for themselves immediately.
+      </li>
+      <li>
+        <strong>Minimal dependencies:</strong> Standard libraries in Python (<code>sqlite3</code>,
+        <code>tomllib</code>, <code>ast</code>, <code>unittest</code>) and Node.js / TypeScript
+        (<code>node:fs</code>, <code>node:crypto</code>, <code>node:test</code>) cover far more
+        ground cleanly than most dependency trees assume.
+      </li>
+    </ul>
+
+    <h2>Contact &amp; Links</h2>
+    <p>
+      I enjoy hearing from engineers working on hard reliability, verification, or agent-harness
+      problems—especially if you hit a weird failure mode not covered in these notes.
+    </p>
+    <ul>
+      <li>
+        <strong>Email:</strong> <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
+      </li>
+      <li>
+        <strong>GitHub:</strong> <a href="https://github.com/toddAston">github.com/toddAston</a>
+      </li>
+      <li>
+        <strong>LinkedIn:</strong> 
+        <a href="https://www.linkedin.com/in/william-todd-aston-448652116/">linkedin.com/in/william-todd-aston-448652116</a>
+      </li>
+      <li>
+        <strong>RSS Feed:</strong> <a href="/rss.xml">/rss.xml</a>
+      </li>
+    </ul>
+  </article>
+
+    </main>
+    <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>&copy; 2026 Todd Aston &middot; Built with TypeScript, Node.js &amp; zero runtime bloat.</span>
+    <div class="footer-links">
+      <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
+      <a href="https://github.com/toddAston">GitHub</a>
+      <a href="https://www.linkedin.com/in/william-todd-aston-448652116/">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>
+  </body></html>

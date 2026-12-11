@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CASE_STUDIES } from "../../lib/work-data.ts";
+---
+
+<BaseLayout
+  title="Systems & Architecture"
+  description="Architecture case studies and production postmortems across autonomous coding harnesses, zero-trust container sandboxes, PostgreSQL 17 outboxes, and retrieval benchmarks."
+  canonicalPath="/work/"
+>
+  <header class="notebook-intro">
+    <p class="section-eyebrow">Systems &amp; Architecture</p>
+    <h1>Selected Engineering Work</h1>
+    <p class="post-summary" style="margin-block-end: 0;">
+      Four systems built and operated against adversarial inputs, multi-hour failure modes, and
+      paired empirical benchmarks—including what broke along the way and what we deleted.
+    </p>
+  </header>
+
+  <div class="case-list">
+    {
+      CASE_STUDIES.map((cs) => (
+        <article class="case-card" id={cs.id} aria-labelledby={`${cs.id}-title`}>
+          <p class="section-eyebrow">{cs.domain}</p>
+          <h2 id={`${cs.id}-title`}>{cs.title}</h2>
+          <p class="case-subtitle">{cs.subtitle}</p>
+          <p>{cs.summary}</p>
+
+          <div class="metrics-grid" aria-label="Measured system metrics">
+            {cs.metrics.map((m) => (
+              <div class="metric-box">
+                <span class="metric-value">{m.value}</span>
+                <span class="metric-label">{m.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <h3>Control &amp; Verification Path</h3>
+          <ol class="flow-track">
+            {cs.architectureFlow.map((step, idx) => (
+              <li class="flow-step">
+                {idx + 1}. {step}
+              </li>
+            ))}
+          </ol>
+
+          <h3>What Broke in Production</h3>
+          <ul class="compact-list">
+            {cs.whatBroke.map((scar) => (
+              <li>{scar}</li>
+            ))}
+          </ul>
+
+          <p>
+            <strong>Architectural Outcome:</strong> {cs.outcome}
+          </p>
+
+          <p class="mono" style="font-size: 0.81rem; margin-block-end: 0;">
+            {cs.artifactLinks.map((link, i) => (
+              <>
+                {i > 0 && <span> &middot; </span>}
+                <a href={link.href}>{link.label} &rarr;</a>
+              </>
+            ))}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

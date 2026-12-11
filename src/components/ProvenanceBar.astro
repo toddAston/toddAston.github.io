@@ -1,0 +1,24 @@
+---
+import { formatHumanDate, type PostFrontmatter } from "../lib/frontmatter.ts";
+
+interface Props {
+  frontmatter: PostFrontmatter;
+  readingMinutes: number;
+}
+
+const { frontmatter, readingMinutes } = Astro.props;
+---
+
+<aside class="provenance-box" aria-label="Article provenance and empirical scope">
+  <dl>
+    <dt>Published</dt>
+    <dd>
+      <time datetime={frontmatter.pubDate}>{formatHumanDate(frontmatter.pubDate)}</time>
+      &middot; {readingMinutes} min read &middot; {frontmatter.pillar}
+    </dd>
+    <dt>Key Result</dt>
+    <dd>{frontmatter.headlineMetric}</dd>
+    <dt>Provenance</dt>
+    <dd>{frontmatter.provenance}</dd>
+  </dl>
+</aside>
