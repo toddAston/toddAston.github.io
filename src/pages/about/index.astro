@@ -1,11 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { SITE_META } from "../../lib/site.ts";
 ---
 
 <BaseLayout
   title="About"
-  description="Background, engineering principles, and contact details for Todd Aston."
+  description="About Todd Aston."
   canonicalPath="/about/"
 >
   <article class="article-wrap prose">
@@ -13,67 +12,8 @@ import { SITE_META } from "../../lib/site.ts";
     <h1>Todd Aston</h1>
 
     <p>
-      I&rsquo;m a software and systems engineer focused on autonomous coding infrastructure,
-      deterministic verification, zero-trust container sandboxing, and crash-safe state machines on
-      PostgreSQL and POSIX filesystems.
+      I’m Todd Aston. I’m taking some time to write this bio in my own words. Until it’s ready, you
+      can <a href="/work/">explore my projects</a> or <a href="/">read my writing</a>.
     </p>
-
-    <p>
-      Over the past few years I&rsquo;ve spent most of my time building and measuring multi-hour
-      agentic harnesses—systems where 18+ specialized LLM roles, budget ledgers, and isolated cloud
-      workers modify and verify real repositories without a human babysitting the terminal. When
-      those campaigns fail, they rarely fail for the reasons AI demos talk about. They fail on
-      PostgreSQL lock upgrades, un-short-circuited SQL predicates, <code>os.replace</code> /
-      <code>fsync</code> split-brains, linked-worktree object leaks, and multi-agent epistemic
-      paralysis.
-    </p>
-
-    <h2>How I Prefer to Engineer</h2>
-    <ul>
-      <li>
-        <strong>Deterministic boundaries over prompt prose:</strong> Prompts orient a model; code
-        enforces authority. Hard rules—protected paths, symlink safety, dependency manifests, turn
-        caps, and check integrity—belong in fast, fail-closed deterministic validators like
-        <a href={SITE_META.briefGuardRepoUrl}><code>brief-guard</code></a>.
-      </li>
-      <li>
-        <strong>Paired experiments over intuition:</strong> Whenever an agent tool looks promising
-        on paper—a 711,101-edge static call graph, a semantic RAG index, or a 9,000-word combined
-        specification—I run paired A/B trials with exact sign or McNemar tests and delete what
-        doesn&rsquo;t earn its token and complexity tax.
-      </li>
-      <li>
-        <strong>Real planners and fault injection over mocks:</strong> Mocked SQL cursors and
-        happy-path filesystem tests hide the bugs that actually wake you up. Ephemeral Unix-socket
-        Postgres instances and explicit I/O fault injection pay for themselves immediately.
-      </li>
-      <li>
-        <strong>Minimal dependencies:</strong> Standard libraries in Python (<code>sqlite3</code>,
-        <code>tomllib</code>, <code>ast</code>, <code>unittest</code>) and Node.js / TypeScript
-        (<code>node:fs</code>, <code>node:crypto</code>, <code>node:test</code>) cover far more
-        ground cleanly than most dependency trees assume.
-      </li>
-    </ul>
-
-    <h2>Contact &amp; Links</h2>
-    <p>
-      I enjoy hearing from engineers working on hard reliability, verification, or agent-harness
-      problems—especially if you hit a weird failure mode not covered in these notes.
-    </p>
-    <ul>
-      <li>
-        <strong>Email:</strong> <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
-      </li>
-      <li>
-        <strong>GitHub:</strong> <a href={SITE_META.githubProfileUrl}>github.com/toddAston</a>
-      </li>
-      <li>
-        <strong>LinkedIn:</strong>{" "}
-        <a href={SITE_META.linkedinUrl}>linkedin.com/in/william-todd-aston-448652116</a>
-      </li>
-      <li>
-        <strong>RSS Feed:</strong> <a href="/rss.xml">/rss.xml</a>
-      </li>
-    </ul>
   </article>
 </BaseLayout>
