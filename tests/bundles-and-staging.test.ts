@@ -114,16 +114,43 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
     assert.equal(isValidStripePaymentLink(null), false);
     assert.equal(isValidStripePaymentLink(""), false);
 
+    const seenStripeUrls = new Set<string>();
     for (const sku of PUBLIC_BUNDLE_SKUS) {
       assert.ok(sku.id in STRIPE_PAYMENT_LINKS, `missing STRIPE_PAYMENT_LINKS entry for ${sku.id}`);
       const resolved = resolveSkuStripeCheckout(sku.id);
-      if (resolved.internalUrl !== null) {
-        assert.equal(isValidStripePaymentLink(resolved.internalUrl), true);
-      }
-      if (resolved.agencyUrl !== null) {
-        assert.equal(isValidStripePaymentLink(resolved.agencyUrl), true);
-      }
+      assert.equal(resolved.hasLiveStripe, true, `expected live Stripe links for ${sku.id}`);
+      assert.ok(
+        resolved.internalUrl && isValidStripePaymentLink(resolved.internalUrl),
+        `invalid internalUrl on ${sku.id}`,
+      );
+      assert.ok(
+        resolved.agencyUrl && isValidStripePaymentLink(resolved.agencyUrl),
+        `invalid agencyUrl on ${sku.id}`,
+      );
+      assert.equal(
+        resolved.internalUrl.includes("/test_"),
+        false,
+        `expected live-mode internalUrl on ${sku.id}`,
+      );
+      assert.equal(
+        resolved.agencyUrl.includes("/test_"),
+        false,
+        `expected live-mode agencyUrl on ${sku.id}`,
+      );
+      assert.equal(
+        seenStripeUrls.has(resolved.internalUrl),
+        false,
+        `duplicate Stripe URL ${resolved.internalUrl}`,
+      );
+      seenStripeUrls.add(resolved.internalUrl);
+      assert.equal(
+        seenStripeUrls.has(resolved.agencyUrl),
+        false,
+        `duplicate Stripe URL ${resolved.agencyUrl}`,
+      );
+      seenStripeUrls.add(resolved.agencyUrl);
     }
+    assert.equal(seenStripeUrls.size, 58, "expected 58 unique live Stripe Payment Links");
 
     const stripeSrc = await readFile(
       path.join(ROOT_DIR, "src", "lib", "stripe-checkout.ts"),
