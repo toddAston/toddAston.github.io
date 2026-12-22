@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import { parsePostDocument } from "../src/lib/frontmatter.ts";
+import { scanTextForLeaks } from "../src/lib/leak-scanner.ts";
+import { loadAllPostsFromDisk } from "../src/lib/posts-fs.ts";
+
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const STAGED_POSTS_DIR = path.join(ROOT_DIR, "staged-posts");
+const STAGED_LINKEDIN_DIR = path.join(ROOT_DIR, "staged-linkedin");
+const BUNDLES_PAGE_PATH = path.join(ROOT_DIR, "src", "pages", "bundles", "index.astro");
+const SAMPLES_DIR = path.join(ROOT_DIR, "public", "samples");
+
+describe("pre-built 30-essay staging backlog & 6 live posts", () => {
+  it("validates all live and staged Production Scar posts with zero collisions or leaks", async () => {
+    const livePosts = await loadAllPostsFromDisk();
+    assert.ok(livePosts.length >= 6, `expected >= 6 live posts, found ${livePosts.length}`);
+
+    const seenSlugs = new Set(livePosts.map((p) => p.frontmatter.slug));
+    const seenScars = new Set(livePosts.map((p) => p.frontmatter.scarId));
+
+    const stagedFiles = (await readdir(STAGED_POSTS_DIR)).filter((f) => f.endsWith(".md")).sort();
+    assert.equal(livePosts.length + stagedFiles.length, 36, "expected 36 total Production Scar posts");
+
+    for (const filename of stagedFiles) {
+      const raw = await readFile(path.join(STAGED_POSTS_DIR, filename), "utf8");
+      assert.deepEqual(scanTextForLeaks(raw, `staged-posts/${filename}`), []);
+      const parsed = parsePostDocument(raw, `staged-posts/${filename}`);
+      assert.equal(seenSlugs.has(parsed.frontmatter.slug), false, `duplicate slug ${parsed.frontmatter.slug}`);
+      assert.equal(seenScars.has(parsed.frontmatter.scarId), false, `duplicate scarId ${parsed.frontmatter.scarId}`);
+      seenSlugs.add(parsed.frontmatter.slug);
+      seenScars.add(parsed.frontmatter.scarId);
+    }
+
+    const linkedinFiles = (await readdir(STAGED_LINKEDIN_DIR))
+      .filter((f) => /^SCAR-\d+\.md$/.test(f))
+      .sort();
+    assert.equal(linkedinFiles.length, 30, "expected 30 staged LinkedIn cuts");
+    for (const filename of linkedinFiles) {
+      const raw = await readFile(path.join(STAGED_LINKEDIN_DIR, filename), "utf8");
+      assert.deepEqual(scanTextForLeaks(raw, `staged-linkedin/${filename}`), []);
+    }
+  });
+});
+
+describe("/bundles/ storefront & public allowlist boundary", () => {
+  it("ships 29 free evaluation sample ZIPs, zero RELEASE archives, and clean dialog markup", async () => {
+    const sampleFiles = await readdir(SAMPLES_DIR);
+    const freeZips = sampleFiles.filter((f) => f.endsWith("-FREE-SAMPLE.zip"));
+    const paidZips = sampleFiles.filter((f) => f.endsWith("-RELEASE.zip"));
+
+    assert.equal(freeZips.length, 29, "expected 29 public -FREE-SAMPLE.zip archives");
+    assert.equal(paidZips.length, 0, "paid -RELEASE.zip archives must never be placed in public/");
+
+    const pageSource = await readFile(BUNDLES_PAGE_PATH, "utf8");
+    assert.ok(pageSource.includes('closedby="any"'), "expected light-dismiss native dialog");
+    assert.deepEqual(scanTextForLeaks(pageSource, "src/pages/bundles/index.astro"), []);
+  });
+});

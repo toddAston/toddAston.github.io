@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Qkxjp5egvrNzdumQAau7gE",debug:true});</script>
+  <script>
+  oaiq(
+  "measure",
+  "page_viewed",
+  { type: "contents" }
+);
+</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="data:,">
+    <title>Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge AST Graph and a 54-Run Paired RAG A/B — Todd Aston</title>
+    <meta name="description" content="Paid paired A/B evaluations showing why a 711,101-edge static AST impact graph shipped zero patches while burning $3.98 of a $4.00 cap, and why binding semantic vector search on small repositories added an 8% input-token tax for zero pass@1 gain.">
+    <meta name="author" content="Todd Aston">
+    <link rel="canonical" href="https://toddaston.github.io/posts/two-expensive-agent-tools-lost-to-grep/">
+    <link rel="alternate" type="application/rss+xml" title="Todd Aston — Engineering Notes RSS" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge AST Graph and a 54-Run Paired RAG A/B — Todd Aston">
+    <meta property="og:description" content="Paid paired A/B evaluations showing why a 711,101-edge static AST impact graph shipped zero patches while burning $3.98 of a $4.00 cap, and why binding semantic vector search on small repositories added an 8% input-token tax for zero pass@1 gain.">
+    <meta property="og:url" content="https://toddaston.github.io/posts/two-expensive-agent-tools-lost-to-grep/">
+    <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge AST Graph and a 54-Run Paired RAG A/B — Todd Aston">
+    <meta name="twitter:description" content="Paid paired A/B evaluations showing why a 711,101-edge static AST impact graph shipped zero patches while burning $3.98 of a $4.00 cap, and why binding semantic vector search on small repositories added an 8% input-token tax for zero pass@1 gain.">
+    <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+  <link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand-group">
+      <a class="brand-name" href="/">Todd Aston</a>
+      <span class="brand-role">Systems Around Coding Agents</span>
+    </div>
+
+    <div class="nav-row">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+                <a href="/" aria-current="page">
+                  Writing
+                </a>
+              </li><li>
+                <a href="/work/">
+                  Work
+                </a>
+              </li><li>
+                <a href="/books/">
+                  Books &amp; Code
+                </a>
+              </li><li>
+                <a href="/bundles/">
+                  Bundles
+                </a>
+              </li><li>
+                <a href="/about/">
+                  About
+                </a>
+              </li>
+        </ul>
+      </nav>
+
+      <div class="util-links">
+        <a class="rss-link" href="/rss.xml" aria-label="RSS Feed">RSS</a>
+        <button class="theme-toggle" type="button" id="theme-toggle">
+          <span class="theme-label-dark">Dark</span>
+          <span class="theme-label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script type="module">const o=document.getElementById("theme-toggle"),t=document.querySelector('meta[name="color-scheme"]'),c=window.matchMedia("(prefers-color-scheme: dark)");function a(){const e=t?.content??"light dark";return e==="dark"||e==="light"?e:c.matches?"dark":"light"}o?.addEventListener("click",()=>{if(!t)return;const r=a()==="dark"?"light":"dark",n=c.matches?"dark":"light";try{r===n?(localStorage.removeItem("color-scheme"),t.content="light dark"):(localStorage.setItem("color-scheme",r),t.content=r)}catch{t.content=r}});window.addEventListener("storage",e=>{e.key==="color-scheme"&&t&&(t.content=e.newValue==="light"||e.newValue==="dark"?e.newValue:"light dark")});</script>
+    <main id="main-content" class="shell">
+      
+  <article class="article-wrap">
+    <a class="back-crumb" href="/">&larr; All engineering notes</a>
+    <h1>Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge AST Graph and a 54-Run Paired RAG A/B</h1>
+    <aside class="provenance-box" aria-label="Article provenance and empirical scope">
+  <dl>
+    <dt>Published</dt>
+    <dd>
+      <time datetime="2026-12-16">Dec 16, 2026</time>
+      &middot; 4 min read &middot; Benchmarks &amp; Cost Cliffs
+    </dd>
+    <dt>Key Result</dt>
+    <dd>711,101 edges lost 0-2 to grep ($3.98/$4.00 burned); 54-run RAG A/B p = 0.12 (+8% token tax)</dd>
+    <dt>Provenance</dt>
+    <dd>Darwin_Godel_Machine commits 0ee3d36b &amp; c24bd92d; replicate commits 16a9f8e7, 7da523f1, 20f3bce</dd>
+  </dl>
+</aside>
+
+    <div class="prose">
+      <p>Work on coding agents long enough and <code>grep</code> plus <code>read_file</code> starts to feel too primitive. The obvious next step is building a static AST call-graph index and semantic vector search (RAG).</p>
+<p>I built both, tested both in paid paired A/B runs, and ended up gating both off by default on ordinary repositories.</p>
+<p>Here are the numbers and failure modes from those two experiments.</p>
+<hr>
+<h2 id="1-127059-symbols-711101-edges-zero-merged-patches">1. 127,059 Symbols, 711,101 Edges, Zero Merged Patches</h2>
+<p>The hypothesis was straightforward: coding agents break callers in multi-file repositories because lexical search misses structural reverse dependencies. If we pre-index the codebase with Python <code>ast</code> and JS/TS/TSX <code>tree-sitter</code>, then require the planner to dispose of every reverse-dependency <code>ImpactItem</code> (<code>change_required</code>, <code>verified_unaffected</code>, <code>unresolved</code>), broken callers should drop.</p>
+<p>Building the indexer was fun engineering:</p>
+<ul>
+<li>Across 1,314 tracked files, it extracted 127,059 symbols and 711,101 relationships into a 163 MB compressed cache.</li>
+<li>Along the way we had to work around a native <code>py-tree-sitter</code> 0.26.0 segfault past line or column 256 (borrowed-reference C accessors) and fix a lookup bottleneck where loading a warm cache initially took 91.7s instead of 18.7s.</li>
+</ul>
+<p>Then we ran an 8-campaign paid A/B against plain <code>grep</code> and <code>read_file</code>:</p>
+<ol>
+<li><strong>No recall lift on file localization.</strong> On the initial Python and JS pairs, plain <code>grep</code>/read and the 711,101-edge graph cited the exact same 5/5 and 6/6 source regions.</li>
+<li><strong>0-for-2 versus 2-for-2 on working patches.</strong> On the follow-up Python bug pairs with runtime holdout tests, both plain-<code>grep</code> runs shipped working fixes ($0.19 and $0.30). Both AST-graph runs shipped zero patches:
+<ul>
+<li>Under strict mode (<code>on_incomplete="defer"</code>), the planner stalled on ambiguous dynamic <code>records.append</code> call edges.</li>
+<li>Under permissive mode (<code>on_incomplete="record"</code>), copying dozens of long hash IDs into structured disposition payloads caused the planner to trip duplicate and scope validators.</li>
+</ul>
+</li>
+<li><strong>Burning $3.98 of a $4.00 cap on static edge paperwork.</strong> In a follow-up run on a seeded repair task, a common helper fanned out to 564 <code>pending</code> impact items. The planner spent 260 model requests and 285 tool calls reviewing 45 of the 564 edges, spent $3.98 of its $4.00 cap, and exited on <code>budget_exhausted</code> before editing a line of code.</li>
+</ol>
+<p>Static reverse-dependency graphs over-approximate badly on common method names (<code>append</code>, <code>get</code>, <code>.d.ts</code> exports). Turning static call edges into mandatory model paperwork turns <code>O(1)</code> edits into <code>O(fanout)</code> busywork. Expose AST lookups on demand for navigation, not as a mandatory per-edge checklist.</p>
+<hr>
+<h2 id="2-11-semantic-searches-against-an-empty-table-and-a-54-run-paired-ab">2. 11 Semantic Searches Against an Empty Table, and a 54-Run Paired A/B</h2>
+<p>In a separate repository (<code>replicate</code>), we ran a 30-run study (10 models across 3 tasks) to evaluate <code>vector_search</code>.</p>
+<p>In the tool logs, <code>vector_search</code> was called 11 times. All 11 times, the model immediately ignored it and fell back to <code>grep</code> or <code>read_file</code> to locate the answer.</p>
+<p>We nearly deleted <code>vector_search</code> on the spot for noisy embeddings. Before doing that, we upgraded trace logging to record full tool-return bodies instead of tool names alone.</p>
+<p>Every <code>vector_search</code> call in every benchmark run had returned:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>No matching passages in the index.</span></span></code></pre>
+<p><strong>First bug (silent path split):</strong> The ingest pipeline wrote to <code>&#x3C;root>/data</code>, while the study runner opened <code>eval/model_study/.data</code>. In normal CLI usage those paths resolved to the same place; inside the study runner, <code>vector_search</code> opened a fresh empty table. Models were not ignoring bad embeddings. They were recovering cleanly from an empty index.</p>
+<p><strong>Second finding (the post-fix A/B):</strong> We unified the data path (<code>7da523f1</code>) and ran a 54-run paired A/B (9 models across 6 tasks on 14-file and 40-file corpora):</p>
+<ul>
+<li>File precision jumped to 100% (6/6 on <code>vector_hit_next_read</code>): whenever a model read a file after <code>vector_search</code>, it opened the top hit.</li>
+<li>Aggregate <code>pass@1</code> came out to 70% with vector search versus 78% without it (38/54 versus 42/54).</li>
+<li>Paired disagreement analysis (<code>ab_vector.py</code>) showed 50/54 identical outcomes, 0 wins, and 4 losses, and none of the 4 losing runs had called <code>vector_search</code> at all (exact two-sided sign test p = 0.12, ordinary sampling noise).</li>
+<li>Even when unused, advertising the <code>vector_search</code> JSON schema added 986 input tokens per run (+8%) for zero solve-rate gain on corpora under 40 files.</li>
+</ul>
+<p>We ended up decoupling index builds from tool binding, setting <code>vector_min_bind_files = 25</code> and reporting <code>"Vector tool: withheld"</code> in <code>status</code> on small workspaces.</p>
+<h2 id="three-practical-takeaways">Three Practical Takeaways</h2>
+<ol>
+<li>Log full tool return bodies before judging agent trajectories. An empty index and bad embeddings look identical when traces only record tool names.</li>
+<li>Pair your evaluation runs and check an exact sign or McNemar test. Four random flips across 54 runs (p = 0.12) look like an 8-point regression if you only compare aggregate pass rates (70% versus 78%; we put our zero-dependency paired McNemar and bootstrap check in <code>evidence-gates</code> for this reason).</li>
+<li>Every bound tool schema pays a permanent token tax. Until a repository outgrows <code>grep</code>, withholding redundant retrieval tools saves budget without hurting accuracy.</li>
+</ol>
+<hr>
+<p>Monograph and zero-dependency Python packages (<code>brief-guard</code>, <code>hermit-sandbox</code>, <code>evidence-gates</code>, <code>workbench</code>, <code>durable-supervisor</code>): <a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents"><em>Engineering Long-Horizon AI Agents</em></a>.</p>
+    </div>
+
+    <footer class="article-colophon">
+      <p>
+        Written by <strong>Todd Aston</strong>. Questions, corrections, or war stories:
+        <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a> &middot;
+        <a href="/rss.xml">RSS</a> &middot;
+        <a href="/work/">Systems case studies</a> &middot;
+        <a href="/books/">Open-source code &amp; monograph</a>.
+      </p>
+      <p class="mono" style="font-size: 0.8rem; margin-block-end: 0;">
+            <span>
+                Earlier: <a href="/posts/epistemic-paralysis-add-two-plus-two/">Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0</a>
+              </span>
+            <span> &middot; </span>
+            <span>
+                Newer: <a href="/posts/mocked-tests-passed-postgres-17-blew-up/">288 Lines of Mocked Unit Tests Passed. 99 Seconds Later, Real PostgreSQL 17 Blew Up on WHERE.</a>
+              </span>
+          </p>
+    </footer>
+  </article>
+
+    </main>
+    <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>&copy; 2026 Todd Aston</span>
+    <div class="footer-links">
+      <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
+      <a href="https://github.com/toddAston">GitHub</a>
+      <a href="https://www.linkedin.com/in/william-todd-aston-448652116/">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>
+  </body></html>

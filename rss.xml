@@ -5,8 +5,40 @@
     <link>https://toddaston.github.io/</link>
     <description>Working log and project notes on the systems and subsystems around coding agents by Todd Aston.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://toddaston.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File (-364 Lines 3h Later)</title>
+      <link>https://toddaston.github.io/posts/subagents-invented-bureaucracy-nine-review-rounds/</link>
+      <guid isPermaLink="true">https://toddaston.github.io/posts/subagents-invented-bureaucracy-nine-review-rounds/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Multi-Agent &amp; Specs</category>
+      <description>How a mandatory pre-task LLM critic gate turned cataloging 45 historical pytest failures into 9 review rounds, 18+ subagent sessions, 28 process findings, and a .git/index ctime Catch-22 before I deleted the gate three hours later. [9 review rounds, 18+ subagents, 28 findings for 1 JSON file -&gt; -364-line delete 3h later]</description>
+    </item>
+    <item>
+      <title>288 Lines of Mocked Unit Tests Passed. 99 Seconds Later, Real PostgreSQL 17 Blew Up on WHERE.</title>
+      <link>https://toddaston.github.io/posts/mocked-tests-passed-postgres-17-blew-up/</link>
+      <guid isPermaLink="true">https://toddaston.github.io/posts/mocked-tests-passed-postgres-17-blew-up/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Postgres, POSIX &amp; State</category>
+      <description>Why WHERE c.relkind = &apos;S&apos; AND has_sequence_privilege(...) passed 288 lines of mocked cursor tests and crashed 99 seconds into a PostgreSQL 17 production deploy, and how CASE WHEN fixes planner predicate reordering. [288 lines of mocked tests green -&gt; live PG17 crash in 99 seconds]</description>
+    </item>
+    <item>
+      <title>Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge AST Graph and a 54-Run Paired RAG A/B</title>
+      <link>https://toddaston.github.io/posts/two-expensive-agent-tools-lost-to-grep/</link>
+      <guid isPermaLink="true">https://toddaston.github.io/posts/two-expensive-agent-tools-lost-to-grep/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Benchmarks &amp; Cost Cliffs</category>
+      <description>Paid paired A/B evaluations showing why a 711,101-edge static AST impact graph shipped zero patches while burning $3.98 of a $4.00 cap, and why binding semantic vector search on small repositories added an 8% input-token tax for zero pass@1 gain. [711,101 edges lost 0-2 to grep ($3.98/$4.00 burned); 54-run RAG A/B p = 0.12 (+8% token tax)]</description>
+    </item>
+    <item>
+      <title>Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0</title>
+      <link>https://toddaston.github.io/posts/epistemic-paralysis-add-two-plus-two/</link>
+      <guid isPermaLink="true">https://toddaston.github.io/posts/epistemic-paralysis-add-two-plus-two/</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Multi-Agent &amp; Specs</category>
+      <description>Ten upstream discovery and verification roles spent 28 API requests inspecting a deliberate one-character subtraction bug in add(a, b) and closed the run as declined because untested caveats multiplied across handoffs. [10 LLM calls, $0.0165, 0 AWS tasks: declined fixing add(2, 2) == 0]</description>
+    </item>
     <item>
       <title>Paralysis by Specification: Testing 5 Classic Requirements Formats on Identical Coding Agents, and Why Combining All 5 Tied for Dead Last</title>
       <link>https://toddaston.github.io/posts/paralysis-by-specification/</link>

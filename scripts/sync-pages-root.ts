@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST_DIR = path.join(ROOT_DIR, "dist");
 
-const MANAGED_ROOT_DIRS = ["_astro", "about", "books", "posts", "work"] as const;
+const MANAGED_ROOT_DIRS = ["_astro", "about", "books", "bundles", "posts", "samples", "work"] as const;
 
 async function main(): Promise<void> {
   for (const dirName of MANAGED_ROOT_DIRS) {

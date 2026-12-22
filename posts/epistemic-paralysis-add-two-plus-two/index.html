@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Qkxjp5egvrNzdumQAau7gE",debug:true});</script>
+  <script>
+  oaiq(
+  "measure",
+  "page_viewed",
+  { type: "contents" }
+);
+</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="data:,">
+    <title>Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0 — Todd Aston</title>
+    <meta name="description" content="Ten upstream discovery and verification roles spent 28 API requests inspecting a deliberate one-character subtraction bug in add(a, b) and closed the run as declined because untested caveats multiplied across handoffs.">
+    <meta name="author" content="Todd Aston">
+    <link rel="canonical" href="https://toddaston.github.io/posts/epistemic-paralysis-add-two-plus-two/">
+    <link rel="alternate" type="application/rss+xml" title="Todd Aston — Engineering Notes RSS" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0 — Todd Aston">
+    <meta property="og:description" content="Ten upstream discovery and verification roles spent 28 API requests inspecting a deliberate one-character subtraction bug in add(a, b) and closed the run as declined because untested caveats multiplied across handoffs.">
+    <meta property="og:url" content="https://toddaston.github.io/posts/epistemic-paralysis-add-two-plus-two/">
+    <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0 — Todd Aston">
+    <meta name="twitter:description" content="Ten upstream discovery and verification roles spent 28 API requests inspecting a deliberate one-character subtraction bug in add(a, b) and closed the run as declined because untested caveats multiplied across handoffs.">
+    <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+  <link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand-group">
+      <a class="brand-name" href="/">Todd Aston</a>
+      <span class="brand-role">Systems Around Coding Agents</span>
+    </div>
+
+    <div class="nav-row">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+                <a href="/" aria-current="page">
+                  Writing
+                </a>
+              </li><li>
+                <a href="/work/">
+                  Work
+                </a>
+              </li><li>
+                <a href="/books/">
+                  Books &amp; Code
+                </a>
+              </li><li>
+                <a href="/bundles/">
+                  Bundles
+                </a>
+              </li><li>
+                <a href="/about/">
+                  About
+                </a>
+              </li>
+        </ul>
+      </nav>
+
+      <div class="util-links">
+        <a class="rss-link" href="/rss.xml" aria-label="RSS Feed">RSS</a>
+        <button class="theme-toggle" type="button" id="theme-toggle">
+          <span class="theme-label-dark">Dark</span>
+          <span class="theme-label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script type="module">const o=document.getElementById("theme-toggle"),t=document.querySelector('meta[name="color-scheme"]'),c=window.matchMedia("(prefers-color-scheme: dark)");function a(){const e=t?.content??"light dark";return e==="dark"||e==="light"?e:c.matches?"dark":"light"}o?.addEventListener("click",()=>{if(!t)return;const r=a()==="dark"?"light":"dark",n=c.matches?"dark":"light";try{r===n?(localStorage.removeItem("color-scheme"),t.content="light dark"):(localStorage.setItem("color-scheme",r),t.content=r)}catch{t.content=r}});window.addEventListener("storage",e=>{e.key==="color-scheme"&&t&&(t.content=e.newValue==="light"||e.newValue==="dark"?e.newValue:"light dark")});</script>
+    <main id="main-content" class="shell">
+      
+  <article class="article-wrap">
+    <a class="back-crumb" href="/">&larr; All engineering notes</a>
+    <h1>Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0</h1>
+    <aside class="provenance-box" aria-label="Article provenance and empirical scope">
+  <dl>
+    <dt>Published</dt>
+    <dd>
+      <time datetime="2026-12-13">Dec 13, 2026</time>
+      &middot; 2 min read &middot; Multi-Agent &amp; Specs
+    </dd>
+    <dt>Key Result</dt>
+    <dd>10 LLM calls, $0.0165, 0 AWS tasks: declined fixing add(2, 2) == 0</dd>
+    <dt>Provenance</dt>
+    <dd>crucible-all-roles-evidence-20261019 (c-01a152d5be823b0fb459), commit b5fac131</dd>
+  </dl>
+</aside>
+
+    <div class="prose">
+      <p>To qualify all 18 live LLM roles in my coding harness against AWS Fargate execution gates, I gave the pipeline a deliberately trivial bug:</p>
+<ul>
+<li><code>calc.py</code> defined <code>def add(a, b): return a - b</code>.</li>
+<li><code>check.py</code> asserted <code>add(2, 2) == 4</code> (and failed with <code>expected 4, got 0</code>).</li>
+</ul>
+<p>One character (<code>-</code> to <code>+</code>). No tricks.</p>
+<p>Ten upstream discovery and verification roles inspected the repository. Model spend came to $0.0165 across 28 API requests. AWS tasks launched: zero.</p>
+<p>The pipeline closed the run with <code>status = "declined"</code>.</p>
+<p>Each role had been given a reasonable instruction on its own:</p>
+<ul>
+<li>The <strong>Evidence Skeptic</strong> was required to record a <code>strongest_alternative_explanation</code>. At 0.98 confidence, it wrote: <em>“The function could intentionally implement subtraction despite its name, with the check being stale.”</em></li>
+<li>The <strong>Evidence Judge</strong> (0.99 confidence) carried that caveat forward so uncertainty would not get dropped between stages.</li>
+<li>The <strong>Discovery Synthesizer</strong> was told never to invent authority or pad a weak packet: <em>“Decline when unsupported.”</em></li>
+</ul>
+<p>Reading the upstream summaries instead of re-checking the source files directly, the Synthesizer wrote: <em>“It does not establish that the check reflects intended behavior rather than being stale, so a correctness opportunity cannot be well-founded.”</em></p>
+<p>Ten frontier model calls talked themselves out of fixing <code>add(2, 2) == 0</code>.</p>
+<p>Two changes fixed this in commit <code>b5fac131</code>:</p>
+<ol>
+<li><strong>Epistemic caution multiplies across handoffs.</strong> When one role is prompted to invent counter-hypotheses and a downstream role is penalized for acting under uncertainty, untested caveats turn into positive counterevidence.</li>
+<li><strong>Synthesizers have to read primary files, not just upstream summaries.</strong> We added an explicit rule: <em>“Missing an authority label does not make a failing check stale. ‘The check may be stale’ is an alternative explanation to test against call sites and names, not counterevidence by itself.”</em></li>
+</ol>
+<p>Adding more reviewer roles does not make a multi-agent pipeline more reliable on its own. Without explicit rules for weighing uncertainty against primary code, extra critics mostly find better-worded reasons to do nothing.</p>
+    </div>
+
+    <footer class="article-colophon">
+      <p>
+        Written by <strong>Todd Aston</strong>. Questions, corrections, or war stories:
+        <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a> &middot;
+        <a href="/rss.xml">RSS</a> &middot;
+        <a href="/work/">Systems case studies</a> &middot;
+        <a href="/books/">Open-source code &amp; monograph</a>.
+      </p>
+      <p class="mono" style="font-size: 0.8rem; margin-block-end: 0;">
+            <span>
+                Earlier: <a href="/posts/paralysis-by-specification/">Paralysis by Specification: Testing 5 Classic Requirements Formats on Identical Coding Agents, and Why Combining All 5 Tied for Dead Last</a>
+              </span>
+            <span> &middot; </span>
+            <span>
+                Newer: <a href="/posts/two-expensive-agent-tools-lost-to-grep/">Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge AST Graph and a 54-Run Paired RAG A/B</a>
+              </span>
+          </p>
+    </footer>
+  </article>
+
+    </main>
+    <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>&copy; 2026 Todd Aston</span>
+    <div class="footer-links">
+      <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
+      <a href="https://github.com/toddAston">GitHub</a>
+      <a href="https://www.linkedin.com/in/william-todd-aston-448652116/">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>
+  </body></html>

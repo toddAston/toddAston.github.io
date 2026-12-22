@@ -1,0 +1,1086 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  BUNDLE_FAQS,
+  CATALOG_META,
+  HOST_COMPATIBILITY,
+  LICENSE_GRANT_ROWS,
+  LIVE_EXERCISES,
+  PLAYBOOK_STAGES,
+  PUBLIC_BUNDLE_SKUS,
+  SUITE_COMPARISON_ROWS,
+  formatBytesKiB,
+} from "../../lib/bundles-data.ts";
+import { SITE_META } from "../../lib/site.ts";
+import "../../styles/bundles.css";
+
+const skusById = new Map(PUBLIC_BUNDLE_SKUS.map((sku) => [sku.id, sku]));
+
+const catalogJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: `${CATALOG_META.name} · Edition ${CATALOG_META.edition}`,
+  description:
+    "24 local-first workflow verification bundles (B01-B24) and 5 multi-stage suites (C01-C05) with deterministic Python 3.10+ evidence checks, SHA-256 verified free evaluation samples, and named human review boundaries.",
+  numberOfItems: CATALOG_META.totalSkus,
+  url: `${SITE_META.siteUrl}/bundles/`,
+  itemListElement: PUBLIC_BUNDLE_SKUS.map((sku, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `${sku.id} · ${sku.title}`,
+    description: sku.pitch,
+    url: `${SITE_META.siteUrl}/bundles/#sku-${sku.id}`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Agent Knowledge Bundles"
+  description="24 offline-first workflow verification bundles (B01-B24) and 5 multi-stage suites (C01-C05) by Todd Aston. Inspect held records in the browser and download SHA-256 verified free evaluation ZIPs."
+  canonicalPath="/bundles/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(catalogJsonLd)} />
+
+  <div class="bundles-page">
+    <p
+      id="bundles-live-announcer"
+      class="visually-hidden"
+      aria-live="polite"
+      aria-atomic="true"
+    ></p>
+
+    <!-- ====================================================================
+         1. Monograph Product Stage & Operating Boundaries
+         ==================================================================== -->
+    <section class="bundles-hero" aria-labelledby="bundles-title">
+      <div class="bundles-hero-grid">
+        <div>
+          <p class="bundles-eyebrow">
+            Edition {CATALOG_META.edition} &middot; 29 Verified Workflow &amp; Suite Packages
+          </p>
+          <h1 id="bundles-title">Agent Knowledge Bundles</h1>
+          <p class="bundles-subtitle">
+            Local Python 3.10+ evidence gates, deterministic workpapers, and portable skill packs
+            that hold ambiguous records before a human signs off
+          </p>
+          <p class="bundles-lead">
+            A product catalog built around decisions you can inspect before buying: one synthetic
+            intake, one plausible mistake, and one checked workpaper packet
+            (<code>decisions.csv</code>, <code>holds.csv</code>, and <code>receipt.json</code>).
+            Every package runs locally without visitor telemetry or automatic external writes, and
+            every workflow stops at a named human review owner.
+          </p>
+          <ul class="bundles-boundary-list">
+            <li>
+              <strong>Check a decision first:</strong> Test four live intake exercises below or
+              download any of the 29 verified <code>-FREE-SAMPLE.zip</code> evaluation packets with
+              published SHA-256 digests.
+            </li>
+            <li>
+              <strong>Portable across 9 host modes:</strong> Structured for Claude Code, OpenAI
+              Codex CLI, Google Antigravity, Cursor, Windsurf, Roo Code, Cline, Claude Projects,
+              and offline Python CLI or RAG setups.
+            </li>
+            <li>
+              <strong>Transparent scope &amp; rights:</strong> Explicit Internal vs. Agency license
+              grants, disclosed <code>B05</code> suite overlap across <code>C01</code> and
+              <code>C02</code>, and preserved <code>CC BY-SA 4.0</code> open-license terms on
+              <code>B20</code> (and <code>C04</code>). No unproven ROI, conversion multiple, or
+              time-saving claims.
+            </li>
+          </ul>
+        </div>
+
+        <aside class="bundles-action-card" aria-label="Evaluation and catalog navigation">
+          <div class="bnd-cta-stack">
+            <a class="bnd-btn-primary" href="#exercises">
+              Try 4 Held-Record Exercises&nbsp;&darr;
+            </a>
+            <a class="bnd-btn-secondary" href="#catalog">
+              Browse 29 SKUs &amp; Free ZIPs&nbsp;&darr;
+            </a>
+          </div>
+          <ul class="bundles-quick-facts" role="list">
+            <li>24 bundles (B01-B24) + 5 suites (C01-C05)</li>
+            <li>
+              29 public <code>-FREE-SAMPLE.zip</code> archives ({formatBytesKiB(
+                CATALOG_META.totalFreeSampleBytes,
+              )} total)
+            </li>
+            <li>Runtime: Python 3.10+ stdlib &middot; offline-capable</li>
+            <li>
+              Inquiries &amp; fulfillment:
+              <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="bundles-jumps" aria-label="Bundles page sections">
+      <ul>
+        <li><a href="#exercises">1. Predict the Held Record (4 Live Exercises)</a></li>
+        <li><a href="#catalog">2. Filterable 29-SKU Catalog</a></li>
+        <li><a href="#suites-and-licenses">3. Suite Math &amp; License Grants</a></li>
+        <li><a href="#disclosures">4. Host Matrix, Disclosures &amp; FAQ</a></li>
+      </ul>
+    </nav>
+
+    <!-- ====================================================================
+         2. 4 Interactive "Predict-the-Held-Record" Live Browser Exercises
+         ==================================================================== -->
+    <section id="exercises" class="bundles-section" aria-labelledby="exercises-heading">
+      <div class="bundles-section-head">
+        <p class="section-eyebrow">Live Previews &middot; Synthetic Free-Sample Cases</p>
+        <h2 id="exercises-heading">Predict Which Record Gets Held Before Release</h2>
+        <p>
+          Inspect sanitized synthetic records taken directly from the verified free-sample archives
+          for <code>B01</code>, <code>B09</code>, <code>B11</code>, and <code>C04</code>. Click
+          <strong>Predict: HOLD</strong> or <strong>Predict: ACCEPT</strong> on any record to
+          compare your call against the deterministic check, hold reason code, and clearing
+          evidence.
+        </p>
+      </div>
+
+      <div class="exercises-stack">
+        {
+          LIVE_EXERCISES.map((ex) => (
+            <article class="exercise-card" data-exercise-id={ex.id}>
+              <div class="exercise-header">
+                <span class="exercise-stage-tag">{ex.stageLabel}</span>
+                <span class="exercise-run-meta">{ex.runSummary}</span>
+              </div>
+              <h3>{ex.title}</h3>
+              <p class="exercise-prompt">{ex.promptQuestion}</p>
+
+              <div class="exercise-records-grid">
+                {ex.records.map((rec) => {
+                  const isHold = rec.expectedDisposition === "HOLD";
+                  return (
+                    <div
+                      class="intake-record"
+                      data-record-card
+                      data-record-id={rec.recordId}
+                      data-expected={rec.expectedDisposition}
+                      data-revealed="false"
+                    >
+                      <div>
+                        <div class="record-head-line">
+                          <span class="record-id-pill">{rec.recordId}</span>
+                          <span class="record-title">{rec.heading}</span>
+                        </div>
+                        <code class="record-citation">{rec.citation}</code>
+
+                        <dl class="record-fields">
+                          {rec.fields.map((f) => (
+                            <div class="record-field-row">
+                              <dt>{f.label}</dt>
+                              <dd>{f.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+
+                      <div class="record-interaction">
+                        <div class="record-actions">
+                          <button
+                            type="button"
+                            class="predict-btn predict-btn--hold"
+                            data-predict-btn="HOLD"
+                            aria-pressed="false"
+                            aria-label={`Predict HOLD for record ${rec.recordId}`}
+                          >
+                            Predict: HOLD
+                          </button>
+                          <button
+                            type="button"
+                            class="predict-btn predict-btn--accept"
+                            data-predict-btn="ACCEPTED"
+                            aria-pressed="false"
+                            aria-label={`Predict ACCEPT for record ${rec.recordId}`}
+                          >
+                            Predict: ACCEPT
+                          </button>
+                        </div>
+
+                        <div
+                          class={`record-verdict ${
+                            isHold ? "record-verdict--hold" : "record-verdict--accept"
+                          }`}
+                          data-verdict-box
+                          hidden
+                        >
+                          <div class="verdict-badges">
+                            <span
+                              class={
+                                isHold ? "verdict-status-tag--hold" : "verdict-status-tag--accept"
+                              }
+                            >
+                              {isHold ? "CHECKED: HELD" : "CHECKED: ACCEPTED"} &middot;{" "}
+                              {rec.reasonCode}
+                            </span>
+                            <span class="verdict-call-feedback" data-call-feedback></span>
+                          </div>
+                          <p class="verdict-headline">{rec.verdictHeadline}</p>
+                          <p class="verdict-body">{rec.explanation}</p>
+                          <p class="verdict-clearing">
+                            <strong>Clearing evidence &amp; owner:</strong> {rec.clearingEvidence}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div class="exercise-footer">
+                <div class="exercise-sample-box">
+                  <div class="exercise-sample-row">
+                    <a href={ex.sample.publicPath} download>
+                      <strong>Download {ex.sample.filename}</strong> ({formatBytesKiB(
+                        ex.sample.bytes,
+                      )})
+                    </a>
+                    <button
+                      type="button"
+                      class="util-btn"
+                      data-open-dialog={`dialog-${ex.skuId}`}
+                    >
+                      Open {ex.skuId} spec sheet
+                    </button>
+                  </div>
+                  <span class="exercise-sha">
+                    SHA-256: <code>{ex.sample.sha256}</code> &middot; Review owner:{" "}
+                    {ex.reviewOwner}
+                  </span>
+                  {ex.relatedSamples.length > 0 && (
+                    <span class="exercise-sha">
+                      Related member samples:{" "}
+                      {ex.relatedSamples.map((rel, idx) => (
+                        <>
+                          {idx > 0 && " · "}
+                          <a href={rel.publicPath} download>
+                            {rel.filename}
+                          </a>{" "}
+                          (<code>{rel.sha256.slice(0, 12)}&hellip;</code>)
+                        </>
+                      ))}
+                    </span>
+                  )}
+                </div>
+
+                <div class="exercise-util-btns">
+                  <button type="button" class="util-btn" data-exercise-reveal>
+                    Reveal checked run
+                  </button>
+                  <button type="button" class="util-btn" data-exercise-reset>
+                    Reset choices
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. Filterable 29-SKU Catalog (5 Playbook Stages + Native <dialog> Modals)
+         ==================================================================== -->
+    <section id="catalog" class="bundles-section" aria-labelledby="catalog-heading">
+      <div class="bundles-section-head">
+        <p class="section-eyebrow">Catalog &middot; 5 Suites (C01-C05) &amp; 24 Bundles (B01-B24)</p>
+        <h2 id="catalog-heading">Browse by Playbook Stage, Format, or Deliverable</h2>
+        <p>
+          Start with a single bundle for one workflow or compare a multi-bundle suite once the
+          individual handoffs fit your team. Individual purchases are never gated on a suite.
+        </p>
+      </div>
+
+      <search
+        class="catalog-controls"
+        aria-label="Filter knowledge bundles by playbook stage, package format, or keyword"
+      >
+        <div class="filter-row" role="group" aria-label="Filter by playbook stage">
+          <span class="filter-group-label">Stage:</span>
+          <button
+            type="button"
+            class="bnd-filter-pill"
+            data-stage-filter="all"
+            aria-pressed="true"
+          >
+            All stages (29)
+          </button>
+          {
+            PLAYBOOK_STAGES.map((st) => (
+              <button
+                type="button"
+                class="bnd-filter-pill"
+                data-stage-filter={st.id}
+                aria-pressed="false"
+              >
+                {st.label} ({st.skuIds.length})
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter by package format">
+          <span class="filter-group-label">Format:</span>
+          <button
+            type="button"
+            class="bnd-filter-pill"
+            data-kind-filter="all"
+            aria-pressed="true"
+          >
+            All formats (29)
+          </button>
+          <button
+            type="button"
+            class="bnd-filter-pill"
+            data-kind-filter="collection"
+            aria-pressed="false"
+          >
+            Multi-bundle suites C01-C05 (5)
+          </button>
+          <button
+            type="button"
+            class="bnd-filter-pill"
+            data-kind-filter="bundle"
+            aria-pressed="false"
+          >
+            Individual bundles B01-B24 (24)
+          </button>
+        </div>
+
+        <div class="search-input-row">
+          <div class="search-field-wrap">
+            <label for="bundle-query">Keyword:</label>
+            <input
+              id="bundle-query"
+              type="search"
+              placeholder="e.g. B01, three_way.csv, FinOps, PR review, cutover..."
+              autocomplete="off"
+            />
+          </div>
+          <p id="catalog-count" class="catalog-status-line">
+            Showing all 29 packages (5 suites and 24 individual bundles).
+          </p>
+        </div>
+      </search>
+
+      {
+        PLAYBOOK_STAGES.map((stage) => {
+          const stageSkus = stage.skuIds.flatMap((id) => {
+            const found = skusById.get(id);
+            return found ? [found] : [];
+          });
+
+          return (
+            <section
+              class="stage-group"
+              data-stage-section={stage.id}
+              aria-labelledby={`stage-heading-${stage.id}`}
+            >
+              <div class="stage-group-head">
+                <h3 id={`stage-heading-${stage.id}`}>
+                  {stage.label} ({stageSkus.length})
+                </h3>
+                <p class="stage-question">
+                  <strong>Buyer check:</strong> {stage.buyerQuestion} &middot;{" "}
+                  {stage.evidenceToVerify}
+                </p>
+              </div>
+
+              <div class="sku-grid">
+                {stageSkus.map((sku) => {
+                  const isCollection = sku.kind === "collection";
+                  const searchBlob = [
+                    sku.id,
+                    sku.title,
+                    sku.pitch,
+                    sku.description,
+                    sku.buyer,
+                    sku.stageLabel,
+                    ...sku.members,
+                    ...sku.includedInSuites,
+                    ...sku.deliverables.map((d) => d.file),
+                    ...sku.modules.map((m) => m.name),
+                  ]
+                    .join(" ")
+                    .toLowerCase();
+
+                  return (
+                    <article
+                      id={`sku-${sku.id}`}
+                      class={`sku-card ${isCollection ? "sku-card--collection" : ""}`}
+                      data-sku-card
+                      data-sku-id={sku.id}
+                      data-sku-stage={sku.stageId}
+                      data-sku-kind={sku.kind}
+                      data-sku-search={searchBlob}
+                    >
+                      <div>
+                        <div class="sku-top-badges">
+                          <span class="sku-id-badge">{sku.id}</span>
+                          <span class="sku-kind-badge">
+                            {isCollection
+                              ? `Suite (${sku.members.join(" + ")})`
+                              : sku.includedInSuites.length > 0
+                                ? `Bundle · In ${sku.includedInSuites.join(" & ")}`
+                                : "Bundle"}
+                          </span>
+                          {sku.specialNotices.map((notice) => (
+                            <span class="sku-notice-badge">{notice.badge}</span>
+                          ))}
+                        </div>
+
+                        <h4>{sku.title}</h4>
+
+                        <p class="sku-price-line">
+                          ${sku.pricesUsd.internal} Internal &middot; ${sku.pricesUsd.agency} Agency
+                          {sku.individualTotalsUsd && (
+                            <span class="sku-price-muted">
+                              {" "}
+                              (vs. ${sku.individualTotalsUsd.internal} / $
+                              {sku.individualTotalsUsd.agency} separate)
+                            </span>
+                          )}
+                        </p>
+
+                        <p class="sku-pitch">{sku.pitch}</p>
+
+                        <ul class="deliverable-pills" role="list" aria-label="Key deliverables">
+                          {sku.deliverables.slice(0, 5).map((d) => (
+                            <li class="deliverable-pill">{d.file}</li>
+                          ))}
+                          {sku.deliverables.length > 5 && (
+                            <li class="deliverable-pill">
+                              +{sku.deliverables.length - 5} more
+                            </li>
+                          )}
+                        </ul>
+
+                        <p class="sku-sample-note">
+                          Sample: {sku.freeSample.name} ({sku.freeSample.checkedResult})
+                        </p>
+                      </div>
+
+                      <div class="sku-card-actions">
+                        <button
+                          type="button"
+                          class="sku-spec-btn"
+                          data-open-dialog={`dialog-${sku.id}`}
+                          aria-label={`Inspect spec sheet and SHA-256 for ${sku.id} ${sku.title}`}
+                        >
+                          Spec &amp; SHA-256
+                        </button>
+                        <a
+                          class="sku-sample-link"
+                          href={sku.freeSample.publicPath}
+                          download
+                          aria-label={`Download free sample ZIP for ${sku.id} (${formatBytesKiB(
+                            sku.freeSample.bytes,
+                          )})`}
+                        >
+                          Free ZIP ({formatBytesKiB(sku.freeSample.bytes)})
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })
+      }
+
+      <!-- 29 Native Modal Spec Sheet Dialogs (Modern Web Guidance) -->
+      {
+        PUBLIC_BUNDLE_SKUS.map((sku) => {
+          const isCollection = sku.kind === "collection";
+          return (
+            <dialog
+              id={`dialog-${sku.id}`}
+              class="spec-dialog"
+              closedby="any"
+              aria-labelledby={`dialog-title-${sku.id}`}
+            >
+              <div class="spec-dialog-body">
+                <div class="spec-dialog-header">
+                  <div>
+                    <div class="sku-top-badges">
+                      <span class="sku-id-badge">{sku.id}</span>
+                      <span class="sku-kind-badge">
+                        {isCollection ? "Multi-Bundle Suite" : "Workflow Bundle"} &middot; v
+                        {sku.version} &middot; {sku.stageLabel}
+                      </span>
+                    </div>
+                    <h1 id={`dialog-title-${sku.id}`}>{sku.title}</h1>
+                  </div>
+                  <form method="dialog">
+                    <button
+                      type="submit"
+                      value="close"
+                      class="dialog-close-btn"
+                      autofocus
+                      aria-label={`Close ${sku.id} spec sheet`}
+                    >
+                      Close
+                    </button>
+                  </form>
+                </div>
+
+                {sku.specialNotices.map((notice) => (
+                  <div class="spec-notice-callout">
+                    <strong>{notice.badge}:</strong> {notice.text}
+                  </div>
+                ))}
+
+                <p>{sku.description}</p>
+
+                <dl class="spec-meta-dl">
+                  <dt>License tiers</dt>
+                  <dd>
+                    <strong>${sku.pricesUsd.internal} USD Internal</strong> /{" "}
+                    <strong>${sku.pricesUsd.agency} USD Agency</strong>
+                    {sku.individualTotalsUsd && sku.differenceVsIndividualUsd && (
+                      <>
+                        {" "}
+                        (Individual member totals: ${sku.individualTotalsUsd.internal} / $
+                        {sku.individualTotalsUsd.agency}; difference vs. exact members bought
+                        individually: ${sku.differenceVsIndividualUsd.internal} / $
+                        {sku.differenceVsIndividualUsd.agency})
+                      </>
+                    )}
+                  </dd>
+                  <dt>Intended buyer</dt>
+                  <dd>{sku.buyer}</dd>
+                  <dt>Review owner</dt>
+                  <dd>{sku.reviewOwner}</dd>
+                  <dt>Package counts</dt>
+                  <dd>
+                    {sku.counts.skills} skill entries &middot; {sku.counts.tools} local Python tool
+                    files &middot; {sku.counts.evals} evaluation cases ({sku.counts.scenarios}{" "}
+                    verified scenarios / {sku.counts.assertions.toLocaleString("en-US")} assertions)
+                  </dd>
+                  {isCollection ? (
+                    <>
+                      <dt>Member editions</dt>
+                      <dd>{sku.members.join(", ")}</dd>
+                    </>
+                  ) : (
+                    <>
+                      <dt>Included in suite</dt>
+                      <dd>
+                        {sku.includedInSuites.length > 0
+                          ? sku.includedInSuites.join(", ")
+                          : "Standalone"}
+                      </dd>
+                    </>
+                  )}
+                </dl>
+
+                {isCollection && (
+                  <>
+                    <h2>Included Member Bundles</h2>
+                    <ul class="spec-list">
+                      {sku.members.map((memberId) => {
+                        const member = skusById.get(memberId);
+                        return (
+                          <li>
+                            <strong>{memberId}</strong>
+                            {member
+                              ? ` · ${member.title} ($${member.pricesUsd.internal} Internal / $${member.pricesUsd.agency} Agency standalone)`
+                              : ""}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </>
+                )}
+
+                <h2>Deliverables Generated for Human Review</h2>
+                <ul class="spec-list">
+                  {!isCollection && (
+                    <li>
+                      <code>decisions.csv</code>, <code>holds.csv</code> &amp;{" "}
+                      <code>receipt.json</code> &middot; All row dispositions, unresolved hold
+                      queue, citations, and SHA-256 output checksums.
+                    </li>
+                  )}
+                  {sku.deliverables.map((d) => (
+                    <li>
+                      <code>{d.file}</code> &middot; {d.description}
+                    </li>
+                  ))}
+                </ul>
+
+                <h2>Included Workflow Modules</h2>
+                <ul class="spec-list">
+                  {sku.modules.map((m) => (
+                    <li>
+                      <code>{m.name}</code> &middot; {m.description}
+                    </li>
+                  ))}
+                </ul>
+
+                <h2>Check Before Buying (Operating Limits &amp; Runtime)</h2>
+                <ul class="spec-list">
+                  {sku.limits.map((lim) => (
+                    <li>{lim}</li>
+                  ))}
+                  <li>
+                    Local verification utilities require <strong>Python 3.10 or newer</strong>.
+                    Checked across 9 host configurations (Claude Code, OpenAI Codex CLI, Google
+                    Antigravity, Cursor, Windsurf, Roo Code, Cline, Claude Projects, and offline
+                    CLI/RAG; <code>model_inference_tested: false</code>).
+                  </li>
+                </ul>
+
+                <div class="spec-sample-panel">
+                  <strong>
+                    Free Evaluation Sample &middot; {sku.freeSample.name} (
+                    {sku.freeSample.checkedResult})
+                  </strong>
+                  <p style="margin-block: 0.35rem 0.25rem;">
+                    Archive: <code>{sku.freeSample.filename}</code> (
+                    {sku.freeSample.bytes.toLocaleString("en-US")} bytes &middot;{" "}
+                    {sku.freeSample.archiveMembers} files: {sku.freeSample.files.join(", ")})
+                  </p>
+                  <span>Expected SHA-256 digest:</span>
+                  <code class="spec-sha-code">{sku.freeSample.sha256}</code>
+                  <a class="bnd-btn-primary" href={sku.freeSample.publicPath} download>
+                    Download Verified Free Sample ZIP ({formatBytesKiB(sku.freeSample.bytes)})
+                  </a>
+                </div>
+
+                <div class="spec-dialog-footer">
+                  <span style="font-family: var(--font-mono); font-size: 0.77rem; color: var(--bnd-muted);">
+                    Purchase inquiry ({sku.id} Internal ${sku.pricesUsd.internal} / Agency $
+                    {sku.pricesUsd.agency}):{" "}
+                    <a
+                      href={`mailto:${SITE_META.email}?subject=${encodeURIComponent(
+                        `Agent Knowledge Bundle ${sku.id} (${sku.title})`,
+                      )}`}
+                    >
+                      {SITE_META.email}
+                    </a>
+                  </span>
+                  <form method="dialog">
+                    <button type="submit" value="close" class="dialog-close-btn">
+                      Close spec sheet
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </dialog>
+          );
+        })
+      }
+    </section>
+
+    <!-- ====================================================================
+         4. Responsive @container Suite Math & License Grant Comparison Tables
+         ==================================================================== -->
+    <section
+      id="suites-and-licenses"
+      class="bundles-section"
+      aria-labelledby="suites-licenses-heading"
+    >
+      <div class="bundles-section-head">
+        <p class="section-eyebrow">Pricing &amp; License Terms &middot; Pre-Purchase Reference</p>
+        <h2 id="suites-licenses-heading">Suite Pricing Math &amp; License Grant Comparison</h2>
+        <p>
+          All prices are in USD. Suite difference figures compare buying that suite&rsquo;s exact
+          included member editions individually at the same tier; they do not represent realized
+          savings if you already own a member bundle.
+        </p>
+      </div>
+
+      <div class="disclosure-banner">
+        <p>
+          <strong>Mandatory suite overlap disclosure (<code>B05</code> in <code>C01</code> &amp;{" "}
+          <code>C02</code>):</strong>{" "}
+          <code>B05</code> (<em>E-Commerce &amp; Marketplace Payout Exception Workpaper Kit</em>)
+          appears in both <code>C01</code> (<em>Commerce &amp; Wholesale Agency Suite</em>) and{" "}
+          <code>C02</code> (<em>Fractional CFO, Bookkeeping &amp; FinOps Suite</em>). The same
+          member packaged in two suites is one underlying workflow; check existing ownership before
+          adding a second suite.
+        </p>
+        <p>
+          <strong>Independent open-license disclosure (<code>B20</code> &amp;{" "}
+          <code>C04</code>):</strong>{" "}
+          <code>B20</code> (and <code>C04</code>, which includes <code>B20</code>) contains{" "}
+          <code>references/cs_foundations/</code> under separate{" "}
+          <a href={CATALOG_META.ccBySaUrl} rel="noopener">CC BY-SA 4.0 terms</a>. Keep attribution,
+          indicate adaptations, and preserve share-alike conditions; paid-pack restrictions do not
+          apply to that separate directory.
+        </p>
+      </div>
+
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="suite-table-caption"
+        class="table-wrapper bundles-table-wrap"
+      >
+        <table class="suite-compare-table">
+          <caption id="suite-table-caption">
+            Multi-bundle suite pricing (C01-C05), member bundles, individual totals, and overlap
+            disclosures (USD)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Suite</th>
+              <th scope="col">Included members</th>
+              <th scope="col">Internal</th>
+              <th scope="col">Agency</th>
+              <th scope="col">Individual totals</th>
+              <th scope="col">Difference</th>
+              <th scope="col">Mandatory disclosure</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              SUITE_COMPARISON_ROWS.map((row) => (
+                <tr>
+                  <th scope="row">{row.title}</th>
+                  <td>
+                    <code>{row.membersLabel}</code>
+                  </td>
+                  <td>${row.internalUsd}</td>
+                  <td>${row.agencyUsd}</td>
+                  <td>{row.individualTotalsLabel}</td>
+                  <td>{row.differenceLabel}</td>
+                  <td>{row.notes}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="license-table-caption"
+        class="table-wrapper bundles-table-wrap"
+      >
+        <table class="license-compare-table">
+          <caption id="license-table-caption">
+            Internal vs. Agency license grant summary (operative terms travel in LICENSE_INTERNAL.md
+            and LICENSE_AGENCY.md; purchase receipt controls)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Permitted or excluded use</th>
+              <th scope="col">Internal grant</th>
+              <th scope="col">Agency grant</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              LICENSE_GRANT_ROWS.map((row) => (
+                <tr>
+                  <th scope="row">{row.use}</th>
+                  <td>{row.internal}</td>
+                  <td>{row.agency}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. Host Verification Matrix & Native Progressive Disclosures
+         ==================================================================== -->
+    <section id="disclosures" class="bundles-section" aria-labelledby="disclosures-heading">
+      <div class="bundles-section-head">
+        <p class="section-eyebrow">Host Compatibility &amp; Pre-Purchase FAQ</p>
+        <h2 id="disclosures-heading">Tested Host Modes, Verification &amp; Boundaries</h2>
+        <p>
+          Host checks distinguish tested local CLI or plugin installations from portable text and
+          directory structure validation. Every package reports{" "}
+          <code>model_inference_tested: false</code> so package integrity is never confused with
+          hosted model behavior.
+        </p>
+      </div>
+
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="host-table-caption"
+        class="table-wrapper bundles-table-wrap"
+      >
+        <table class="host-compare-table">
+          <caption id="host-table-caption">
+            Host compatibility and package validation modes across all 29 SKUs (Python 3.10+ local
+            tools)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Host environment</th>
+              <th scope="col">Validation mode</th>
+              <th scope="col">Checked package evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              HOST_COMPATIBILITY.map((h) => (
+                <tr>
+                  <th scope="row">{h.host}</th>
+                  <td>{h.mode}</td>
+                  <td>{h.evidence}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bundles-accordion">
+        {
+          BUNDLE_FAQS.map((item, idx) => (
+            <details class="bundle-disclosure" open={idx === 0}>
+              <summary>{item.question}</summary>
+              <div class="bundle-disclosure-body">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <p class="article-colophon">
+        Companion systems manual: <a href="/books/">Engineering Long-Horizon AI Agents</a> &middot;
+        Open-source scope gate: <a href={SITE_META.briefGuardRepoUrl}><code>brief-guard</code></a>{" "}
+        &middot; Direct bundle licensing &amp; SHA-256 verification questions:{" "}
+        <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const announcer = document.getElementById("bundles-live-announcer");
+    const announce = (msg: string) => {
+      if (announcer) announcer.textContent = msg;
+    };
+
+    // 1. Interactive "Predict-the-Held-Record" Exercises
+    function revealRecordCard(card: HTMLElement, chosen: "HOLD" | "ACCEPTED" | null) {
+      const expected = card.dataset.expected === "HOLD" ? "HOLD" : "ACCEPTED";
+      const recordId = card.dataset.recordId ?? "record";
+      card.dataset.revealed = "true";
+
+      for (const btn of card.querySelectorAll<HTMLButtonElement>("[data-predict-btn]")) {
+        const isSelected = chosen !== null && btn.dataset.predictBtn === chosen;
+        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      }
+
+      const verdictBox = card.querySelector<HTMLElement>("[data-verdict-box]");
+      const feedback = card.querySelector<HTMLElement>("[data-call-feedback]");
+      if (verdictBox) verdictBox.hidden = false;
+
+      if (feedback) {
+        if (chosen === null) {
+          feedback.textContent = "Revealed without prediction";
+        } else if (chosen === expected) {
+          feedback.textContent = "Your call matched";
+        } else {
+          feedback.textContent = `You predicted ${chosen}`;
+        }
+      }
+
+      if (chosen !== null) {
+        const matchWord = chosen === expected ? "matches" : "differs from";
+        announce(
+          `Record ${recordId}: your ${chosen} prediction ${matchWord} the checked disposition (${expected}).`,
+        );
+      }
+    }
+
+    for (const exCard of document.querySelectorAll<HTMLElement>("[data-exercise-id]")) {
+      exCard.addEventListener("click", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+
+        const predictBtn = target.closest<HTMLButtonElement>("[data-predict-btn]");
+        if (predictBtn) {
+          const recordCard = predictBtn.closest<HTMLElement>("[data-record-card]");
+          const choice = predictBtn.dataset.predictBtn === "HOLD" ? "HOLD" : "ACCEPTED";
+          if (recordCard) revealRecordCard(recordCard, choice);
+          return;
+        }
+
+        if (target.closest("[data-exercise-reveal]")) {
+          for (const rc of exCard.querySelectorAll<HTMLElement>("[data-record-card]")) {
+            const pressed = rc.querySelector<HTMLButtonElement>(
+              '[data-predict-btn][aria-pressed="true"]',
+            );
+            const existingChoice = pressed
+              ? pressed.dataset.predictBtn === "HOLD"
+                ? "HOLD"
+                : "ACCEPTED"
+              : null;
+            revealRecordCard(rc, existingChoice);
+          }
+          announce("Revealed checked dispositions for all records in this exercise.");
+          return;
+        }
+
+        if (target.closest("[data-exercise-reset]")) {
+          for (const rc of exCard.querySelectorAll<HTMLElement>("[data-record-card]")) {
+            rc.dataset.revealed = "false";
+            for (const btn of rc.querySelectorAll<HTMLButtonElement>("[data-predict-btn]")) {
+              btn.setAttribute("aria-pressed", "false");
+            }
+            const verdictBox = rc.querySelector<HTMLElement>("[data-verdict-box]");
+            if (verdictBox) verdictBox.hidden = true;
+          }
+          announce("Reset predictions for this exercise.");
+        }
+      });
+    }
+
+    // 2. Filterable 29-SKU Catalog (Stage + Kind + Keyword)
+    let activeStage = "all";
+    let activeKind = "all";
+    let activeQuery = "";
+
+    const stageButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-stage-filter]"),
+    );
+    const kindButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-kind-filter]"),
+    );
+    const queryInput = document.querySelector<HTMLInputElement>("#bundle-query");
+    const countLabel = document.getElementById("catalog-count");
+    const stageSections = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-stage-section]"),
+    );
+    const skuCards = Array.from(document.querySelectorAll<HTMLElement>("[data-sku-card]"));
+
+    function applyCatalogFilters(shouldAnnounce: boolean) {
+      const q = activeQuery.trim().toLowerCase();
+      let visibleSuites = 0;
+      let visibleBundles = 0;
+
+      for (const card of skuCards) {
+        const cardStage = card.dataset.skuStage ?? "";
+        const cardKind = card.dataset.skuKind ?? "";
+        const cardSearch = card.dataset.skuSearch ?? "";
+
+        const matchesStage = activeStage === "all" || cardStage === activeStage;
+        const matchesKind = activeKind === "all" || cardKind === activeKind;
+        const matchesQuery = q === "" || cardSearch.includes(q);
+
+        const visible = matchesStage && matchesKind && matchesQuery;
+        card.hidden = !visible;
+        if (visible) {
+          if (cardKind === "collection") visibleSuites += 1;
+          else visibleBundles += 1;
+        }
+      }
+
+      for (const section of stageSections) {
+        const anyVisible = section.querySelector("[data-sku-card]:not([hidden])") !== null;
+        section.hidden = !anyVisible;
+      }
+
+      const total = visibleSuites + visibleBundles;
+      const summary =
+        total === 29
+          ? "Showing all 29 packages (5 suites and 24 individual bundles)."
+          : `Showing ${total} matching package${total === 1 ? "" : "s"} (${visibleSuites} suite${
+              visibleSuites === 1 ? "" : "s"
+            }, ${visibleBundles} bundle${visibleBundles === 1 ? "" : "s"}).`;
+
+      if (countLabel) countLabel.textContent = summary;
+      if (shouldAnnounce) announce(summary);
+    }
+
+    for (const btn of stageButtons) {
+      btn.addEventListener("click", () => {
+        activeStage = btn.dataset.stageFilter ?? "all";
+        for (const b of stageButtons) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        }
+        applyCatalogFilters(true);
+      });
+    }
+
+    for (const btn of kindButtons) {
+      btn.addEventListener("click", () => {
+        activeKind = btn.dataset.kindFilter ?? "all";
+        for (const b of kindButtons) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        }
+        applyCatalogFilters(true);
+      });
+    }
+
+    if (queryInput) {
+      let debounceTimer: number | undefined;
+      queryInput.addEventListener("input", () => {
+        activeQuery = queryInput.value;
+        applyCatalogFilters(false);
+        window.clearTimeout(debounceTimer);
+        debounceTimer = window.setTimeout(() => applyCatalogFilters(true), 350);
+      });
+    }
+
+    // 3. Native <dialog closedby="any"> Modal Invokers + Mandatory closedBy Fallback
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const trigger = target?.closest<HTMLElement>("[data-open-dialog]");
+      if (!trigger) return;
+      const dialogId = trigger.dataset.openDialog;
+      if (!dialogId) return;
+      const dialog = document.getElementById(dialogId);
+      if (dialog instanceof HTMLDialogElement && !dialog.open) {
+        dialog.showModal();
+      }
+    });
+
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>("dialog.spec-dialog")) {
+      dialog.addEventListener("close", () => {
+        dialog.returnValue = "";
+      });
+    }
+
+    // Mandatory Modern Web Guidance fallback for browsers without native <dialog closedby>
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const isOutsideDialog = (event: MouseEvent, dialog: HTMLDialogElement): boolean => {
+        const rect = dialog.getBoundingClientRect();
+        return (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        );
+      };
+
+      for (const dialog of document.querySelectorAll<HTMLDialogElement>(
+        'dialog[closedby="any"]',
+      )) {
+        let dragStartedInside = false;
+
+        dialog.addEventListener("pointerdown", (event) => {
+          dragStartedInside = !isOutsideDialog(event, dialog);
+        });
+
+        dialog.addEventListener("click", (event) => {
+          const shouldClose =
+            event.target === dialog && !dragStartedInside && isOutsideDialog(event, dialog);
+          dragStartedInside = false;
+          if (shouldClose) {
+            dialog.close();
+          }
+        });
+      }
+    }
+  </script>
+</BaseLayout>

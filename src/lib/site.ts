@@ -34,5 +34,6 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { label: "Writing", href: "/" },
   { label: "Work", href: "/work/" },
   { label: "Books & Code", href: "/books/" },
+  { label: "Bundles", href: "/bundles/" },
   { label: "About", href: "/about/" },
 ] as const;

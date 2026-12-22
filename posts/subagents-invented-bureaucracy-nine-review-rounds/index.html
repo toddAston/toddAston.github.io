@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Qkxjp5egvrNzdumQAau7gE",debug:true});</script>
+  <script>
+  oaiq(
+  "measure",
+  "page_viewed",
+  { type: "contents" }
+);
+</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch {}
+    </script>
+    <link rel="icon" href="data:,">
+    <title>The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File (-364 Lines 3h Later) — Todd Aston</title>
+    <meta name="description" content="How a mandatory pre-task LLM critic gate turned cataloging 45 historical pytest failures into 9 review rounds, 18+ subagent sessions, 28 process findings, and a .git/index ctime Catch-22 before I deleted the gate three hours later.">
+    <meta name="author" content="Todd Aston">
+    <link rel="canonical" href="https://toddaston.github.io/posts/subagents-invented-bureaucracy-nine-review-rounds/">
+    <link rel="alternate" type="application/rss+xml" title="Todd Aston — Engineering Notes RSS" href="/rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File (-364 Lines 3h Later) — Todd Aston">
+    <meta property="og:description" content="How a mandatory pre-task LLM critic gate turned cataloging 45 historical pytest failures into 9 review rounds, 18+ subagent sessions, 28 process findings, and a .git/index ctime Catch-22 before I deleted the gate three hours later.">
+    <meta property="og:url" content="https://toddaston.github.io/posts/subagents-invented-bureaucracy-nine-review-rounds/">
+    <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File (-364 Lines 3h Later) — Todd Aston">
+    <meta name="twitter:description" content="How a mandatory pre-task LLM critic gate turned cataloging 45 historical pytest failures into 9 review rounds, 18+ subagent sessions, 28 process findings, and a .git/index ctime Catch-22 before I deleted the gate three hours later.">
+    <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
+  <link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand-group">
+      <a class="brand-name" href="/">Todd Aston</a>
+      <span class="brand-role">Systems Around Coding Agents</span>
+    </div>
+
+    <div class="nav-row">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li>
+                <a href="/" aria-current="page">
+                  Writing
+                </a>
+              </li><li>
+                <a href="/work/">
+                  Work
+                </a>
+              </li><li>
+                <a href="/books/">
+                  Books &amp; Code
+                </a>
+              </li><li>
+                <a href="/bundles/">
+                  Bundles
+                </a>
+              </li><li>
+                <a href="/about/">
+                  About
+                </a>
+              </li>
+        </ul>
+      </nav>
+
+      <div class="util-links">
+        <a class="rss-link" href="/rss.xml" aria-label="RSS Feed">RSS</a>
+        <button class="theme-toggle" type="button" id="theme-toggle">
+          <span class="theme-label-dark">Dark</span>
+          <span class="theme-label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script type="module">const o=document.getElementById("theme-toggle"),t=document.querySelector('meta[name="color-scheme"]'),c=window.matchMedia("(prefers-color-scheme: dark)");function a(){const e=t?.content??"light dark";return e==="dark"||e==="light"?e:c.matches?"dark":"light"}o?.addEventListener("click",()=>{if(!t)return;const r=a()==="dark"?"light":"dark",n=c.matches?"dark":"light";try{r===n?(localStorage.removeItem("color-scheme"),t.content="light dark"):(localStorage.setItem("color-scheme",r),t.content=r)}catch{t.content=r}});window.addEventListener("storage",e=>{e.key==="color-scheme"&&t&&(t.content=e.newValue==="light"||e.newValue==="dark"?e.newValue:"light dark")});</script>
+    <main id="main-content" class="shell">
+      
+  <article class="article-wrap">
+    <a class="back-crumb" href="/">&larr; All engineering notes</a>
+    <h1>The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File (-364 Lines 3h Later)</h1>
+    <aside class="provenance-box" aria-label="Article provenance and empirical scope">
+  <dl>
+    <dt>Published</dt>
+    <dd>
+      <time datetime="2026-12-21">Dec 21, 2026</time>
+      &middot; 2 min read &middot; Multi-Agent &amp; Specs
+    </dd>
+    <dt>Key Result</dt>
+    <dd>9 review rounds, 18+ subagents, 28 findings for 1 JSON file -&gt; -364-line delete 3h later</dd>
+    <dt>Provenance</dt>
+    <dd>workbench maintenance ticket audit, commits e26874e1 (+9,860 lines) and 14bd2c91 (-364 lines)</dd>
+  </dl>
+</aside>
+
+    <div class="prose">
+      <p>At 20:37 UTC on November 12, an autonomous worker in my task harness finally closed a small maintenance ticket.</p>
+<p>The actual job was cataloging 45 historical <code>pytest</code> failures into a single read-only JSON file, with zero production code touched.</p>
+<p>Passing my own harness rules took:</p>
+<ul>
+<li>9 formal review rounds</li>
+<li>18+ fresh reviewer subagent sessions</li>
+<li>28 governance and taxonomy findings</li>
+<li>1 formal rule waiver</li>
+</ul>
+<p>The spiral came from a rule I had added earlier to <code>AGENTS.md</code> and <code>validate.py</code>. Trying to keep coding agents honest, I required a pre-task discovery review where fresh-context critic subagents had to return <code>"Remaining findings or blockers: None"</code> before implementation could start.</p>
+<p>Three things went wrong in practice:</p>
+<ol>
+<li><strong>LLM critics never run out of process nitpicks on prose.</strong> Hand a fresh reviewer agent a Markdown plan and ask it to look for flaws, and it will happily generate nine rounds of formatting, naming, and hypothetical edge-case ceremony.</li>
+<li><strong>Conflicting rules created a Catch-22.</strong> In the fifth round, a reviewer noticed <code>AGENTS.md</code> required a committed SHA on <code>main</code> to mark a task complete, while the scoped worker prompt forbade <code>git commit</code>. The agents had to draft and review a waiver, which then failed an integrity check at 20:11 UTC because a read-only <code>git status</code> call updated <code>.git/index</code>’s stat-cache <code>ctime</code> checksum.</li>
+<li><strong>Deterministic scripts can only validate ceremony on prose.</strong> <code>validate.py</code> could confirm that six required headings existed and ended with <code>"None"</code>, which proved nothing about whether the critique improved the work.</li>
+</ol>
+<p>At 23:32 UTC, less than three hours after that ticket closed, I pushed commit <code>14bd2c91</code> (<em>“Remove mandatory pre-task subagent reviews”</em>, 8 files changed, 70 insertions, 364 deletions).</p>
+<p>The rule I use now:</p>
+<ul>
+<li>Never gate prose or low-risk plans on open-ended LLM critic loops waiting for <code>"Remaining findings: None"</code>.</li>
+<li>Save adversarial multi-agent review for post-implementation executable artifacts (Containerfiles, SQL migrations, auth and sandbox boundaries) where every finding has to show a concrete exploit or a failing test.</li>
+</ul>
+    </div>
+
+    <footer class="article-colophon">
+      <p>
+        Written by <strong>Todd Aston</strong>. Questions, corrections, or war stories:
+        <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a> &middot;
+        <a href="/rss.xml">RSS</a> &middot;
+        <a href="/work/">Systems case studies</a> &middot;
+        <a href="/books/">Open-source code &amp; monograph</a>.
+      </p>
+      <p class="mono" style="font-size: 0.8rem; margin-block-end: 0;">
+            <span>
+                Earlier: <a href="/posts/mocked-tests-passed-postgres-17-blew-up/">288 Lines of Mocked Unit Tests Passed. 99 Seconds Later, Real PostgreSQL 17 Blew Up on WHERE.</a>
+              </span>
+            
+            
+          </p>
+    </footer>
+  </article>
+
+    </main>
+    <footer class="site-footer">
+  <div class="shell footer-inner">
+    <span>&copy; 2026 Todd Aston</span>
+    <div class="footer-links">
+      <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
+      <a href="https://github.com/toddAston">GitHub</a>
+      <a href="https://www.linkedin.com/in/william-todd-aston-448652116/">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>
+  </body></html>

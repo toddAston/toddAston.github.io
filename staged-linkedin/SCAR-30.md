@@ -1,0 +1,10 @@
+In AWS ECS, `DescribeTasks` returning `MISSING` does not mean a container is `STOPPED`. ECS purges stopped task metadata after roughly an hour, so `MISSING` only tells you AWS forgot the record, not that child containers exited cleanly or spend was settled.
+
+That distinction blocked a 96-table, 5,023-row production PostgreSQL cutover (`exit 2`, `qualification_status=blocked`) on a 15-day-old `uncertain` Fargate task and drove four cloud forensics fixes (`commits 6dae16b`, `052207bb`, `b6f46d44`, `11086205`):
+
+1. 33-layer offline OCI forensics (`6dae16b`): Rather than faking a `STOPPED` journal row or booting the legacy container against live state, `legacy_recovery.py` pulled the pinned image digest (`sha256:f005856d...`) and extracted all 33 digest-verified OCI layers offline (preserving `.wh.` whiteouts without executing the image). Auditing the 7 runner source files proved child launch intents were recorded before dispatch and the completion marker wrote after drain, unblocking migration inside a networkless Bubblewrap Postgres rehearsal while keeping `cost_unresolved=true` honest in the financial ledger.
+2. Retaining mid-batch Fargate receipts (`052207bb`): When command 3 of a Fargate check batch raised `ConnectionClosedError`, unwinding the batch discarded paid parent receipts for commands 1 and 2 until a `ContextVar` (`capture_remote_checks()`) committed completed `CheckResult` artifacts inside the exception handler.
+3. Split-cluster ARN regexes (`b6f46d44`): Isolating untrusted cells in a second sandbox ECS cluster broke single-cluster ARN validation in cost reconciliation until cluster ARNs were bound per task role.
+4. Hidden SSM disk log FDs: Before streaming proprietary recovery code into an anonymous Linux `memfd` over AWS SSM (with CloudWatch and S3 logging disabled), a 43-line `/proc/<pid>/fd` readlink probe caught `amazon-ssm-agent` holding 2 open descriptors under `/var/log/amazon/ssm/`, so our gate aborted before sending a single byte.
+
+More on zero-trust cloud forensics in Engineering Long-Horizon AI Agents: https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents

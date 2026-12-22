@@ -88,7 +88,7 @@ export function buildSitemapXml(
   siteUrl: string = SITE_META.siteUrl,
 ): string {
   const base = siteUrl.replace(/\/+$/, "");
-  const staticPaths = ["/", "/work/", "/books/", "/about/"];
+  const staticPaths = ["/", "/work/", "/books/", "/bundles/", "/about/"];
   const urls = [
     ...staticPaths.map((route) => ({ loc: `${base}${route}`, lastmod: "2026-12-10" })),
     ...posts.map((p) => ({

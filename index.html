@@ -62,6 +62,10 @@
                   Books &amp; Code
                 </a>
               </li><li>
+                <a href="/bundles/">
+                  Bundles
+                </a>
+              </li><li>
                 <a href="/about/">
                   About
                 </a>
@@ -95,14 +99,18 @@
   <section aria-labelledby="writing-heading">
     <div class="section-bar">
       <h1 id="writing-heading" class="section-eyebrow">
-        Engineering Log &amp; Production Scars (2)
+        Engineering Log &amp; Production Scars (6)
       </h1>
       <div class="filter-pills" role="toolbar" aria-label="Filter posts by engineering topic">
         <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">
-          All (2)
+          All (6)
         </button>
         <button class="filter-pill" type="button" data-filter="Multi-Agent &#38; Specs" aria-pressed="false">
               Multi-Agent &amp; Specs
+            </button><button class="filter-pill" type="button" data-filter="Postgres, POSIX &#38; State" aria-pressed="false">
+              Postgres, POSIX &amp; State
+            </button><button class="filter-pill" type="button" data-filter="Benchmarks &#38; Cost Cliffs" aria-pressed="false">
+              Benchmarks &amp; Cost Cliffs
             </button><button class="filter-pill" type="button" data-filter="Harness Architecture" aria-pressed="false">
               Harness Architecture
             </button>
@@ -111,6 +119,74 @@
 
     <ul class="post-list" id="post-list">
       <li class="post-item" data-pillar="Multi-Agent &#38; Specs">
+  <div class="post-meta-line">
+    <time datetime="2026-12-21">Dec 21, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Field Note &middot; 2 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/subagents-invented-bureaucracy-nine-review-rounds/">The Day My Subagents Invented Bureaucracy: 9 Review Rounds for 1 JSON File (-364 Lines 3h Later)</a>
+  </h2>
+  <p class="post-summary">How a mandatory pre-task LLM critic gate turned cataloging 45 historical pytest failures into 9 review rounds, 18+ subagent sessions, 28 process findings, and a .git/index ctime Catch-22 before I deleted the gate three hours later.</p>
+  <div class="metric-strip">
+    <span>Result: 9 review rounds, 18+ subagents, 28 findings for 1 JSON file -&gt; -364-line delete 3h later</span>
+  </div>
+</li><li class="post-item" data-pillar="Postgres, POSIX &#38; State">
+  <div class="post-meta-line">
+    <time datetime="2026-12-18">Dec 18, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Postgres, POSIX &amp; State</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Field Note &middot; 2 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/mocked-tests-passed-postgres-17-blew-up/">288 Lines of Mocked Unit Tests Passed. 99 Seconds Later, Real PostgreSQL 17 Blew Up on WHERE.</a>
+  </h2>
+  <p class="post-summary">Why WHERE c.relkind = &#39;S&#39; AND has_sequence_privilege(...) passed 288 lines of mocked cursor tests and crashed 99 seconds into a PostgreSQL 17 production deploy, and how CASE WHEN fixes planner predicate reordering.</p>
+  <div class="metric-strip">
+    <span>Result: 288 lines of mocked tests green -&gt; live PG17 crash in 99 seconds</span>
+  </div>
+</li><li class="post-item" data-pillar="Benchmarks &#38; Cost Cliffs">
+  <div class="post-meta-line">
+    <time datetime="2026-12-16">Dec 16, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Benchmarks &amp; Cost Cliffs</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Long-form Essay &middot; 4 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/two-expensive-agent-tools-lost-to-grep/">Two Expensive Agent Tools That Lost to grep: Our 711,101-Edge AST Graph and a 54-Run Paired RAG A/B</a>
+  </h2>
+  <p class="post-summary">Paid paired A/B evaluations showing why a 711,101-edge static AST impact graph shipped zero patches while burning $3.98 of a $4.00 cap, and why binding semantic vector search on small repositories added an 8% input-token tax for zero pass@1 gain.</p>
+  <div class="metric-strip">
+    <span>Result: 711,101 edges lost 0-2 to grep ($3.98/$4.00 burned); 54-run RAG A/B p = 0.12 (+8% token tax)</span>
+  </div>
+</li><li class="post-item" data-pillar="Multi-Agent &#38; Specs">
+  <div class="post-meta-line">
+    <time datetime="2026-12-13">Dec 13, 2026</time>
+    <span>&middot;</span>
+    <span class="pillar-tag">Multi-Agent &amp; Specs</span>
+    <span>&middot;</span>
+    <span class="kind-tag">
+      Field Note &middot; 2 min
+    </span>
+  </div>
+  <h2 class="post-title">
+    <a href="/posts/epistemic-paralysis-add-two-plus-two/">Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0</a>
+  </h2>
+  <p class="post-summary">Ten upstream discovery and verification roles spent 28 API requests inspecting a deliberate one-character subtraction bug in add(a, b) and closed the run as declined because untested caveats multiplied across handoffs.</p>
+  <div class="metric-strip">
+    <span>Result: 10 LLM calls, $0.0165, 0 AWS tasks: declined fixing add(2, 2) == 0</span>
+  </div>
+</li><li class="post-item" data-pillar="Multi-Agent &#38; Specs">
   <div class="post-meta-line">
     <time datetime="2026-12-11">Dec 11, 2026</time>
     <span>&middot;</span>
