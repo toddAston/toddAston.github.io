@@ -55,7 +55,27 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
     assert.equal(paidZips.length, 0, "paid -RELEASE.zip archives must never be placed in public/");
 
     const pageSource = await readFile(BUNDLES_PAGE_PATH, "utf8");
+    const dataSource = await readFile(path.join(ROOT_DIR, "src", "lib", "bundles-data.ts"), "utf8");
     assert.ok(pageSource.includes('closedby="any"'), "expected light-dismiss native dialog");
+    for (const banned of [
+      "unproven ROI",
+      "model_inference_tested",
+      "PACK_AS_EACH",
+      "HUMAN_ATTESTATION_REQUIRED",
+      "Spec & SHA-256",
+      "29-SKU",
+    ]) {
+      assert.equal(
+        pageSource.toLowerCase().includes(banned.toLowerCase()),
+        false,
+        `banned anti-sales/jargon phrase "${banned}" in bundles/index.astro`,
+      );
+      assert.equal(
+        dataSource.toLowerCase().includes(banned.toLowerCase()),
+        false,
+        `banned anti-sales/jargon phrase "${banned}" in bundles-data.ts`,
+      );
+    }
     assert.deepEqual(scanTextForLeaks(pageSource, "src/pages/bundles/index.astro"), []);
   });
 });

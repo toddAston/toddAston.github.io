@@ -163,9 +163,9 @@ export const CATALOG_META = {
 export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   {
     "id": "opening-offers",
-    "label": "Opening offers",
-    "buyerQuestion": "Can I use a finished workpaper or draft on my next job?",
-    "evidenceToVerify": "Identify the held record in the free sample and the exact evidence needed to clear it before release.",
+    "label": "Best places to start",
+    "buyerQuestion": "Can I use a finished workpaper or checked draft on my very next project?",
+    "evidenceToVerify": "Try a realistic sample file first: see which item gets held for review and what proof clears it.",
     "skuIds": [
       "B01",
       "B09",
@@ -174,9 +174,9 @@ export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   },
   {
     "id": "operations",
-    "label": "Operations",
-    "buyerQuestion": "Can my receiving, finance and operations staff hand off the same evidence?",
-    "evidenceToVerify": "Trace a split receipt, an open payment and a reconciled forecast across shared CSV/JSON controls before adding C01 or C02.",
+    "label": "Commerce, finance & operations",
+    "buyerQuestion": "Can receiving, finance, and operations staff work from the same reconciled numbers?",
+    "evidenceToVerify": "Follow a split shipment, an open vendor balance, and a cash forecast across shared spreadsheet checks.",
     "skuIds": [
       "C01",
       "C02",
@@ -191,9 +191,9 @@ export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   },
   {
     "id": "client-work",
-    "label": "Client work",
-    "buyerQuestion": "Can I report a client result and keep internal material private?",
-    "evidenceToVerify": "Inspect redirect evidence, day-adjusted reporting, redacted support coaching and a withheld construction draw alongside C03.",
+    "label": "Client delivery & agencies",
+    "buyerQuestion": "Can we deliver clear client reports while keeping internal working notes private?",
+    "evidenceToVerify": "Inspect redirect checks, day-adjusted monthly reports, support coaching notes, and construction draw holds.",
     "skuIds": [
       "C03",
       "B10",
@@ -204,9 +204,9 @@ export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   },
   {
     "id": "engineering",
-    "label": "Engineering",
-    "buyerQuestion": "Will my team catch a moving target or a false pass?",
-    "evidenceToVerify": "Replay a stale receipt, a missed invoice regression, an unreviewed PR chunk and a backward replica read alongside C04.",
+    "label": "Software & AI engineering",
+    "buyerQuestion": "Will our team catch a hidden regression or a stale handoff before release?",
+    "evidenceToVerify": "Replay a missed side effect, an unreviewed pull-request diff, a search evaluation, and a database cutover check.",
     "skuIds": [
       "C04",
       "B15",
@@ -219,9 +219,9 @@ export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   },
   {
     "id": "evidence-creative",
-    "label": "Evidence & creative work",
-    "buyerQuestion": "Can I defend the claim, edit, shot or teaching decision?",
-    "evidenceToVerify": "Verify an incompatible denominator hold, a timing exception and the learner-only assessment isolation boundary alongside C05.",
+    "label": "Research, video & instruction",
+    "buyerQuestion": "Can we back up every published figure, video edit, or student evaluation?",
+    "evidenceToVerify": "Check a mismatched survey denominator, an edit timing pause, and an isolated instructor grading bank.",
     "skuIds": [
       "C05",
       "B21",
@@ -235,56 +235,56 @@ export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
 export const HOST_COMPATIBILITY: readonly HostCompatibilityRow[] = [
   {
     "host": "Claude Code",
-    "mode": "Strict plugin validation · 2.1.269",
-    "evidence": "Manifest and module directory",
+    "mode": "Plugin & folder layout verified",
+    "evidence": "Ready-to-load manifest and workflow modules",
     "modelInferenceTested": false
   },
   {
     "host": "Claude Projects",
-    "mode": "Portable text · static check",
+    "mode": "Portable Markdown guide",
     "evidence": "Single-file manual and project instructions",
     "modelInferenceTested": false
   },
   {
-    "host": "OpenAI Codex CLI",
-    "mode": "Local installation · 0.172.0",
-    "evidence": "Isolated local marketplace and copied skill files",
+    "host": "OpenAI Codex",
+    "mode": "Local skill package verified",
+    "evidence": "Ready-to-copy local skill files and scripts",
     "modelInferenceTested": false
   },
   {
     "host": "Google Antigravity",
-    "mode": "Static package check",
-    "evidence": "Plugin identity, skill directory and workspace fallback",
+    "mode": "Plugin & workspace skill layout",
+    "evidence": "Plugin manifest, skill folders, and workspace guide",
     "modelInferenceTested": false
   },
   {
     "host": "Cursor",
-    "mode": "Static package check",
-    "evidence": "Plugin identity and module entrypoints",
+    "mode": "Workspace rules & module layout",
+    "evidence": "Project instructions and tool entrypoints",
     "modelInferenceTested": false
   },
   {
     "host": "Windsurf",
-    "mode": "Portable text · static check",
-    "evidence": "Plain Markdown instructions and local evidence handoff",
+    "mode": "Portable Markdown instructions",
+    "evidence": "Plain Markdown runbooks and local script handoff",
     "modelInferenceTested": false
   },
   {
     "host": "Roo Code",
-    "mode": "Static skill check",
-    "evidence": "Directory and frontmatter plus portable fallback",
+    "mode": "Skill folder & frontmatter layout",
+    "evidence": "Structured skill directories and portable guide",
     "modelInferenceTested": false
   },
   {
     "host": "Cline",
-    "mode": "Static skill check",
-    "evidence": "Directory and frontmatter plus portable fallback",
+    "mode": "Skill folder & frontmatter layout",
+    "evidence": "Structured skill directories and portable guide",
     "modelInferenceTested": false
   },
   {
-    "host": "Generic LLM / RAG",
-    "mode": "Offline text and CLI checks",
-    "evidence": "Self-contained manual and local Python evidence packet",
+    "host": "Standalone Python / Custom AI Setup",
+    "mode": "Offline Python 3.10+ scripts",
+    "evidence": "Self-contained operating manual and command-line checks",
     "modelInferenceTested": false
   }
 ];
@@ -292,53 +292,53 @@ export const HOST_COMPATIBILITY: readonly HostCompatibilityRow[] = [
 export const SUITE_COMPARISON_ROWS: readonly SuiteComparisonRow[] = [
   {
     "id": "C01",
-    "title": "C01 · Commerce & wholesale",
-    "membersLabel": "B01 + B02 + B03 + B04 + B05",
+    "title": "Commerce & Wholesale Operations Suite",
+    "membersLabel": "Wholesale Catalog Conversion & Store Import Kit; Order, Packing List & Three-Way Invoice Match Kit; Multi-Location Inventory, Replenishment & Margin Planner; Warehouse Fulfillment, Slotting & Carrier Logistics Kit; E-Commerce & Marketplace Payout Reconciliation Kit",
     "internalUsd": 199,
     "agencyUsd": 399,
     "individualTotalsLabel": "$315 / $795",
-    "differenceLabel": "$116 / $396",
-    "notes": "Shares B05 with C02; check overlap before combining suites."
+    "differenceLabel": "Save $116 / $396",
+    "notes": "Includes the E-Commerce & Marketplace Payout Reconciliation Kit, which is also part of the Finance, Bookkeeping & Cloud Cost Suite."
   },
   {
     "id": "C02",
-    "title": "C02 · Fractional CFO & FinOps",
-    "membersLabel": "B05 + B06 + B07 + B08",
+    "title": "Finance, Bookkeeping & Cloud Cost Suite",
+    "membersLabel": "E-Commerce & Marketplace Payout Reconciliation Kit; Accounts Payable, Vendor Statement & Month-End Close Desk; Cloud & AI Cost Attribution Analyst; Subscription Revenue, Cash Runway & Stress-Testing Kit",
     "internalUsd": 179,
     "agencyUsd": 349,
     "individualTotalsLabel": "$266 / $666",
-    "differenceLabel": "$87 / $317",
-    "notes": "Shares B05 with C01; differences compare exact members bought individually."
+    "differenceLabel": "Save $87 / $317",
+    "notes": "Includes the E-Commerce & Marketplace Payout Reconciliation Kit, which is also part of the Commerce & Wholesale Operations Suite."
   },
   {
     "id": "C03",
-    "title": "C03 · B2B proposal & growth",
-    "membersLabel": "B09 + B10 + B11 + B12 + B13 + B14",
+    "title": "Client Proposal, Consulting & Growth Suite",
+    "membersLabel": "Launch Email, Claim Verification & Deliverability Gate; Website Migration, Redirect & Search Visibility Auditor; Proposal Operations, Bid Amendment & Scope Compliance Desk; Client Workbooks, Workshop Kits & Consulting Deliverables; Customer Support Escalation, Policy & Quality Coaching Kit; Construction Handover, Property Operations & Trade Closeout Kit",
     "internalUsd": 199,
     "agencyUsd": 399,
     "individualTotalsLabel": "$344 / $854",
-    "differenceLabel": "$145 / $455",
-    "notes": "Includes B12 facilitator-only source separation rules."
+    "differenceLabel": "Save $145 / $455",
+    "notes": "Keeps facilitator answer keys separate from client workshop handouts."
   },
   {
     "id": "C04",
-    "title": "C04 · Engineering & AI operations",
-    "membersLabel": "B15 + B16 + B17 + B18 + B19 + B20",
+    "title": "Software Engineering & AI Operations Suite",
+    "membersLabel": "Framework, Interface & Multi-Repository Migration Kit; Verified Bug Repair, Refactoring Safety & Regression Gate; Code Review, Reviewer Calibration & Spec Compliance Auditor; Document Search, Data Extraction & AI Evaluation Lab; Database Cutover, Reliability & Incident Recovery Runbook Pack; Multi-Agent Orchestration, Session Memory & Algorithm Kit",
     "internalUsd": 199,
     "agencyUsd": 399,
     "individualTotalsLabel": "$314 / $774",
-    "differenceLabel": "$115 / $375",
-    "notes": "Includes B20 references/cs_foundations/ under separate CC BY-SA 4.0 terms."
+    "differenceLabel": "Save $115 / $375",
+    "notes": "Includes an open-licensed computer science reference folder (Creative Commons ShareAlike 4.0) inside the Multi-Agent Orchestration kit."
   },
   {
     "id": "C05",
-    "title": "C05 · Video & motion studio",
-    "membersLabel": "B21 + B22 + B23 + B24",
+    "title": "Video Storytelling & Motion Direction Suite",
+    "membersLabel": "Reproducible Data Journalism, Benchmarking & Claim Auditor; Short-Form Video Storytelling, Edit Revision & Media Quality Studio; Biomechanics, Pose Readability & Animation Direction Pack; Adaptive Motion Tutor, Critique & Skill Assessment System",
     "internalUsd": 169,
     "agencyUsd": 329,
     "individualTotalsLabel": "$256 / $636",
-    "differenceLabel": "$87 / $307",
-    "notes": "Isolate B24 assessment subtree before connecting learner-facing hosts."
+    "differenceLabel": "Save $87 / $307",
+    "notes": "Keeps student grading rubrics in a separate instructor-only folder."
   }
 ];
 
@@ -379,11 +379,11 @@ export const LIVE_EXERCISES: readonly LiveHoldExercise[] = [
   {
     "id": "ex-b01",
     "skuId": "B01",
-    "stageLabel": "Opening offer 1 · Wholesale catalog conversion",
-    "title": "B01 · Twelve pieces, one wrong price",
-    "promptQuestion": "Supplier TIDE-MILL quotes USD 48.00 per CASE (4 inners of 3 pieces = 12 pieces). The web store sells 1 piece (EACH) under SCALE pricing. Predict whether each intake row is HELD or ACCEPTED.",
-    "runSummary": "Checked run: 2 intake records · 1 accepted · 1 held (exit 2)",
-    "reviewOwner": "The merchant approves product identity, sales units and import release.",
+    "stageLabel": "Interactive Example 1 · Wholesale Catalog Import",
+    "title": "Twelve pieces in a carton, one wrong store price",
+    "promptQuestion": "A supplier quotes $48.00 per 12-piece carton. Your online store sells items individually (1 piece at a time) and divides carton prices by unit count. Click HOLD or ACCEPT on each product below to see how the check responds.",
+    "runSummary": "Sample check: 2 products · 1 cleared · 1 held for review",
+    "reviewOwner": "Final sign-off: Merchandising or store catalog owner.",
     "sample": {
       "name": "Twelve pieces, one wrong price",
       "checkedResult": "1 of 2 records held",
@@ -407,63 +407,63 @@ export const LIVE_EXERCISES: readonly LiveHoldExercise[] = [
     "relatedSamples": [],
     "records": [
       {
-        "recordId": "N101",
-        "heading": "Cabinet knob, Salt (SKU 00419 -> WEB-0301)",
-        "citation": "supplier.csv#row=2 (p07) | mapping.csv#row=2 | approvals.csv#row=2",
+        "recordId": "Item 1",
+        "heading": "Cabinet Knob, Salt Finish (Catalog #00419)",
+        "citation": "Supplier price sheet row 2 vs. proposed store import row 2",
         "fields": [
           {
             "label": "Supplier quote",
-            "value": "USD 48.00 per CASE (3 x 4 = 12 pieces)"
+            "value": "$48.00 per 12-piece carton"
           },
           {
-            "label": "Store sell basis",
-            "value": "EACH (1 piece) · pricing: SCALE"
+            "label": "Online store unit",
+            "value": "Sold individually (1 piece)"
           },
           {
-            "label": "Proposed regular",
-            "value": "USD 48.00 (SKU 00419 preserved)"
+            "label": "Proposed store price",
+            "value": "$48.00 per piece"
           }
         ],
         "expectedDisposition": "HOLD",
-        "reasonCode": "PACK_AS_EACH",
-        "verdictHeadline": "HELD · 12-piece case price carried onto 1-piece selling unit",
-        "explanation": "Under SCALE pricing, a USD 48.00 case of 12 pieces scales to USD 4.00 per piece. Row N101 carries the full USD 48.00 case quote onto a single piece.",
-        "clearingEvidence": "Keep N101 out of draft_import.csv and active id_crosswalk.json (preserving leading-zero SKU 00419). Route approvals.csv#row=2 to the merchant to authorize USD 4.00/EACH or a documented retail override before re-running."
+        "reasonCode": "Carton price applied to single item",
+        "verdictHeadline": "HELD · Full 12-piece carton price was entered for 1 piece",
+        "explanation": "A $48.00 carton of 12 pieces works out to $4.00 per piece. This row accidentally carries the full $48.00 carton cost onto a single cabinet knob.",
+        "clearingEvidence": "Held out of draft_import.csv while preserving the leading zero in catalog number 00419. Ask the merchant to confirm $4.00 per piece (or approve a custom retail price) before importing."
       },
       {
-        "recordId": "N102",
-        "heading": "Cabinet knob, Clay (SKU 00420 -> WEB-0302)",
-        "citation": "supplier.csv#row=3 (p07) | mapping.csv#row=3 | approvals.csv#row=3",
+        "recordId": "Item 2",
+        "heading": "Cabinet Knob, Clay Finish (Catalog #00420)",
+        "citation": "Supplier price sheet row 3 vs. proposed store import row 3",
         "fields": [
           {
             "label": "Supplier quote",
-            "value": "USD 48.00 per CASE (3 x 4 = 12 pieces)"
+            "value": "$48.00 per 12-piece carton"
           },
           {
-            "label": "Store sell basis",
-            "value": "EACH (1 piece) · pricing: SCALE"
+            "label": "Online store unit",
+            "value": "Sold individually (1 piece)"
           },
           {
-            "label": "Proposed regular",
-            "value": "USD 4.00 (SKU 00420 preserved)"
+            "label": "Proposed store price",
+            "value": "$4.00 per piece"
           }
         ],
         "expectedDisposition": "ACCEPTED",
-        "reasonCode": "EXACT_PACK_SCALE",
-        "verdictHeadline": "ACCEPTED · Exact 12-piece unit conversion with leading zero intact",
-        "explanation": "USD 48.00 divided across 12 pieces equals USD 4.00 per piece, matching mapping.csv#row=3 and approvals.csv#row=3 while preserving five-character SKU 00420.",
-        "clearingEvidence": "Eligible for draft_import.csv. Compare the draft against a separate staging export by exact ID before merchant import release."
+        "reasonCode": "Exact per-piece conversion",
+        "verdictHeadline": "ACCEPTED · Correct $4.00 unit price with leading zero preserved",
+        "explanation": "$48.00 divided across 12 pieces equals $4.00 per piece, matching the approved store mapping while keeping catalog number 00420 intact.",
+        "clearingEvidence": "Added to draft_import.csv and ready for final staging comparison before store upload."
       }
     ]
   },
   {
     "id": "ex-b09",
     "skuId": "B09",
-    "stageLabel": "Opening offer 2 · Launch email & deliverability gate",
-    "title": "B09 · Licensed quote from a different service",
-    "promptQuestion": "Issue 03 promotes Rainfold's Bench (Winter-26, Cedar market, revision R7) repair desk. Inspect three candidate paragraphs from Issue 03 and predict which lines clear vs. hold.",
-    "runSummary": "Checked run: 57 campaign records · 56 accepted · 1 held (exit 2)",
-    "reviewOwner": "A release owner verifies the final audience, applicable permissions and approved claims. Never send mail or override suppression.",
+    "stageLabel": "Interactive Example 2 · Launch Email & Claim Review",
+    "title": "Customer quote borrowed from a different service",
+    "promptQuestion": "You are reviewing a winter launch email for Rainfold's full-service jacket repair desk. Every factual claim or customer quote must match the service it was approved for. Predict which lines clear and which should be held.",
+    "runSummary": "Sample check: 57 campaign items · 56 cleared · 1 held for review",
+    "reviewOwner": "Final sign-off: Marketing or campaign release lead.",
     "sample": {
       "name": "Licensed quote from a different service",
       "checkedResult": "1 of 57 records held",
@@ -487,87 +487,87 @@ export const LIVE_EXERCISES: readonly LiveHoldExercise[] = [
     "relatedSamples": [],
     "records": [
       {
-        "recordId": "M3PA1",
-        "heading": "Issue 03 · Opening diagnostic question",
-        "citation": "input.json#id=M3PA1 | approval AM3PA1 (input.json#line=295)",
+        "recordId": "Line 1",
+        "heading": "Email opening question",
+        "citation": "Draft email paragraph 1 · Approved for Winter Jacket Repair",
         "fields": [
           {
             "label": "Draft copy",
             "value": "\"Is the rip along the seam, or in the fabric beside it?\""
           },
           {
-            "label": "Approval scope",
-            "value": "SKU: Bench · Edition: Winter-26 · Market: Cedar · R7"
+            "label": "Approved for",
+            "value": "Full-Service Winter Jacket Repair Desk"
           },
           {
-            "label": "Category",
-            "value": "voice · valid 2026-11-15 through 2027-01-01"
+            "label": "Approval window",
+            "value": "Active through January 1, 2027"
           }
         ],
         "expectedDisposition": "ACCEPTED",
-        "reasonCode": "PROOF_PINNED",
-        "verdictHeadline": "ACCEPTED · Approval tuple matches SKU, edition, market and window",
-        "explanation": "Approval AM3PA1 covers Bench (Winter-26) in Cedar for revision R7 inside the active campaign dates.",
-        "clearingEvidence": "Retained in email_03.md with source pin input.json#line=834. Editorial pass still never authorizes sending mail or overriding opt-outs."
+        "reasonCode": "Approved for this service",
+        "verdictHeadline": "ACCEPTED · Matches approved service, market, and campaign dates",
+        "explanation": "This opening line is approved for the current winter jacket repair campaign within the active launch window.",
+        "clearingEvidence": "Kept in email_03.md with its source citation attached for final pre-send review."
       },
       {
-        "recordId": "M3PA2",
-        "heading": "Issue 03 · Walk-in inspection commitment",
-        "citation": "input.json#id=M3PA2 | approval AM3PA2 (input.json#line=313)",
+        "recordId": "Line 2",
+        "heading": "Walk-in inspection & estimate policy",
+        "citation": "Draft email paragraph 2 · Verified shop policy",
         "fields": [
           {
             "label": "Draft copy",
             "value": "\"Bring the jacket to Rainfold so we can look together. We give you an estimate after we inspect it.\""
           },
           {
-            "label": "Approval scope",
-            "value": "SKU: Bench · Edition: Winter-26 · Market: Cedar · R7"
+            "label": "Approved for",
+            "value": "Full-Service Winter Jacket Repair Desk"
           },
           {
-            "label": "Category",
-            "value": "fact · basis input.json#line=827"
+            "label": "Proof on file",
+            "value": "Matches published shop intake rules"
           }
         ],
         "expectedDisposition": "ACCEPTED",
-        "reasonCode": "PROOF_PINNED",
-        "verdictHeadline": "ACCEPTED · Factual process claim verified for Bench Winter-26",
-        "explanation": "The factual estimate rule is pinned to input.json#line=827 under approval AM3PA2 for the current offer and market.",
-        "clearingEvidence": "Retained in email_03.md. Release owner still checks suppression lists, queued notices and DNS authentication before any send."
+        "reasonCode": "Verified shop policy",
+        "verdictHeadline": "ACCEPTED · Factual estimate policy matches current shop rules",
+        "explanation": "The walk-in estimate promise matches the verified shop intake policy for full-service jacket repairs.",
+        "clearingEvidence": "Kept in email_03.md; campaign owner still verifies opt-out lists and email authentication before sending."
       },
       {
-        "recordId": "M3OLD",
-        "heading": "Issue 03 · Customer turnaround testimonial",
-        "citation": "input.json#id=M3OLD | approval AM3OLD (input.json#line=637)",
+        "recordId": "Line 3",
+        "heading": "Customer turnaround quote",
+        "citation": "Draft email testimonial · Permission record from Spring 2025",
         "fields": [
           {
             "label": "Draft copy",
             "value": "\"They replaced my zipper before I finished my coffee.\""
           },
           {
-            "label": "Approval scope",
-            "value": "SKU: Express-Zipper · Edition: Spring-25 · quote_rights: true"
+            "label": "Quote permission on file",
+            "value": "Express Zipper Counter (Spring 2025 only)"
           },
           {
-            "label": "Target campaign",
-            "value": "SKU: Bench · Edition: Winter-26 · Market: Cedar · R7"
+            "label": "Email being sent for",
+            "value": "Full-Service Winter Jacket Repair Desk"
           }
         ],
         "expectedDisposition": "HOLD",
-        "reasonCode": "PROOF_SCOPE",
-        "verdictHeadline": "HELD · Testimonial licensed for Express-Zipper (Spring-25), not Bench (Winter-26)",
-        "explanation": "AM3OLD grants quote rights only for Express-Zipper (Spring-25) and would import an unsupported same-hour speed implication into Bench (Winter-26).",
-        "clearingEvidence": "Strip M3OLD into stripped_claims.csv and emit edited email_03.md without the quote. Release owner must obtain written permission scoped to Bench, Winter-26, Cedar and revision R7 before restoring."
+        "reasonCode": "Approved for a different service",
+        "verdictHeadline": "HELD · Quote was licensed for Express Zipper service, not full jacket repair",
+        "explanation": "Reusing an express-zipper testimonial inside a full jacket repair email implies same-hour turnaround that the full repair desk does not offer and does not have permission to claim.",
+        "clearingEvidence": "Moved to stripped_claims.csv and removed from the clean email draft until written customer permission exists for the winter repair desk."
       }
     ]
   },
   {
     "id": "ex-b11",
     "skuId": "B11",
-    "stageLabel": "Opening offer 3 · Proposal & bid amendment compliance",
-    "title": "B11 · Same heading conceals time and exhibit",
-    "promptQuestion": "Tender CIVIC-074 issued base RFP R074 plus amendments A01 (closing moved 210 minutes earlier to 12:30 PM Central) and A02. Predict which duties are ACCEPTED in the change log vs. HELD as readiness blockers.",
-    "runSummary": "Checked run: 8 compliance records · 6 accepted · 2 held (exit 2)",
-    "reviewOwner": "The named bid lead verifies amendments, representations and deadlines. No signature, legal determination or submission is authorized.",
+    "stageLabel": "Interactive Example 3 · Proposal & Bid Compliance",
+    "title": "Unchanged section heading hides an earlier deadline and new insurance proof",
+    "promptQuestion": "A municipal bid issued two amendments: the submission cutoff moved 3.5 hours earlier (to 12:30 PM Central), and a new sentence appeared under an existing heading. Predict which items clear and which block submission.",
+    "runSummary": "Sample check: 8 checklist items · 6 cleared · 2 held as blockers",
+    "reviewOwner": "Final sign-off: Proposal or bid lead.",
     "sample": {
       "name": "Same heading conceals time and exhibit",
       "checkedResult": "2 of 8 records held",
@@ -591,87 +591,87 @@ export const LIVE_EXERCISES: readonly LiveHoldExercise[] = [
     "relatedSamples": [],
     "records": [
       {
-        "recordId": "A24",
-        "heading": "STAFF · Amendment A02 §2.8 p.5 (Service approach)",
-        "citation": "A01#page=1&section=2.8&slot=L01 -> A02#page=5&section=2.8&slot=L04",
+        "recordId": "Requirement 1",
+        "heading": "Three-window staffing plan (moved from page 1 to page 5)",
+        "citation": "Amendment 1, page 1 -> Amendment 2, page 5",
         "fields": [
           {
-            "label": "Before (A01 p.1)",
+            "label": "Previous text",
             "value": "Provide a staffing plan covering all three service windows."
           },
           {
-            "label": "After (A02 p.5)",
+            "label": "Amended text",
             "value": "Provide a staffing plan covering all three service windows."
           },
           {
-            "label": "Change class",
-            "value": "MOVED_ONLY · duty text unchanged"
+            "label": "What changed",
+            "value": "Moved to page 5; wording unchanged"
           }
         ],
         "expectedDisposition": "ACCEPTED",
-        "reasonCode": "MOVED_ONLY",
-        "verdictHeadline": "ACCEPTED · Paragraph moved pages without creating a new obligation",
-        "explanation": "The three-window staffing duty moved from A01 page 1 to A02 page 5 slot L04 with identical wording and owner.",
-        "clearingEvidence": "Update page/slot citation in compliance_matrix.csv and retain comparison for bid-lead final verification."
+        "reasonCode": "Page number updated only",
+        "verdictHeadline": "ACCEPTED · Paragraph shifted pages without adding new duties",
+        "explanation": "The staffing requirement moved from page 1 to page 5 with identical wording and the same assigned owner.",
+        "clearingEvidence": "Page reference updated automatically in compliance_matrix.csv."
       },
       {
-        "recordId": "B04",
-        "heading": "PAST · Base RFP R074 §4.1 p.8 (Qualification record)",
-        "citation": "R074#page=8&section=4.1&slot=L04 | crosswalk#r=5",
+        "recordId": "Requirement 2",
+        "heading": "Signed officer past-performance form",
+        "citation": "Base solicitation section 4.1, page 8",
         "fields": [
           {
             "label": "Requirement",
-            "value": "Authorized officer's signed past-performance attestation on Form P."
+            "value": "Company officer's signed past-performance statement on Form P."
           },
           {
-            "label": "Entered estimate",
-            "value": "Marked ready with 0 remaining minutes"
+            "label": "Tracker status",
+            "value": "Marked \"Ready\" with 0 minutes remaining"
           },
           {
             "label": "Attached proof",
-            "value": "Missing signed Form P artifact and independent reviewer pin"
+            "value": "No signed Form P file attached"
           }
         ],
         "expectedDisposition": "HOLD",
-        "reasonCode": "HUMAN_ATTESTATION_REQUIRED | PROOF_MISSING",
-        "verdictHeadline": "HELD · Missing signed officer Form P (agents never draft attestations)",
-        "explanation": "An officer representation cannot be synthesized or assumed from a zero-minute schedule entry when the signed record and reviewer pin are absent.",
-        "clearingEvidence": "OfficerReview and the named bid lead must obtain the actual authorized signed Form P record and record a separate reviewer pin before submission."
+        "reasonCode": "Missing signed officer document",
+        "verdictHeadline": "HELD · Marked ready on schedule, but signed Form P is missing",
+        "explanation": "An automated workflow should never fabricate or assume a company officer's legal signature just because a task tracker says zero minutes remain.",
+        "clearingEvidence": "Flagged for the bid lead to collect the actual signed Form P from an authorized officer before submission."
       },
       {
-        "recordId": "A22",
-        "heading": "INS · Amendment A02 §3.1 p.3 (Delivery of offers)",
-        "citation": "A01#page=2&section=3.1&slot=L02 -> A02#page=3&section=3.1&slot=L02",
+        "recordId": "Requirement 3",
+        "heading": "Delivery of offers (new insurance certificate under old heading)",
+        "citation": "Amendment 1, page 2 -> Amendment 2, page 3",
         "fields": [
           {
             "label": "Section heading",
-            "value": "\"Delivery of offers\" (heading unchanged from R074 & A01)"
+            "value": "\"Delivery of offers\" (heading unchanged)"
           },
           {
-            "label": "Added text in A02",
+            "label": "Newly added sentence",
             "value": "\"The offer must now include Exhibit I, a certificate of insurance valid through closing.\""
           },
           {
-            "label": "Dependency status",
-            "value": "360-minute external broker chain against 12:30 PM Central close"
+            "label": "Timeline check",
+            "value": "Broker turnaround takes ~6 hours against the earlier 12:30 PM cutoff"
           }
         ],
         "expectedDisposition": "HOLD",
-        "reasonCode": "WAITING_EXTERNAL",
-        "verdictHeadline": "HELD · Unchanged heading conceals mandatory Exhibit I insurance wait",
-        "explanation": "Under the unchanged heading 'Delivery of offers', A01 pulled closing 210 minutes earlier and A02 inserted mandatory Exhibit I, still awaiting external issuance.",
-        "clearingEvidence": "RiskReview and the bid lead must collect Exhibit I valid through closing ahead of the 2028-03-15T15:30:00Z handoff cutoff (120-minute reserve before 17:30:00Z close)."
+        "reasonCode": "Waiting on external insurance certificate",
+        "verdictHeadline": "HELD · Unchanged heading added a mandatory insurance certificate",
+        "explanation": "Even though the section title stayed 'Delivery of offers', Amendment 2 inserted a required insurance certificate while Amendment 1 moved the deadline 3.5 hours earlier.",
+        "clearingEvidence": "Escalated to the bid lead to request the insurance certificate immediately ahead of the new 12:30 PM Central cutoff."
       }
     ]
   },
   {
     "id": "ex-c04",
     "skuId": "C04",
-    "stageLabel": "Engineering & AI operations · Cross-stage receipt rehearsal",
-    "title": "C04 · Mismatched repository reference & upstream block propagation",
-    "promptQuestion": "Suite C04 chains B15 (migration), B16 (isolated repair), B20 (session memory), B17 (PR review), B18 (evals) and B19 (SRE cutover). Inspect three cross-bundle handoff links and predict which clear vs. hold.",
-    "runSummary": "Checked run: 10 cross-stage comparisons · 2 matched · 8 held (transfer.json exports 0 values)",
-    "reviewOwner": "A named human owner reviews each transition and any downstream release. Maintain every member’s sign-off boundary.",
+    "stageLabel": "Interactive Example 4 · Software Release Verification Suite",
+    "title": "Catching a mismatched repository target across release handoffs",
+    "promptQuestion": "Before shipping a software change, automated checks compare receipts across dependency audit, isolated bug repair, session tracking, and code review. Predict which handoffs match and which must be held.",
+    "runSummary": "Sample check: 10 cross-stage checks · 2 matched · 8 held for review",
+    "reviewOwner": "Final sign-off: Engineering release lead.",
     "sample": {
       "name": "Mismatched reference on Repository",
       "checkedResult": "8 of 10 comparisons held",
@@ -735,76 +735,76 @@ export const LIVE_EXERCISES: readonly LiveHoldExercise[] = [
     ],
     "records": [
       {
-        "recordId": "LINK-01",
-        "heading": "Repository lock handoff (B15 -> B20)",
-        "citation": "B15/dependency_lock.csv#row=7&column=repo -> B20.json#/session/repo_id | authority.csv#row=2",
+        "recordId": "Check 1",
+        "heading": "Target repository name (Dependency Audit -> Session Tracker)",
+        "citation": "Dependency lock file vs. approved release plan",
         "fields": [
           {
-            "label": "Measured B15 & register",
-            "value": "repo = \"audit\""
+            "label": "Repository seen in lock file",
+            "value": "\"audit\""
           },
           {
-            "label": "Submitted transfer plan",
-            "value": "expected = \"audit-prior\""
+            "label": "Approved release plan target",
+            "value": "\"audit-prior\""
           },
           {
-            "label": "Proposed B20 target",
-            "value": "repo_id = \"audit\""
+            "label": "Session tracker target",
+            "value": "\"audit\""
           }
         ],
         "expectedDisposition": "HOLD",
-        "reasonCode": "REFERENCE_CHANGED | UNSUPPORTED_LINK",
-        "verdictHeadline": "HELD · Submitted transfer plan expects audit-prior while lock observes audit",
-        "explanation": "Agreement between B15 and B20 ('audit') cannot silently override a submitted plan pinned to 'audit-prior'.",
-        "clearingEvidence": "Session coordinator must rebuild the caller inventory for the confirmed repository, compare package/revision against a fresh lock and update authority.csv#row=2."
+        "reasonCode": "Repository does not match approved plan",
+        "verdictHeadline": "HELD · Release plan approved 'audit-prior', but tools ran on 'audit'",
+        "explanation": "Two downstream files agreeing on 'audit' cannot silently override an approved release plan that targeted 'audit-prior'.",
+        "clearingEvidence": "Engineering lead confirms which repository is intended and refreshes the dependency lock and release plan so all three match."
       },
       {
-        "recordId": "LINK-02",
-        "heading": "Isolated worker repair digest (B16 -> B20)",
-        "citation": "B16/rollback_paths.csv#row=2&column=worker -> B20.json#/session/candidate_sha256 | authority.csv#row=3",
+        "recordId": "Check 2",
+        "heading": "Isolated bug-fix patch fingerprint",
+        "citation": "Isolated test runner vs. session tracker",
         "fields": [
           {
-            "label": "B16 isolated worker SHA",
+            "label": "Isolated test patch checksum",
             "value": "0e9733f57edcd12d...efcb15e31d"
           },
           {
-            "label": "B20 candidate_sha256",
+            "label": "Session tracker patch checksum",
             "value": "0e9733f57edcd12d...efcb15e31d"
           },
           {
-            "label": "Authority pin",
-            "value": "authority.csv#row=3 matches exact 64-hex digest"
+            "label": "Verification status",
+            "value": "Exact match across both stages"
           }
         ],
         "expectedDisposition": "ACCEPTED",
-        "reasonCode": "MATCH",
-        "verdictHeadline": "ACCEPTED · Worker patch SHA-256 matches isolated B16 rollback receipt",
-        "explanation": "The isolated repair artifact digest matches across B16, B20 and the approved register without touching the shared checkout.",
-        "clearingEvidence": "Link comparison passes in handoffs.csv, though transfer.json remains empty until all 8 suite exceptions clear."
+        "reasonCode": "Exact patch match",
+        "verdictHeadline": "ACCEPTED · Tested patch matches the recorded candidate byte-for-byte",
+        "explanation": "The bug-fix patch tested in the isolated workspace matches the exact checksum recorded by the session tracker.",
+        "clearingEvidence": "Marked clean in handoffs.csv while the overall release waits for Check 1 to be resolved."
       },
       {
-        "recordId": "LINK-04",
-        "heading": "Pull request head commit handoff (B20 -> B17)",
-        "citation": "B20/handoff.json#/current_head -> B17.json#/review/revision/head | authority.csv#row=5",
+        "recordId": "Check 3",
+        "heading": "Code review commit handoff",
+        "citation": "Session tracker commit vs. code review target",
         "fields": [
           {
-            "label": "B20 current_head",
-            "value": "97b0560280ed60a5a1eaa1bc45492543c8a986ad"
+            "label": "Session tracker commit",
+            "value": "97b0560280ed60a5..."
           },
           {
-            "label": "B17 revision.head",
-            "value": "97b0560280ed60a5a1eaa1bc45492543c8a986ad"
+            "label": "Code review commit",
+            "value": "97b0560280ed60a5..."
           },
           {
-            "label": "Upstream stage B20",
-            "value": "BLOCKED by LINK-01 repository mismatch"
+            "label": "Upstream check status",
+            "value": "Blocked by Check 1 repository mismatch"
           }
         ],
         "expectedDisposition": "HOLD",
-        "reasonCode": "UPSTREAM_BLOCKED",
-        "verdictHeadline": "HELD · Identical commit strings cannot bypass an unverified upstream repository",
-        "explanation": "Even though both files cite commit 97b05602..., upstream stage B20 is held on LINK-01 (and B17's own free sample demonstrates holding unreviewed timed-out diff chunks).",
-        "clearingEvidence": "Review lead must wait for LINK-01 to clear, discard stale thread actions and refresh tip, chunk coverage and labels on the confirmed repository."
+        "reasonCode": "Blocked by earlier repository mismatch",
+        "verdictHeadline": "HELD · Matching commit hash cannot bypass an unverified repository",
+        "explanation": "Even though both stages reference commit 97b05602, the upstream repository mismatch in Check 1 means review findings have not been verified against the approved target.",
+        "clearingEvidence": "Clears once Check 1 is resolved and code review coverage is confirmed on the approved repository."
       }
     ]
   }
@@ -813,28 +813,28 @@ export const LIVE_EXERCISES: readonly LiveHoldExercise[] = [
 export const BUNDLE_FAQS: readonly BundleFaqItem[] = [
   {
     "id": "faq-grant-choice",
-    "question": "How do I choose between the Internal and Agency license tiers?",
-    "answer": "Select Internal when one named operator uses the bundle inside one purchasing business and shares finished reports only inside that business. Select Agency when your business delivers finished, client-specific reports or populated workpapers to external clients while keeping the reusable pack, tools and prompts private. If a client needs to run or operate the reusable pack itself, that client requires its own license. Both license files travel inside each archive for inspection, and the tier recorded on your purchase receipt controls."
+    "question": "Should I choose the Internal or Agency license?",
+    "answer": "Choose Internal if one operator is using the bundle inside your own company and sharing finished reports only with teammates. Choose Agency if you are a consultant, freelancer, or agency delivering finished reports and populated workpapers to external clients (while keeping the reusable scripts and prompts for your own practice). If a client wants to run the reusable toolkit themselves, they just need their own license."
   },
   {
     "id": "faq-b05-overlap",
-    "question": "Do any of the 5 multi-bundle suites overlap? (B05 in C01 and C02)",
-    "answer": "Yes. B05 (E-Commerce & Marketplace Payout Exception Workpaper Kit) appears in both C01 (Commerce & Wholesale Agency Suite) and C02 (Fractional CFO, Bookkeeping & FinOps Suite). A collection receipt covers its listed member editions under the purchased tier, and the same member packaged in two suites is one underlying workflow. Suite price difference figures compare buying that suite's exact included members individually at the same tier; they do not represent realized savings if you already own B05 or another member."
+    "question": "Do any of the multi-bundle suites share a workflow?",
+    "answer": "Yes, one bundle is shared across two suites: the E-Commerce & Marketplace Payout Reconciliation Kit (catalog ref. B05) is included in both the Commerce & Wholesale Operations Suite (C01) and the Finance, Bookkeeping & Cloud Cost Suite (C02). Each suite's listed savings compare against buying its included bundles separately."
   },
   {
     "id": "faq-b20-open-license",
-    "question": "How are open-licensed references and public datasets handled? (B20 & C04 CC BY-SA 4.0)",
-    "answer": "B20 (Multi-Agent Orchestration, Durable Memory & Algorithm Decision Kit) and C04 (which includes B20) contain references/cs_foundations/ under separate Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) terms. Attribution, adaptation notices and share-alike conditions apply independently to that directory, and paid-pack restrictions are never imposed on that separate content. Public dataset citations, retrieval dates, populations and caveats remain preserved with zero implied agency, vendor or researcher endorsement."
+    "question": "How are open-licensed study references and public datasets handled?",
+    "answer": "The Multi-Agent Orchestration, Session Memory & Algorithm Kit (catalog ref. B20, also included in suite C04) contains an educational computer science reference folder (references/cs_foundations/) distributed under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) open license. Paid bundle restrictions do not apply to that open-licensed directory."
   },
   {
     "id": "faq-classroom-boundaries",
-    "question": "What boundaries apply to workshops, learner assessments and practice media? (B12, B22, B24, C05)",
-    "answer": "In B12 (and C03), give workshop participants only the reviewed workbook and practice cards while keeping source rows, facilitator notes and validation logs private. In B24 (and C05), isolate the assessment subtree in access-controlled storage before indexing, teaching or connecting any learner-facing host; folder names alone do not enforce access control. In B22 (and C05), demonstrations use the supplied decoder-free practice generator rather than redistributing source recordings."
+    "question": "Can I use the workshop and training kits with clients or students?",
+    "answer": "Yes. In the Client Workbooks & Workshop Kit, hand participants the clean workbook and practice cards while keeping the facilitator answer key in your own folder. In the Adaptive Motion Tutor & Skill Assessment System, keep the instructor grading bank in access-controlled storage separate from student-facing folders."
   },
   {
     "id": "faq-runtime-verification",
-    "question": "What local runtime is required, and how do I verify a download before running it?",
-    "answer": "Every free sample and paid edition runs offline with Python 3.10 or newer and includes zero visitor telemetry or live third-party write integrations. Before opening any free sample ZIP, compare its local SHA-256 digest against the 64-character checksum published on this page (for example via shasum -a 256 or Get-FileHash -Algorithm SHA256). Workflows intentionally return process exit code 2 when records are held for a named human review owner; a passing self-test verifies package integrity, not approval of live business records."
+    "question": "What do I need installed to run these packages?",
+    "answer": "All local check scripts use standard Python 3.10 or newer with zero third-party cloud accounts required, and work offline alongside Claude Code, OpenAI Codex, Google Antigravity, Cursor, Windsurf, Roo Code, Cline, or Claude Projects. Every bundle has a free sample ZIP on this page so you can inspect the exact input and output files on your machine before buying."
   }
 ];
 
@@ -843,10 +843,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "C01",
     "kind": "collection",
     "version": "1.0.0",
-    "title": "Commerce & Wholesale Agency Suite",
+    "title": "Commerce & Wholesale Operations Suite",
     "slug": "commerce-wholesale-agency-suite",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 199,
       "agency": 399
@@ -867,7 +867,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "internal": 116,
       "agency": 396
     },
-    "pitch": "Follow a literal SKU from a supplier mapping through a split receipt, a branch count, a pick wave and the related customer payout. Hand the exception list to the owner who can resolve each break.",
+    "pitch": "Follow a product item from a supplier mapping through a split receipt, a branch count, a pick wave and the related customer payout. Hand the exception list to the owner who can resolve each break.",
     "description": "Route wholesale merchant records through catalog conversion, split receipt matching, stock and pick reconciliation, dispatch order lookup and settlement review.",
     "buyer": "Wholesale operators, multichannel agencies, inventory planners and merchant close teams.",
     "reviewOwner": "A named human owner reviews each transition and any downstream release. Maintain every member’s sign-off boundary.",
@@ -875,7 +875,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "The combined review covers declared product, count and order links. It does not establish that stock changed hands or that cash can be booked.",
       "Match exactly one receiving line per declared ID and one saleable pool per branch link. Aggregate supporting detail in the member tools first.",
       "Supply fresh physical counts and separate merchant settlement evidence. Keep purchase, customer order and payment keys distinct.",
-      "B10 is an optional separately licensed SEO extension. This collection includes the commerce members only."
+      "Website Migration, Redirect & Search Visibility Auditor is available separately if you also need search redirect checks."
     ],
     "deliverables": [
       {
@@ -915,8 +915,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "overlap",
-        "badge": "Shares B05",
-        "text": "Suite overlap notice: B05 (E-Commerce & Marketplace Payout Exception Workpaper Kit) appears in both C01 and C02. Check existing B05 or C02 (Fractional CFO, Bookkeeping & FinOps Suite) ownership before adding this suite."
+        "badge": "Shared across 2 suites",
+        "text": "Included in both the Commerce & Wholesale Operations Suite (C01) and the Finance, Bookkeeping & Cloud Cost Suite (C02) as the E-Commerce & Marketplace Payout Reconciliation Kit (B05)."
       }
     ],
     "freeSample": {
@@ -943,10 +943,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "C02",
     "kind": "collection",
     "version": "1.0.0",
-    "title": "Fractional CFO, Bookkeeping & FinOps Suite",
+    "title": "Finance, Bookkeeping & Cloud Cost Suite",
     "slug": "fractional-cfo-bookkeeping-finops-suite",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 179,
       "agency": 349
@@ -1013,8 +1013,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "overlap",
-        "badge": "Shares B05",
-        "text": "Suite overlap notice: B05 (E-Commerce & Marketplace Payout Exception Workpaper Kit) appears in both C01 and C02. Check existing B05 or C01 (Commerce & Wholesale Agency Suite) ownership before adding this suite."
+        "badge": "Shared across 2 suites",
+        "text": "Included in both the Commerce & Wholesale Operations Suite (C01) and the Finance, Bookkeeping & Cloud Cost Suite (C02) as the E-Commerce & Marketplace Payout Reconciliation Kit (B05)."
       }
     ],
     "freeSample": {
@@ -1041,10 +1041,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "C03",
     "kind": "collection",
     "version": "1.0.0",
-    "title": "B2B Consultancy, Proposal & Growth Suite",
+    "title": "Client Proposal, Consulting & Growth Suite",
     "slug": "b2b-consultancy-proposal-growth-suite",
     "stageId": "client-work",
-    "stageLabel": "Client work",
+    "stageLabel": "Client delivery & agencies",
     "pricesUsd": {
       "internal": 199,
       "agency": 399
@@ -1074,7 +1074,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "The combined review is private to the engagement lead. It spans distinct client workstreams and historical snapshots. Never deliver the combined member packets to a client.",
       "Only the selected IDs, one URL and a file version enter the review transfer. Current landing behavior, permissions, representations and technical decisions need fresh owner evidence.",
       "Capacity is a conditional planning input. No bid submission, mailing, refund, engineering approval or payment follows.",
-      "For workshop distribution, isolate the two approved B12 participant documents. Keep all keys, drafts and operator records in restricted storage."
+      "For live workshops, share only the two participant workbook files and keep facilitator notes separate. Keep all keys, drafts and operator records in restricted storage."
     ],
     "deliverables": [
       {
@@ -1136,10 +1136,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "C04",
     "kind": "collection",
     "version": "1.0.0",
-    "title": "Staff & Autonomous Engineering AI Suite",
+    "title": "Software Engineering & AI Operations Suite",
     "slug": "staff-autonomous-engineering-ai-suite",
     "stageId": "engineering",
-    "stageLabel": "Engineering",
+    "stageLabel": "Software & AI engineering",
     "pricesUsd": {
       "internal": 199,
       "agency": 399
@@ -1168,8 +1168,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "limits": [
       "The rehearsal produces an evidence comparison for human review. No worker is dispatched, no comment is posted, no code is applied and no cutover is authorized.",
       "Preserve repository IDs, file digests, commit IDs, review windows and release IDs as distinct types. Link only artifacts that refer to the same object.",
-      "Use B19 tools/join_gate.py with the original B18 gate and receipt in a fresh location. Never edit a verdict to fit the rehearsal plan.",
-      "Keep the separately licensed B20 topic directory and its attribution together. Exclude it from proprietary-only indexes."
+      "Run tools/join_gate.py against the evaluation receipt in a clean working folder before cutover. Never edit a verdict to fit the rehearsal plan.",
+      "Keep the open-licensed computer science reference folder (references/cs_foundations/) and its attribution together. Exclude it from proprietary-only indexes."
     ],
     "deliverables": [
       {
@@ -1209,8 +1209,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "open-license",
-        "badge": "CC BY-SA 4.0 ref",
-        "text": "Independent open-license notice: B20 includes references/cs_foundations/ under separate CC BY-SA 4.0 terms (https://creativecommons.org/licenses/by-sa/4.0/). Keep attribution, indicate adaptations and preserve share-alike conditions; paid-pack restrictions do not apply to that separate content."
+        "badge": "Includes open-licensed reference",
+        "text": "Contains references/cs_foundations/ under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) terms (https://creativecommons.org/licenses/by-sa/4.0/); paid-pack restrictions do not apply to that directory."
       }
     ],
     "freeSample": {
@@ -1237,10 +1237,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "C05",
     "kind": "collection",
     "version": "1.0.0",
-    "title": "Video Storytelling & Motion Direction Studio",
+    "title": "Video Storytelling & Motion Direction Suite",
     "slug": "video-storytelling-motion-direction-studio",
     "stageId": "evidence-creative",
-    "stageLabel": "Evidence & creative work",
+    "stageLabel": "Research, video & instruction",
     "pricesUsd": {
       "internal": 169,
       "agency": 329
@@ -1268,7 +1268,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "This is a fictional studio planning exercise. A passing connection means the chosen records agree. The reel is unmeasured and has no publication clearance.",
       "The board is timed in program frames with an exclusive end. The movement clock uses local slots with an inclusive last slot. The teaching plate has its own labels.",
       "This lesson adapter is restricted to the approved TAKE02 diagnostic. Use a privately reviewed route for other exercises. Never infer mastery, force, anatomy or a medical condition from the material.",
-      "Keep the entire collection and combined review in operator storage. Use B24 tools/current_task.py for a single learner-facing folder. Never include coordinator records or future questions."
+      "Keep the entire collection and combined review in operator storage. Use tools/current_task.py to export a single student-facing exercise folder without answer keys. Never include coordinator records or future questions."
     ],
     "deliverables": [
       {
@@ -1308,8 +1308,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "teaching-boundary",
-        "badge": "Isolate assessment bank",
-        "text": "Classroom isolation boundary: Isolate the B24 assessment subtree in access-controlled storage before indexing, teaching or connecting a learner-facing host. Keep test banks out of shared project context and search indexes."
+        "badge": "Separate facilitator / instructor files",
+        "text": "Classroom isolation boundary: Isolate the instructor assessment folder in access-controlled storage before indexing, teaching or connecting a learner-facing host. Keep test banks out of shared project context and search indexes."
       }
     ],
     "freeSample": {
@@ -1336,10 +1336,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B01",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Wholesale Catalog Conversion & Store Import Architect",
+    "title": "Wholesale Catalog Conversion & Store Import Kit",
     "slug": "wholesale-catalog-import-architect",
     "stageId": "opening-offers",
-    "stageLabel": "Opening offers",
+    "stageLabel": "Best places to start",
     "pricesUsd": {
       "internal": 59,
       "agency": 149
@@ -1351,7 +1351,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
     "pitch": "Catch a twelvefold price error before it reaches the shelf. Turn a supplier file and a proposed mapping into a draft import, a traceable ID crosswalk and a short list of questions the merchant can actually resolve.",
-    "description": "Convert an authorized supplier catalog, wholesale price book or variant feed into a checked store import draft, SKU and variant crosswalk, exact pack conversions, promotion parity checks and supplier questions. Use for case-price errors, lost zeros, split listings and staging export drift.",
+    "description": "Convert an authorized supplier catalog, wholesale price book or variant feed into a checked store import draft, product code and variant crosswalk, exact pack conversions, promotion parity checks and supplier questions. Use for case-price errors, lost zeros, split listings and staging export drift.",
     "buyer": "Wholesale catalog teams, merchandising operators and agencies migrating variants or refreshing supplier feeds.",
     "reviewOwner": "The merchant approves product identity, sales units and import release.",
     "limits": [
@@ -1385,7 +1385,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "modules": [
       {
         "name": "catalog-map-identities",
-        "description": "Map original supplier SKUs and child variant IDs to a reviewed store crosswalk while guarding leading zeros, duplicate records, recodes and option collisions."
+        "description": "Map original supplier product codes and child variant IDs to a reviewed store crosswalk while guarding leading zeros, duplicate records, recodes and option collisions."
       },
       {
         "name": "catalog-offer-parity",
@@ -1433,10 +1433,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B02",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Order, Packing List, Split-Shipment & Three-Way Match Reconciler",
+    "title": "Order, Packing List & Three-Way Invoice Match Kit",
     "slug": "order-fulfillment-three-way-match",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 59,
       "agency": 149
@@ -1546,10 +1546,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B03",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Multi-Location Inventory, Replenishment & Assortment Margin Ops",
+    "title": "Multi-Location Inventory, Replenishment & Margin Planner",
     "slug": "inventory-replenishment-margin-ops",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 59,
       "agency": 149
@@ -1671,10 +1671,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B04",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Warehouse Fulfillment, Slotting & Trading-Partner Logistics Specialist",
+    "title": "Warehouse Fulfillment, Slotting & Carrier Logistics Kit",
     "slug": "warehouse-slotting-logistics-desk",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 79,
       "agency": 199
@@ -1718,7 +1718,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       },
       {
         "file": "bin_fit.csv",
-        "description": "Every SKU and candidate bin with orientation, layer count, binding limit and modeled weekly travel."
+        "description": "Every product code and candidate bin with orientation, layer count, binding limit and modeled weekly travel."
       },
       {
         "file": "slotting.csv",
@@ -1816,10 +1816,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B05",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "E-Commerce & Marketplace Payout Exception Workpaper Kit",
+    "title": "E-Commerce & Marketplace Payout Reconciliation Kit",
     "slug": "ecommerce-payout-exception-workpapers",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 59,
       "agency": 149
@@ -1920,8 +1920,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "overlap",
-        "badge": "In C01 & C02",
-        "text": "Suite overlap notice: B05 is included in both C01 (Commerce & Wholesale Agency Suite) and C02 (Fractional CFO, Bookkeeping & FinOps Suite). Buying both suites packages the same underlying B05 workflow once."
+        "badge": "Shared across 2 suites",
+        "text": "Included in both the Commerce & Wholesale Operations Suite (C01) and the Finance, Bookkeeping & Cloud Cost Suite (C02) as the E-Commerce & Marketplace Payout Reconciliation Kit (B05)."
       }
     ],
     "freeSample": {
@@ -1949,10 +1949,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B06",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Accounts Payable, Vendor Statement & Month-End Evidence Desk",
+    "title": "Accounts Payable, Vendor Statement & Month-End Close Desk",
     "slug": "ap-ar-close-workpaper-desk",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 59,
       "agency": 149
@@ -2087,10 +2087,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B07",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Cloud FinOps, AI Inference Cost & Chargeback Attribution Analyst",
+    "title": "Cloud & AI Cost Attribution Analyst",
     "slug": "cloud-finops-ai-cost-attribution",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 79,
       "agency": 199
@@ -2103,7 +2103,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "differenceVsIndividualUsd": null,
     "pitch": "Account for every unit on the payer export, including the costs nobody can yet claim. See what retries did to a fixed fee, how much storage a delete marker hides, and where a lower unit price would cost more over the full term.",
     "description": "Reconcile cloud and model charges to a payer export, attribute signed costs and token use to tenants and teams, audit hidden object versions and multipart uploads, compare AI routes and batch limits, and test commitment and cold-tier economics.",
-    "buyer": "FinOps analysts, platform leads and service agencies reviewing a closed billing period with exported usage and cost records.",
+    "buyer": "Cloud cost analysts, platform leads and service agencies reviewing a closed billing period with exported usage and cost records.",
     "reviewOwner": "Finance and service owners authorize allocation rules, contracts and retention changes. No live cloud operation or chargeback is authorized.",
     "limits": [
       "Use one closed service month and one currency per packet. Supply an independent count and invoice total, explicit allocation shares, and the applicable rates. The tools accept documented JSON and a normalized CSV import.",
@@ -2221,10 +2221,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B08",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "SaaS Financial Analyst, MRR Bridge & Runway Stress-Testing Suite",
+    "title": "Subscription Revenue, Cash Runway & Stress-Testing Kit",
     "slug": "saas-unit-economics-runway-analyst",
     "stageId": "operations",
-    "stageLabel": "Operations",
+    "stageLabel": "Commerce, finance & operations",
     "pricesUsd": {
       "internal": 69,
       "agency": 169
@@ -2235,8 +2235,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "See how one export can cut a bill by $104.36, or why a growing cash forecast still misses its reserve on day one. Trace the MRR bridge to the underlying terms, edit the trial assumptions in a live workbook and hand finance a replayable record of each discrepancy.",
-    "description": "Reconcile SaaS MRR, opening-cohort retention and invoice-level movement. Use for annual plan downgrades, missing churn, trial payback, graduated versus retroactive tiers, seat proration, cash runway and SLA credit stress tests.",
+    "pitch": "See how one export can cut a bill by $104.36, or why a growing cash forecast still misses its reserve on day one. Trace monthly recurring revenue (MRR) changes to the underlying terms, edit the trial assumptions in a live workbook and hand finance a replayable record of each discrepancy.",
+    "description": "Reconcile subscription monthly recurring revenue (MRR), opening-cohort retention and invoice-level movement. Use for annual plan downgrades, missing churn, trial payback, graduated versus retroactive tiers, seat proration, cash runway and SLA credit stress tests.",
     "buyer": "SaaS operators, revenue analysts and fractional finance teams checking a close, repricing usage or challenging a plan before review.",
     "reviewOwner": "Finance validates assumptions and cash scenarios. No posting, investment advice or commitment is authorized.",
     "limits": [
@@ -2338,10 +2338,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B09",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Agency Launch Email, Evidence-Backed Copy & Deliverability Gate",
+    "title": "Launch Email, Claim Verification & Deliverability Gate",
     "slug": "agency-launch-email-deliverability-gate",
     "stageId": "opening-offers",
-    "stageLabel": "Opening offers",
+    "stageLabel": "Best places to start",
     "pricesUsd": {
       "internal": 39,
       "agency": 99
@@ -2506,10 +2506,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B10",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Technical SEO Website Migration, Redirect & Release Auditor",
+    "title": "Website Migration, Redirect & Search Visibility Auditor",
     "slug": "technical-seo-migration-release-auditor",
     "stageId": "client-work",
-    "stageLabel": "Client work",
+    "stageLabel": "Client delivery & agencies",
     "pricesUsd": {
       "internal": 49,
       "agency": 119
@@ -2520,9 +2520,9 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Give the release team a direct 301 shortlist, a cited decision queue for retired products and split collections, and the exact evidence behind each page or sitemap hold. Compare the server response with the captured hydrated DOM and recheck real XML sizes before handoff.",
-    "description": "Audit website migrations from local captures when a team needs an ID-matched 301 map, discontinued SKU decisions, service-area and facet gates, hreflang returns, sitemap byte limits or JavaScript hydration parity.",
-    "buyer": "Technical SEO leads, ecommerce migration teams, content operations and agency release managers",
+    "pitch": "Give the release team a direct 301 shortlist, a cited decision queue for retired products and split collections, and the exact evidence behind each page or sitemap hold. Compare the server response with the rendered browser page and recheck real XML sizes before handoff.",
+    "description": "Audit website migrations from local captures when a team needs an ID-matched 301 map, retired product decisions, service-area and facet gates, hreflang returns, sitemap byte limits or JavaScript hydration parity.",
+    "buyer": "Website migration leads, search specialists, ecommerce migration teams, content operations and agency release managers",
     "reviewOwner": "Merchandising and search owners approve mappings and deployment. Keep changes local.",
     "limits": [
       "Offline evidence only. Supply approved inventories, observed responses, two HTML snapshots per page, launch evidence and UTF-8 sitemap files. The tools never crawl, render, deploy or submit URLs.",
@@ -2641,7 +2641,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "title": "Proposal Operations, Bid Amendment & Scope Compliance Desk",
     "slug": "proposal-bid-amendment-compliance-desk",
     "stageId": "opening-offers",
-    "stageLabel": "Opening offers",
+    "stageLabel": "Best places to start",
     "pricesUsd": {
       "internal": 79,
       "agency": 199
@@ -2653,7 +2653,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
     "pitch": "Spot the earlier closing time and the extra exhibit under an unchanged heading. Give the bid lead a page-by-page change log, a response owner for each current duty and a realistic view of the work still open.",
-    "description": "Compare RFP and solicitation amendments, trace renumbered duties, build a cited proposal compliance matrix, verify required exhibits, walkthroughs and closing time zones, and test agency or trade scope, capacity and supplier quotes.",
+    "description": "Compare bid and solicitation amendments, trace renumbered duties, build a cited proposal compliance matrix, verify required exhibits, walkthroughs and closing time zones, and test agency or trade scope, capacity and supplier quotes.",
     "buyer": "Proposal managers, bid coordinators, facilities contractors, creative agencies and estimators working from an authorized set of issued documents.",
     "reviewOwner": "The named bid lead verifies amendments, representations and deadlines. No signature, legal determination or submission is authorized.",
     "limits": [
@@ -2771,10 +2771,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B12",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Branded Client Workbooks, Workshop Kits & Consulting Deliverables",
+    "title": "Client Workbooks, Workshop Kits & Consulting Deliverables",
     "slug": "client-workbooks-consulting-reporting-kit",
     "stageId": "client-work",
-    "stageLabel": "Client work",
+    "stageLabel": "Client delivery & agencies",
     "pricesUsd": {
       "internal": 49,
       "agency": 119
@@ -2889,7 +2889,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "teaching-boundary",
-        "badge": "Facilitator boundary",
+        "badge": "Separate facilitator / instructor files",
         "text": "Workshop handoff boundary: Give participants only the reviewed workbook and practice cards. Keep source rows, facilitator materials, validation logs and review schedules with the facilitator."
       }
     ],
@@ -2921,10 +2921,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B13",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Customer Support Escalation, Policy Precedence & QA Coaching Suite",
+    "title": "Customer Support Escalation, Policy & Quality Coaching Kit",
     "slug": "customer-support-escalation-qa-suite",
     "stageId": "client-work",
-    "stageLabel": "Client work",
+    "stageLabel": "Client delivery & agencies",
     "pricesUsd": {
       "internal": 49,
       "agency": 119
@@ -3070,10 +3070,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B14",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Construction Handover, Property Operations & Field Trade Closeout Kit",
+    "title": "Construction Handover, Property Operations & Trade Closeout Kit",
     "slug": "construction-closeout-property-ops-kit",
     "stageId": "client-work",
-    "stageLabel": "Client work",
+    "stageLabel": "Client delivery & agencies",
     "pricesUsd": {
       "internal": 79,
       "agency": 199
@@ -3225,10 +3225,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B15",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Framework, API & Multi-Repo Release Migration Architect",
+    "title": "Framework, Interface & Multi-Repository Migration Kit",
     "slug": "release-api-migration-architect",
     "stageId": "engineering",
-    "stageLabel": "Engineering",
+    "stageLabel": "Software & AI engineering",
     "pricesUsd": {
       "internal": 49,
       "agency": 119
@@ -3362,10 +3362,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B16",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Verified Bug Repair, Refactoring Safety & Regression Gatekeeper",
+    "title": "Verified Bug Repair, Refactoring Safety & Regression Gate",
     "slug": "verified-bug-repair-refactoring-gate",
     "stageId": "engineering",
-    "stageLabel": "Engineering",
+    "stageLabel": "Software & AI engineering",
     "pricesUsd": {
       "internal": 49,
       "agency": 119
@@ -3475,10 +3475,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B17",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "High-Signal PR Review, Multi-Reviewer Calibration & Spec Compliance Auditor",
+    "title": "Code Review, Reviewer Calibration & Spec Compliance Auditor",
     "slug": "calibrated-pr-review-spec-auditor",
     "stageId": "engineering",
-    "stageLabel": "Engineering",
+    "stageLabel": "Software & AI engineering",
     "pricesUsd": {
       "internal": 49,
       "agency": 119
@@ -3660,10 +3660,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B18",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Production RAG, Document Extraction & LLM Evaluation Lab",
+    "title": "Document Search, Data Extraction & AI Evaluation Lab",
     "slug": "local-rag-extraction-eval-lab",
     "stageId": "engineering",
-    "stageLabel": "Engineering",
+    "stageLabel": "Software & AI engineering",
     "pricesUsd": {
       "internal": 69,
       "agency": 169
@@ -3675,7 +3675,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
     "pitch": "See which answers a new prompt fixed, which refusals it broke and where the supporting evidence disappeared. Take a cited gate report, an index repair list and a separately calibrated preference study into release review.",
-    "description": "Compare paired local RAG runs and abstentions, trace lost clauses through overlapping windows, audit stale and withdrawn index rows, score extraction occurrences, and evaluate blind human or model preferences across swapped positions and stimulus families.",
+    "description": "Compare paired document-search runs and abstentions, trace lost clauses through overlapping windows, audit stale and withdrawn index rows, score extraction occurrences, and evaluate blind human or model preferences across swapped positions and stimulus families.",
     "buyer": "Retrieval engineers, evaluation leads, document automation teams and agencies reviewing recorded local outputs.",
     "reviewOwner": "The evaluation owner controls freeze dates and release thresholds. Never answer from withdrawn evidence.",
     "limits": [
@@ -3785,10 +3785,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B19",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Production SRE, Database Cutover & Incident Recovery Runbook Pack",
+    "title": "Database Cutover, Reliability & Incident Recovery Runbook Pack",
     "slug": "sre-database-cutover-incident-pack",
     "stageId": "engineering",
-    "stageLabel": "Engineering",
+    "stageLabel": "Software & AI engineering",
     "pricesUsd": {
       "internal": 59,
       "agency": 149
@@ -3957,10 +3957,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B20",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Multi-Agent Orchestration, Durable Memory & Algorithm Decision Kit",
+    "title": "Multi-Agent Orchestration, Session Memory & Algorithm Kit",
     "slug": "multi-agent-memory-orchestration-kit",
     "stageId": "engineering",
-    "stageLabel": "Engineering",
+    "stageLabel": "Software & AI engineering",
     "pricesUsd": {
       "internal": 39,
       "agency": 99
@@ -4083,8 +4083,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "open-license",
-        "badge": "CC BY-SA 4.0 ref",
-        "text": "Independent open-license notice: B20 includes references/cs_foundations/ under separate CC BY-SA 4.0 terms (https://creativecommons.org/licenses/by-sa/4.0/). Keep attribution, indicate adaptations and preserve share-alike conditions; paid-pack restrictions do not apply to that separate content."
+        "badge": "Includes open-licensed reference",
+        "text": "Contains references/cs_foundations/ under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) terms (https://creativecommons.org/licenses/by-sa/4.0/); paid-pack restrictions do not apply to that directory."
       }
     ],
     "freeSample": {
@@ -4112,10 +4112,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B21",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Reproducible Data Journalism, SQL Market Benchmarking & Regulatory Claim Auditor",
+    "title": "Reproducible Data Journalism, Benchmarking & Claim Auditor",
     "slug": "reproducible-data-regulatory-auditor",
     "stageId": "evidence-creative",
-    "stageLabel": "Evidence & creative work",
+    "stageLabel": "Research, video & instruction",
     "pricesUsd": {
       "internal": 59,
       "agency": 149
@@ -4237,10 +4237,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B22",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Short-Form Retention Storytelling, Reel Revision & Automated Media QA Studio",
+    "title": "Short-Form Video Storytelling, Edit Revision & Media Quality Studio",
     "slug": "short-form-storytelling-media-qa-studio",
     "stageId": "evidence-creative",
-    "stageLabel": "Evidence & creative work",
+    "stageLabel": "Research, video & instruction",
     "pricesUsd": {
       "internal": 49,
       "agency": 119
@@ -4355,7 +4355,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "teaching-boundary",
-        "badge": "Practice media boundary",
+        "badge": "Separate facilitator / instructor files",
         "text": "Media boundary: Demonstrations use the supplied decoder-free practice data generator. Use your own approved master and timing profile for production analysis; do not redistribute source recordings."
       }
     ],
@@ -4384,10 +4384,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B23",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Biomechanics, Pose Readability & Anime Production Direction Pack · Inkstride Production Edition",
+    "title": "Biomechanics, Pose Readability & Animation Direction Pack",
     "slug": "anime-biomechanics-motion-director",
     "stageId": "evidence-creative",
-    "stageLabel": "Evidence & creative work",
+    "stageLabel": "Research, video & instruction",
     "pricesUsd": {
       "internal": 69,
       "agency": 169
@@ -4505,10 +4505,10 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "id": "B24",
     "kind": "bundle",
     "version": "1.0.0",
-    "title": "Adaptive AI Motion Tutor, Critique & Competency Assessment System · Inkstride Instructor Edition",
+    "title": "Adaptive Motion Tutor, Critique & Skill Assessment System",
     "slug": "adaptive-motion-tutor-critique-academy",
     "stageId": "evidence-creative",
-    "stageLabel": "Evidence & creative work",
+    "stageLabel": "Research, video & instruction",
     "pricesUsd": {
       "internal": 79,
       "agency": 199
@@ -4595,8 +4595,8 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     "specialNotices": [
       {
         "kind": "teaching-boundary",
-        "badge": "Isolate assessment bank",
-        "text": "Classroom isolation boundary: Isolate the B24 assessment subtree in access-controlled storage before indexing, teaching or connecting a learner-facing host. Keep test banks out of shared project context and search indexes."
+        "badge": "Separate facilitator / instructor files",
+        "text": "Classroom isolation boundary: Isolate the instructor assessment folder in access-controlled storage before indexing, teaching or connecting a learner-facing host. Keep test banks out of shared project context and search indexes."
       }
     ],
     "freeSample": {
