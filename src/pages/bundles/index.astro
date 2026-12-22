@@ -16,9 +16,8 @@ import "../../styles/bundles.css";
 
 const skusById = new Map(PUBLIC_BUNDLE_SKUS.map((sku) => [sku.id, sku]));
 
-function shortSuiteName(suiteId: string): string {
-  const full = skusById.get(suiteId)?.title ?? suiteId;
-  return full.replace(/\s+Suite$/, "");
+function fullSuiteName(suiteId: string): string {
+  return skusById.get(suiteId)?.title ?? suiteId;
 }
 
 const catalogJsonLd = {
@@ -69,10 +68,10 @@ const catalogJsonLd = {
             catch costly mistakes before you sign off
           </p>
           <p class="bundles-lead">
-            Every bundle is built around real work you can test before buying: one realistic input,
-            one subtle mistake, and one finished review packet (<code>decisions.csv</code>,
-            <code>holds.csv</code>, and <code>receipt.json</code>). Everything runs locally on your
-            machine without touching live customer accounts until a person on your team approves.
+            Drop-in workflow guides and local Python check scripts for Claude Code, Codex, Cursor,
+            and Antigravity. Instead of letting an AI guess on messy spreadsheets, contracts, or
+            software deploys, each pack runs deterministic checks on your files, flags hidden
+            mistakes for a person to review, and produces clean, ready-to-use deliverables.
           </p>
           <ul class="bundles-boundary-list">
             <li>
@@ -85,9 +84,9 @@ const catalogJsonLd = {
               or standalone Python 3.10+.
             </li>
             <li>
-              <strong>Straightforward licensing:</strong> Choose <strong>Internal</strong> for use
-              inside your own business or <strong>Agency</strong> when delivering finished work to
-              clients.
+              <strong>Straightforward licensing:</strong> Choose the{" "}
+              <strong>Internal</strong> license for your own team, or the{" "}
+              <strong>Agency</strong> license when delivering finished client work.
             </li>
           </ul>
         </div>
@@ -392,7 +391,7 @@ const catalogJsonLd = {
               <div class="sku-grid">
                 {stageSkus.map((sku) => {
                   const isCollection = sku.kind === "collection";
-                  const suiteNames = sku.includedInSuites.map(shortSuiteName);
+                  const suiteNames = sku.includedInSuites.map(fullSuiteName);
                   const searchBlob = [
                     sku.id,
                     sku.title,
@@ -420,46 +419,47 @@ const catalogJsonLd = {
                       <div>
                         <div class="sku-top-badges">
                           <span class="sku-kind-badge">
-                            {isCollection
-                              ? `${sku.members.length}-Bundle Suite`
-                              : suiteNames.length > 0
-                                ? `Workflow Bundle · Also in ${suiteNames.join(" & ")}`
-                                : "Workflow Bundle"}
+                            {isCollection && sku.differenceVsIndividualUsd
+                              ? `${sku.members.length}-Pack Suite · Save $${sku.differenceVsIndividualUsd.internal}`
+                              : isCollection
+                                ? `${sku.members.length}-Pack Suite`
+                                : "Single Workflow Pack"}
                           </span>
-                          {sku.specialNotices.map((notice) => (
-                            <span class="sku-notice-badge">{notice.badge}</span>
-                          ))}
                         </div>
 
                         <h4>{sku.title}</h4>
 
                         <p class="sku-price-line">
-                          ${sku.pricesUsd.internal} Internal &middot; ${sku.pricesUsd.agency} Agency
+                          <span class="price-nowrap">${sku.pricesUsd.internal}</span> for your team
+                          &middot; <span class="price-nowrap">${sku.pricesUsd.agency}</span> for client
+                          &amp; agency work
                           {sku.individualTotalsUsd && (
                             <span class="sku-price-muted">
                               {" "}
-                              (vs. ${sku.individualTotalsUsd.internal} / $
-                              {sku.individualTotalsUsd.agency} bought separately)
+                              (bought separately:{" "}
+                              <span class="price-nowrap">${sku.individualTotalsUsd.internal}</span> /{" "}
+                              <span class="price-nowrap">${sku.individualTotalsUsd.agency}</span>)
                             </span>
                           )}
                         </p>
 
                         <p class="sku-pitch">{sku.pitch}</p>
 
-                        <ul class="deliverable-pills" role="list" aria-label="Included output files">
-                          {sku.deliverables.slice(0, 5).map((d) => (
-                            <li class="deliverable-pill">{d.file}</li>
+                        <p class="sku-includes-heading">{sku.cardHighlightsLabel}:</p>
+                        <ul class="deliverable-pills" role="list" aria-label={sku.cardHighlightsLabel}>
+                          {sku.cardHighlights.map((item) => (
+                            <li class="deliverable-pill">{item}</li>
                           ))}
-                          {sku.deliverables.length > 5 && (
-                            <li class="deliverable-pill">
-                              +{sku.deliverables.length - 5} more
-                            </li>
-                          )}
                         </ul>
 
                         <p class="sku-sample-note">
-                          Free sample exercise: {sku.freeSample.name} ({sku.freeSample.checkedResult})
+                          <strong>Free sample:</strong> {sku.cardSampleTeaser}
                         </p>
+                        {!isCollection && suiteNames.length > 0 && (
+                          <p class="sku-suite-membership">
+                            Also included in: {suiteNames.join(" and ")}
+                          </p>
+                        )}
                       </div>
 
                       <div class="sku-card-actions">
@@ -467,19 +467,19 @@ const catalogJsonLd = {
                           type="button"
                           class="sku-spec-btn"
                           data-open-dialog={`dialog-${sku.id}`}
-                          aria-label={`View full details for ${sku.title}`}
+                          aria-label={`See what is inside ${sku.title}`}
                         >
-                          View Details
+                          See What&rsquo;s Inside
                         </button>
                         <a
                           class="sku-sample-link"
                           href={sku.freeSample.publicPath}
                           download
-                          aria-label={`Download free sample ZIP for ${sku.title} (${formatBytesKiB(
+                          aria-label={`Try free sample for ${sku.title} (${formatBytesKiB(
                             sku.freeSample.bytes,
                           )})`}
                         >
-                          Free Sample ({formatBytesKiB(sku.freeSample.bytes)})
+                          Try Free Sample
                         </a>
                       </div>
                     </article>
@@ -533,7 +533,7 @@ const catalogJsonLd = {
                   </div>
                 ))}
 
-                <p>{sku.description}</p>
+                <p>{sku.pitch}</p>
 
                 <dl class="spec-meta-dl">
                   <dt>License pricing</dt>
@@ -624,11 +624,9 @@ const catalogJsonLd = {
                 </ul>
 
                 <div class="spec-sample-panel">
-                  <strong>
-                    Free Sample Exercise &middot; {sku.freeSample.name} ({sku.freeSample.checkedResult})
-                  </strong>
+                  <strong>Try the Free Sample First</strong>
                   <p style="margin-block: 0.35rem 0.45rem;">
-                    Includes {sku.freeSample.archiveMembers} sample files (
+                    {sku.cardSampleTeaser} Includes {sku.freeSample.archiveMembers} sample files (
                     {sku.freeSample.files.join(", ")}) so you can inspect a realistic run before
                     purchasing.
                   </p>
@@ -764,16 +762,16 @@ const catalogJsonLd = {
       <div class="disclosure-banner">
         <p>
           <strong>Shared bundle note:</strong> The{" "}
-          <em>E-Commerce &amp; Marketplace Payout Reconciliation Kit</em> (catalog ref. B05) is
-          included in both the <em>Commerce &amp; Wholesale Operations Suite</em> (C01) and the{" "}
-          <em>Finance, Bookkeeping &amp; Cloud Cost Suite</em> (C02). If you already own one of
-          those suites, keep that shared bundle in mind before adding the second.
+          <em>E-Commerce &amp; Marketplace Payout Reconciliation Kit</em> is included in both the{" "}
+          <em>Commerce &amp; Wholesale Operations Suite</em> and the{" "}
+          <em>Finance, Bookkeeping &amp; Cloud Cost Suite</em>. If you already own one of those
+          suites, keep that shared bundle in mind before adding the second.
         </p>
         <p>
           <strong>Open-licensed study reference note:</strong> The{" "}
-          <em>Multi-Agent Orchestration, Session Memory &amp; Algorithm Kit</em> (catalog ref. B20,
-          included in suite C04) bundles an educational computer science directory (
-          <code>references/cs_foundations/</code>) under the{" "}
+          <em>Multi-Agent Orchestration, Session Memory &amp; Algorithm Kit</em> (included in the{" "}
+          <em>Software Engineering &amp; AI Operations Suite</em>) bundles an educational computer
+          science directory (<code>references/cs_foundations/</code>) under the{" "}
           <a href={CATALOG_META.ccBySaUrl} rel="noopener">
             Creative Commons ShareAlike 4.0 (CC BY-SA 4.0)
           </a>{" "}

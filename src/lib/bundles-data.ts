@@ -71,6 +71,9 @@ export interface PublicBundleSku {
     readonly agency: number;
   } | null;
   readonly pitch: string;
+  readonly cardHighlightsLabel: string;
+  readonly cardHighlights: readonly string[];
+  readonly cardSampleTeaser: string;
   readonly description: string;
   readonly buyer: string;
   readonly reviewOwner: string;
@@ -693,7 +696,7 @@ export const LIVE_EXERCISES: readonly LiveHoldExercise[] = [
     },
     "relatedSamples": [
       {
-        "name": "Timed-out chunk protects the prior thread",
+        "name": "Pull-Request Review Sample (skipped diff chunk)",
         "checkedResult": "1 of 3 records held",
         "intake": 3,
         "accepted": 2,
@@ -713,7 +716,7 @@ export const LIVE_EXERCISES: readonly LiveHoldExercise[] = [
         "sha256": "25e6e659a6c26cff704cf64645453109f5bb441c165d049cf54ad081683e0fa9"
       },
       {
-        "name": "The next read goes backward",
+        "name": "Database Cutover Sample (lagging read replica)",
         "checkedResult": "1 of 2 records held",
         "intake": 2,
         "accepted": 1,
@@ -867,7 +870,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "internal": 116,
       "agency": 396
     },
-    "pitch": "Follow a product item from a supplier mapping through a split receipt, a branch count, a pick wave and the related customer payout. Hand the exception list to the owner who can resolve each break.",
+    "pitch": "Five operations packs for wholesale and e-commerce teams. Catches supplier case-price mistakes, duplicate freight or invoice charges, stockouts across locations, warehouse picking bottlenecks, and missing marketplace payouts before they hit your books.",
     "description": "Route wholesale merchant records through catalog conversion, split receipt matching, stock and pick reconciliation, dispatch order lookup and settlement review.",
     "buyer": "Wholesale operators, multichannel agencies, inventory planners and merchant close teams.",
     "reviewOwner": "A named human owner reviews each transition and any downstream release. Maintain every member’s sign-off boundary.",
@@ -916,7 +919,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       {
         "kind": "overlap",
         "badge": "Shared across 2 suites",
-        "text": "Included in both the Commerce & Wholesale Operations Suite (C01) and the Finance, Bookkeeping & Cloud Cost Suite (C02) as the E-Commerce & Marketplace Payout Reconciliation Kit (B05)."
+        "text": "Included in both the Commerce & Wholesale Operations Suite and the Finance, Bookkeeping & Cloud Cost Suite as the E-Commerce & Marketplace Payout Reconciliation Kit."
       }
     ],
     "freeSample": {
@@ -937,7 +940,16 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 7819,
       "archiveMembers": 5,
       "sha256": "d651ceafa372c4cf9cb92388987fa69c526de540c12da4537237766129904788"
-    }
+    },
+    "cardHighlightsLabel": "Includes 5 workflow packs",
+    "cardHighlights": [
+      "Wholesale Catalog & Store Import",
+      "Order & Three-Way Invoice Match",
+      "Multi-Location Inventory & Margin",
+      "Warehouse Picking & Carrier Rates",
+      "Marketplace Payout Reconciliation"
+    ],
+    "cardSampleTeaser": "Try a sample handoff where product variant IDs drift between catalog import and warehouse receiving - and watch the check catch every break."
   },
   {
     "id": "C02",
@@ -966,7 +978,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "internal": 87,
       "agency": 317
     },
-    "pitch": "Connect a processor settlement to a clearing entry and a cloud vendor bill to a cash forecast. Keep the original invoice, allocation and payment assumptions visible through review.",
+    "pitch": "Four finance packs for bookkeepers, fractional finance leads, and SaaS teams. Reconciles Stripe/marketplace payouts to bank deposits, audits month-end vendor statements, attributes cloud and AI bills by team, and stress-tests subscription cash runway.",
     "description": "Reconcile marketplace cash, month-end vendor workpapers, tenant cloud costs and SaaS liquidity scenarios using traceable settlement and invoice handoffs.",
     "buyer": "Fractional finance teams, bookkeepers, controllers and cost analysts preparing a review packet for a SaaS operator.",
     "reviewOwner": "A named human owner reviews each transition and any downstream release. Maintain every member’s sign-off boundary.",
@@ -1014,7 +1026,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       {
         "kind": "overlap",
         "badge": "Shared across 2 suites",
-        "text": "Included in both the Commerce & Wholesale Operations Suite (C01) and the Finance, Bookkeeping & Cloud Cost Suite (C02) as the E-Commerce & Marketplace Payout Reconciliation Kit (B05)."
+        "text": "Included in both the Commerce & Wholesale Operations Suite and the Finance, Bookkeeping & Cloud Cost Suite as the E-Commerce & Marketplace Payout Reconciliation Kit."
       }
     ],
     "freeSample": {
@@ -1035,7 +1047,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 7520,
       "archiveMembers": 5,
       "sha256": "db8e3f986812d623601f525bcfd2b2e9945487d07c643794cc58c4b4c2529632"
-    }
+    },
+    "cardHighlightsLabel": "Includes 4 workflow packs",
+    "cardHighlights": [
+      "Marketplace Payout Reconciliation",
+      "Accounts Payable & Month-End Close",
+      "Cloud & AI Cost Attribution",
+      "Subscription Revenue & Cash Runway"
+    ],
+    "cardSampleTeaser": "Try a sample month-end close where a payment settlement fails to match the general ledger entry before numbers are finalized."
   },
   {
     "id": "C03",
@@ -1066,7 +1086,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "internal": 145,
       "agency": 455
     },
-    "pitch": "Check a campaign destination, a sponsor proof, a conditional bid and two controlled references against the consultancy’s intake and staffing records. Give each owner a precise correction to make.",
+    "pitch": "Six client-delivery packs for agencies and consultancies. Audits launch emails and ad claims, checks website migration redirects, tracks RFP bid amendments, prepares client workshop kits, coaches support teams, and verifies construction/property handovers.",
     "description": "Review agency launch destinations, bid capacity, policy references and turnover document revisions against an internal onboarding register with separate client handoffs.",
     "buyer": "Consultancies managing launch, proposal, service-training and trade-project work across separately authorized accounts.",
     "reviewOwner": "A named human owner reviews each transition and any downstream release. Maintain every member’s sign-off boundary.",
@@ -1130,7 +1150,17 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 8375,
       "archiveMembers": 5,
       "sha256": "d4c3348dfd2863af522062a267d0347f3a18c3f9040a51067eeffbf331cd5128"
-    }
+    },
+    "cardHighlightsLabel": "Includes 6 workflow packs",
+    "cardHighlights": [
+      "Launch Email & Claim Verification",
+      "Website Migration & Redirects",
+      "Proposal & Bid Amendment Tracker",
+      "Client Workbooks & Workshop Kits",
+      "Support Escalation & Policy Coaching",
+      "Property & Trade Handover Closeout"
+    ],
+    "cardSampleTeaser": "Try a sample client launch where a campaign link points to an unapproved landing page - caught automatically before send."
   },
   {
     "id": "C04",
@@ -1161,7 +1191,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "internal": 115,
       "agency": 375
     },
-    "pitch": "Trace a release from caller inventory and isolated repair through worker evidence, review coverage, retrieval quality and a timed cutover rehearsal. Identify exactly which file or decision needs to be refreshed.",
+    "pitch": "Six engineering packs that verify AI-assisted software releases end to end. Catches missed callers during multi-repo refactors, regressions hidden by narrow unit tests, unreviewed pull-request diffs, broken search answers, and risky database cutovers before deploy.",
     "description": "Review a versioned engineering release with caller checks, isolated repair evidence, repository handoffs, pull request coverage, paired evaluation and incident readiness.",
     "buyer": "Engineering leads, release coordinators, internal platform teams and independent reviewers managing a multi-repository change.",
     "reviewOwner": "A named human owner reviews each transition and any downstream release. Maintain every member’s sign-off boundary.",
@@ -1231,7 +1261,17 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 10862,
       "archiveMembers": 5,
       "sha256": "7d414e4db2676e0136b1a2c72d4b76819bb7de9f95a0d485ce14714b227d69cf"
-    }
+    },
+    "cardHighlightsLabel": "Includes 6 workflow packs",
+    "cardHighlights": [
+      "Multi-Repo API & Dependency Migration",
+      "Bug-Fix & Refactor Regression Gate",
+      "Pull-Request Code & Spec Auditor",
+      "Document Search & Prompt Eval Lab",
+      "Database Cutover & Incident Runbooks",
+      "Multi-Agent Session Memory & Handoff"
+    ],
+    "cardSampleTeaser": "Try a sample release where a deployment config points at the wrong repository - caught before any code ships."
   },
   {
     "id": "C05",
@@ -1260,7 +1300,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "internal": 87,
       "agency": 307
     },
-    "pitch": "Keep a verified line intact from research through the edit. Align the storyboard with the motion sheet and turn one reviewed observation into a single image-based teaching task.",
+    "pitch": "Four research, video, and teaching packs for studios and technical educators. Verifies data-journalism numbers against raw SQL sources, checks short-form video edits and captions, plans animation timing sheets, and runs step-by-step student critiques.",
     "description": "Check a staged narration claim, selected dialogue, storyboard frame boundaries, movement clock and a single reviewed projection exercise with restricted learner access.",
     "buyer": "Small production teams, story editors, motion supervisors and instructors working with cleared local reference material.",
     "reviewOwner": "A named human owner reviews each transition and any downstream release. Maintain every member’s sign-off boundary.",
@@ -1330,7 +1370,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 11789,
       "archiveMembers": 5,
       "sha256": "b1ff46184e2ce401d2745cce4baef0c6b369f0604d1c08e7deb545a6902e012d"
-    }
+    },
+    "cardHighlightsLabel": "Includes 4 workflow packs",
+    "cardHighlights": [
+      "Data Journalism & Claim Fact-Checker",
+      "Short-Form Video & Caption Quality",
+      "Animation Timing & Pose Direction",
+      "Step-by-Step Student Critique Tutor"
+    ],
+    "cardSampleTeaser": "Try a sample production handoff where an edited script line drifts from its verified research source before voiceover."
   },
   {
     "id": "B01",
@@ -1350,7 +1398,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Catch a twelvefold price error before it reaches the shelf. Turn a supplier file and a proposed mapping into a draft import, a traceable ID crosswalk and a short list of questions the merchant can actually resolve.",
+    "pitch": "Stop supplier spreadsheet errors before they go live in your store. Converts messy wholesale price lists into a clean store import file while catching 12-pack carton prices accidentally entered as single-item prices, stripped leading zeros, and barcode mismatches.",
     "description": "Convert an authorized supplier catalog, wholesale price book or variant feed into a checked store import draft, product code and variant crosswalk, exact pack conversions, promotion parity checks and supplier questions. Use for case-price errors, lost zeros, split listings and staging export drift.",
     "buyer": "Wholesale catalog teams, merchandising operators and agencies migrating variants or refreshing supplier feeds.",
     "reviewOwner": "The merchant approves product identity, sales units and import release.",
@@ -1427,7 +1475,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 8680,
       "archiveMembers": 6,
       "sha256": "3a855db6657bda2fc732dd09c24e44d4cfeb7a1c49c483dcc6651e60761c1963"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Ready-to-review store import sheet",
+      "Carton-vs-single-unit price audit",
+      "Product code & barcode crosswalk",
+      "Short list of questions for the supplier"
+    ],
+    "cardSampleTeaser": "Test a 2-item supplier feed where a $48 carton of 12 knobs is accidentally priced at $48 per knob instead of $4."
   },
   {
     "id": "B02",
@@ -1447,7 +1503,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Keep a real second carton and stop a repeated charge. Give the receiving desk an exact line-by-line tie-out, the buyer a cost per sellable unit and the freight auditor an itemized draft inquiry.",
+    "pitch": "Match purchase orders, split-shipment packing slips, and vendor invoices line by line. Separates real backordered boxes from duplicate billing, calculates true landed cost per sellable unit, and drafts a clear dispute note when freight charges don't match.",
     "description": "Reconcile purchase orders, split cartons, net receiving records and supplier invoices by exact PO line. Isolate repeated OCR entries and duplicate charges, allocate landed costs, age open receipts and draft a cited freight bill inquiry.",
     "buyer": "Wholesale operators, purchase-order reviewers, receiving teams and logistics consultants using structured local exports.",
     "reviewOwner": "Purchasing verifies quantities and freight disputes before any supplier contact or payment.",
@@ -1540,7 +1596,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 16225,
       "archiveMembers": 6,
       "sha256": "d508c252e343a280f9f2dbd4c836fcd56fb368815d79a9178991b1062ccb25be"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Order-to-invoice three-way match sheet",
+      "True landed cost per sellable unit",
+      "Freight overcharge breakdown",
+      "Ready-to-send vendor dispute draft"
+    ],
+    "cardSampleTeaser": "Test a split delivery of two real cartons accompanied by a duplicate vendor invoice charge."
   },
   {
     "id": "B03",
@@ -1560,7 +1624,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "A six-piece transfer can rescue just two sales. See what those sales are worth before paying for the entire case. Plan purchases across branches, expose shared-component shortages and test whether a clearance offer can recover its margin with the pieces actually available.",
+    "pitch": "Decide how much stock to order, transfer between locations, or put on clearance without starving higher-margin bundles. Exposes when two product kits secretly compete for the same shared component and calculates whether a discount actually recovers margin.",
     "description": "Reconcile store inventory, constrained purchase budgets, branch safety stock, transfer freight, nested kit shortages, FIFO markdowns, blind recounts and open-box recovery. Use for replenishment plans, shared parts, seasonal sell-through or margin reviews from local CSV and JSON evidence.",
     "buyer": "Retail buyers, merchandising analysts, multi-site inventory leads and agencies preparing purchasing and exception reviews for shops or wholesalers.",
     "reviewOwner": "The inventory owner approves movements, write-downs and replenishment.",
@@ -1665,7 +1729,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 15567,
       "archiveMembers": 6,
       "sha256": "a80b36c98ca6481687dc0c28ab37b667704c2c31372f0f96fb5750360fb401d4"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Purchase & branch transfer plan",
+      "Shared-component shortage alerts",
+      "Inventory aging & recount priorities",
+      "Clearance discount profit check"
+    ],
+    "cardSampleTeaser": "Test a replenishment run where two popular kits both claim the same remaining component stock."
   },
   {
     "id": "B04",
@@ -1685,7 +1757,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Catch the heavy tote, missed pickup and wrong-zone rate before dispatch. Hand the shift lead a sequenced pick schedule and send purchasing a scorecard that keeps approved buyer changes separate from supplier misses.",
+    "pitch": "Plan warehouse pick waves, bin slotting, and parcel carrier selection before trucks leave the dock. Flags overweight totes, missed carrier cutoff times, and wrong-zone shipping rates while separating buyer-approved order changes from late supplier deliveries.",
     "description": "Plan warehouse pick waves and tote loads, audit bin fit and travel, compare zone-specific cartons and postage, check dispatch cutoffs and calculate supplier OTIF and freight bids from local WMS, carrier and receiving exports.",
     "buyer": "Wholesale fulfillment leads, small distribution centers, merchant operations teams and agencies preparing a warehouse or trading-partner review.",
     "reviewOwner": "The warehouse lead checks safe working limits, loading and dispatch promises.",
@@ -1810,7 +1882,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 17093,
       "archiveMembers": 6,
       "sha256": "2663a523a2f3a9bdee7c22e86c0ab859631de4defc4c0f34bd8b73503fc2921e"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Sequenced warehouse pick schedule",
+      "Box & bin dimensional-weight check",
+      "Cheapest on-time carrier comparison",
+      "Fair supplier on-time scorecard"
+    ],
+    "cardSampleTeaser": "Test a shipping batch where two carriers apply different dimensional-weight divisors to the same carton."
   },
   {
     "id": "B05",
@@ -1831,7 +1911,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Explain a missing deposit without counting a reserve twice. Match order evidence to statement movements and bank postings, isolate fee credits that look too generous, and give a bookkeeper a cited request for every unresolved row.",
+    "pitch": "Reconcile Shopify, Amazon, or Stripe payouts against your bank deposits down to the penny. Explains rolling reserves without double-counting them, flags fee refunds that don't add up, and hands your bookkeeper a cited list of open items.",
     "description": "Reconcile marketplace settlements, processor deductions, split bank deposits and customer balances across a close. Use for late payouts, reserve surprises, referral fee refunds, withheld tax, chargebacks and gift-card reversals. Produce review workpapers with no posting or revenue decisions.",
     "buyer": "E-commerce operators, marketplace bookkeepers and agency teams preparing settlement reviews for one merchant and currency at a time.",
     "reviewOwner": "A bookkeeper reviews timing, liabilities and evidence. Never post to the general ledger or recognize revenue automatically.",
@@ -1921,7 +2001,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       {
         "kind": "overlap",
         "badge": "Shared across 2 suites",
-        "text": "Included in both the Commerce & Wholesale Operations Suite (C01) and the Finance, Bookkeeping & Cloud Cost Suite (C02) as the E-Commerce & Marketplace Payout Reconciliation Kit (B05)."
+        "text": "Included in both the Commerce & Wholesale Operations Suite and the Finance, Bookkeeping & Cloud Cost Suite as the E-Commerce & Marketplace Payout Reconciliation Kit."
       }
     ],
     "freeSample": {
@@ -1943,7 +2023,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 10291,
       "archiveMembers": 6,
       "sha256": "54e13e4f0664917386e098d59ce1a01f9962b86f33cb5566339b21be54c00642"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Payout-to-bank deposit reconciliation",
+      "Rolling reserve & holdback tracker",
+      "Order-level fee & refund audit",
+      "Bookkeeper checklist for missing payouts"
+    ],
+    "cardSampleTeaser": "Test a payout check that distinguishes a normal in-transit bank transfer from a genuinely missing deposit."
   },
   {
     "id": "B06",
@@ -1963,7 +2051,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "A statement can tie while two open items disagree. A pasted subtotal can still show the right amount. Rebuild both from the underlying records, see exactly where the evidence breaks, and give the close owner a short list of items to verify.",
+    "pitch": "Close the books faster at month-end by checking vendor statements, unapplied credits, billable hours, and spreadsheet formulas against raw invoices. Catches hardcoded numbers hiding behind right-looking subtotals before your controller signs off.",
     "description": "Reconcile vendor statements and split credit memos, age receivables and broken promises, assemble hourly, retainer and change-order billing backup, and identify overwritten totals in local XLSX files for a month-end evidence review.",
     "buyer": "Bookkeepers, studio operations leads, fractional finance teams and agencies preparing a documented close for human review.",
     "reviewOwner": "Finance approves credits, billability and closing entries. Never post, invoice or contact a debtor from this review.",
@@ -2081,7 +2169,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 14484,
       "archiveMembers": 6,
       "sha256": "41904be1efd42834ddb50ef6eb1a63f06accf6a76c8c4c0dfdf358604ccd58e7"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Vendor statement & open-credit tie-out",
+      "Overdue receivables follow-up queue",
+      "Spreadsheet formula & paste audit",
+      "Month-end close exceptions summary"
+    ],
+    "cardSampleTeaser": "Test a workbook where a pasted subtotal looks right on the surface while two underlying invoices disagree."
   },
   {
     "id": "B07",
@@ -2101,7 +2197,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Account for every unit on the payer export, including the costs nobody can yet claim. See what retries did to a fixed fee, how much storage a delete marker hides, and where a lower unit price would cost more over the full term.",
+    "pitch": "Break down cloud and AI model bills by product feature, customer tenant, and engineering team. Shows how retry storms inflate API costs, uncovers forgotten storage snapshots, and tests whether a committed-spend discount actually saves money.",
     "description": "Reconcile cloud and model charges to a payer export, attribute signed costs and token use to tenants and teams, audit hidden object versions and multipart uploads, compare AI routes and batch limits, and test commitment and cold-tier economics.",
     "buyer": "Cloud cost analysts, platform leads and service agencies reviewing a closed billing period with exported usage and cost records.",
     "reviewOwner": "Finance and service owners authorize allocation rules, contracts and retention changes. No live cloud operation or chargeback is authorized.",
@@ -2215,7 +2311,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 8283,
       "archiveMembers": 6,
       "sha256": "749c7daf6ee0f982564acee56d655520485379a70c66a16b4e82109ec9562fd5"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Team & customer cost attribution table",
+      "AI token & retry-waste breakdown",
+      "Hidden storage & egress cost audit",
+      "Reserved-commitment savings check"
+    ],
+    "cardSampleTeaser": "Test a cloud billing export with untagged network traffic and shared data-transfer charges."
   },
   {
     "id": "B08",
@@ -2235,7 +2339,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "See how one export can cut a bill by $104.36, or why a growing cash forecast still misses its reserve on day one. Trace monthly recurring revenue (MRR) changes to the underlying terms, edit the trial assumptions in a live workbook and hand finance a replayable record of each discrepancy.",
+    "pitch": "Audit subscription revenue changes, customer retention cohorts, usage-tier pricing, and cash runway scenarios. Shows exactly which upgrades, downgrades, proration rules, or SLA credits moved revenue this month - and where cash gets tight under stress.",
     "description": "Reconcile subscription monthly recurring revenue (MRR), opening-cohort retention and invoice-level movement. Use for annual plan downgrades, missing churn, trial payback, graduated versus retroactive tiers, seat proration, cash runway and SLA credit stress tests.",
     "buyer": "SaaS operators, revenue analysts and fractional finance teams checking a close, repricing usage or challenging a plan before review.",
     "reviewOwner": "Finance validates assumptions and cash scenarios. No posting, investment advice or commitment is authorized.",
@@ -2332,7 +2436,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 7951,
       "archiveMembers": 6,
       "sha256": "f7172563a107b668df825ff3e78dc40c21a4f63cdd0f9c340fb6b09bebbc6ce8"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Month-over-month revenue bridge",
+      "Cohort retention & churn breakdown",
+      "Usage-tier & overage pricing audit",
+      "Cash runway stress-test memo"
+    ],
+    "cardSampleTeaser": "Test a usage-pricing tier where a customer's 501st export accidentally costs you more to serve than it bills."
   },
   {
     "id": "B09",
@@ -2352,7 +2464,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Give the client five editable messages and a source for every retained line. Show the account lead exactly which opt-outs, queued notices, authentication results or unverified sponsor figures still block sign-off.",
+    "pitch": "Review product launch emails and marketing sequences before anyone hits send. Verifies every factual claim and customer quote against approved proof, strips unverified claims cleanly, and checks opt-out lists and sender authentication (DMARC).",
     "description": "Draft and review a five-email launch or retention sequence with testimonial proof, opt-in and late unsubscribe checks, bounce and queued retry triage, DMARC alignment, UTM validation and sponsor makegoods.",
     "buyer": "Lifecycle marketers, email agencies, editorial leads and newsletter sponsorship operators",
     "reviewOwner": "A release owner verifies the final audience, applicable permissions and approved claims. Never send mail or override suppression.",
@@ -2500,7 +2612,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 66599,
       "archiveMembers": 6,
       "sha256": "d03d8d0ece065784b2e0485811224e3e6fee67c2a4aab9057f054d8dcf966260"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "5-email launch sequence with source links",
+      "Log of unverified claims removed",
+      "Opt-out & email authentication check",
+      "Sponsor placement & broken-link audit"
+    ],
+    "cardSampleTeaser": "Test a launch email that borrows a glowing customer quote approved for a different service."
   },
   {
     "id": "B10",
@@ -2520,7 +2640,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Give the release team a direct 301 shortlist, a cited decision queue for retired products and split collections, and the exact evidence behind each page or sitemap hold. Compare the server response with the rendered browser page and recheck real XML sizes before handoff.",
+    "pitch": "Protect search traffic during a website redesign or platform migration. Builds an exact 301 redirect map, flags lazy 'redirect everything to the homepage' traps, compares raw server HTML against the rendered page, and checks sitemap limits before launch.",
     "description": "Audit website migrations from local captures when a team needs an ID-matched 301 map, retired product decisions, service-area and facet gates, hreflang returns, sitemap byte limits or JavaScript hydration parity.",
     "buyer": "Website migration leads, search specialists, ecommerce migration teams, content operations and agency release managers",
     "reviewOwner": "Merchandising and search owners approve mappings and deployment. Keep changes local.",
@@ -2632,7 +2752,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 15242,
       "archiveMembers": 6,
       "sha256": "fc34ef404bbd5d66e8840f341fedd370543c9030966d6adb1aad32751e1c1a67"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Page-by-page 301 redirect map",
+      "Retired product & split-category queue",
+      "Server HTML vs. browser render check",
+      "Sitemap size & language-tag audit"
+    ],
+    "cardSampleTeaser": "Test a site migration plan where dozens of old product URLs are mistakenly dumped onto the homepage."
   },
   {
     "id": "B11",
@@ -2652,7 +2780,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Spot the earlier closing time and the extra exhibit under an unchanged heading. Give the bid lead a page-by-page change log, a response owner for each current duty and a realistic view of the work still open.",
+    "pitch": "Stay on top of high-stakes RFPs and contract bids when agencies issue last-minute amendments. Compares old and new solicitation PDFs/docs page by page, spots earlier deadlines or new insurance exhibits hidden under unchanged headings, and tracks missing signatures.",
     "description": "Compare bid and solicitation amendments, trace renumbered duties, build a cited proposal compliance matrix, verify required exhibits, walkthroughs and closing time zones, and test agency or trade scope, capacity and supplier quotes.",
     "buyer": "Proposal managers, bid coordinators, facilities contractors, creative agencies and estimators working from an authorized set of issued documents.",
     "reviewOwner": "The named bid lead verifies amendments, representations and deadlines. No signature, legal determination or submission is authorized.",
@@ -2765,7 +2893,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 22187,
       "archiveMembers": 6,
       "sha256": "bdcbedd5d55145b24433daf5b42fc76b31722be5819d15e8eba8c2e95bd33faa"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Amendment-by-amendment change log",
+      "Full requirement & owner matrix",
+      "Countdown board for forms & signatures",
+      "Submission-blocker readiness report"
+    ],
+    "cardSampleTeaser": "Test a two-amendment city bid where an unchanged heading quietly adds an insurance certificate and moves the deadline up 3.5 hours."
   },
   {
     "id": "B12",
@@ -2785,7 +2921,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "A shorter February can hide an increase in daily delivery. Show the client exactly which rows explain the change and which units remain unassigned. Prepare the next workshop with editable response pages, separate practice cards and a facilitator key that stays outside the participant folder.",
+    "pitch": "Turn raw client operational data into clean executive briefings and live workshop materials. Adjusts comparisons for calendar quirks (like a 28-day February vs. 31-day January) and keeps facilitator answer keys strictly separate from participant handouts.",
     "description": "Build branded editable participant workbooks and practice cards, isolate facilitator answers, inspect monthly metric claims and calendar effects, and reconcile client onboarding, studio capacity and retainer burn.",
     "buyer": "Consultants, agency account leads and workshop producers who prepare recurring client reviews and run practice sessions.",
     "reviewOwner": "The facilitator holds the scoring key separately. The client lead approves externally shared copy and interpreted metrics.",
@@ -2915,7 +3051,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 12617,
       "archiveMembers": 9,
       "sha256": "3e79561cf1ab2152b68bce2d224183b3e052e85cf39c99561b8d8c2edfa8e6ea"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Day-adjusted client performance brief",
+      "Editable participant workshop workbook",
+      "Printable team practice cards",
+      "Private facilitator guide & answer key"
+    ],
+    "cardSampleTeaser": "Test a monthly client report where a shorter calendar month disguises an actual jump in daily output."
   },
   {
     "id": "B13",
@@ -2935,7 +3079,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "A newer addendum changes just one class of returns. A technician’s estimate could become an expensive promise. Give your desk the exact policy page, the remaining service minutes, the next owner and a private draft that stays inside its authority.",
+    "pitch": "Help customer support teams handle tricky escalations, policy updates, and quality coaching without making unauthorized promises. Pinpoints which refund or warranty rule applies, budgets shift capacity, and drafts safe customer replies within agent authority.",
     "description": "Draft private customer support replies against dated policy pages, distinguish contractual first-response terms from goodwill, prepare SLA shift handoffs, escalate ticket clusters and calibrate independent quality reviews with redacted practice cards.",
     "buyer": "Support leads, service operations teams, agency account managers and quality coaches who own a reviewed policy library and work from local ticket exports.",
     "reviewOwner": "The policy owner approves any promise, refund or credit. Keep drafts and coaching material separate.",
@@ -3064,7 +3208,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 21530,
       "archiveMembers": 6,
       "sha256": "93667a05775a112781aa54782ace760ca18305ab694d83159ec99c67f497d5ee"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Policy-backed customer reply drafts",
+      "Rule-precedence lookup for edge cases",
+      "Shift workload & ticket surge planner",
+      "Team quality-coaching practice cards"
+    ],
+    "cardSampleTeaser": "Test a support escalation where a recent policy addendum changes return rules for just one category of orders."
   },
   {
     "id": "B14",
@@ -3084,7 +3236,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "See which files still belong in the handover after a model change, who owes a correction and how much retainage stays out of the draw. Trace each exception to a record, then compare the property team's turn, reserve and retrofit assumptions.",
+    "pitch": "Keep construction turnovers, equipment swaps, and property maintenance budgets organized. Verifies which manuals and warranties must be updated after a fixture model change, tracks contractor retainage on progress draws, and forecasts apartment turn schedules.",
     "description": "Reconcile trade handover requirements with approved addenda, warranties, O&M manuals and training logs, flag superseded submittals and retainage holds, rebuild progress draws and change recovery, and test apartment turn schedules, component reserves and owner-paid retrofits.",
     "buyer": "Trade contractors, document controllers, project managers, owner representatives and multifamily operations teams preparing an internal closeout review.",
     "reviewOwner": "The project manager tracks exceptions. Only the authorized professional can sign off engineering or authorize payment. Never certify work or release retainage.",
@@ -3219,7 +3371,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 18010,
       "archiveMembers": 6,
       "sha256": "f54e48afdc0c6e609d2be9c1e9cfc600468d763481c2ee4aad236a11b8cc20d8"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Building handover & warranty checklist",
+      "Contractor progress-draw & retainage sheet",
+      "Unit turnover & maintenance reserve plan",
+      "Owner summary of open punch-list gaps"
+    ],
+    "cardSampleTeaser": "Test a closeout packet where an equipment substitution quietly shortens the warranty window."
   },
   {
     "id": "B15",
@@ -3239,7 +3399,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Find the consumer a source search missed. Trace every old binding to its owner, reproduce a behavioral break even when the return value agrees, and see exactly which checks must run again after a shared library moves.",
+    "pitch": "Upgrade shared libraries, APIs, and schemas across multiple repositories without breaking hidden consumers. Finds indirect callers that plain text search misses (like registries and generated SDKs), orders the rollout steps, and verifies behavior matches.",
     "description": "Plan a framework or API migration across pinned repositories, trace alias registries, generated SDKs and provider-only callers, compare same-arity writes and defaults, invalidate stale checkpoints and review adapter retirement.",
     "buyer": "SDK maintainers, application migration leads and platform teams coordinating an interface change across fixed consumer snapshots.",
     "reviewOwner": "Release owners clear migration order, rollback readiness and adapter removal. Never deploy from an evidence review.",
@@ -3356,7 +3516,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 58963,
       "archiveMembers": 6,
       "sha256": "b7c8284634ad0516f301108b83e99004531d70e96e518bb9a716399060a6c696"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Complete cross-repo caller inventory",
+      "Safe step-by-step rollout order",
+      "Before/after behavior compatibility log",
+      "Deprecation & cleanup checklist"
+    ],
+    "cardSampleTeaser": "Test an API rename where grep finds zero direct callers, but a plugin registry and generated client would break in production."
   },
   {
     "id": "B16",
@@ -3376,7 +3544,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "A repaired test can hide a broken invoice. Turn raw build receipts, paired behavior traces and file fingerprints into a review packet that names every missing test, every changed effect and the edits that must stay with their owner.",
+    "pitch": "Make sure a quick AI bug fix or refactor doesn't quietly break another feature. Pairs targeted bug-fix tests against full-suite behavior checks, detects unexpected side effects (like double-charging a credit), and prepares a clean rollback plan.",
     "description": "Verify a bug fix, triage a suspicious green CI run, compare refactor side effects and prepare a dry-run rollback from pinned test receipts and snapshots. Use for hidden suite regressions, flaky retries, concurrent edits or a behavior-preserving change.",
     "buyer": "Maintainers, engineering leads and agencies reviewing human or agent-generated patches before handoff.",
     "reviewOwner": "The repository owner authorizes changes. Preserve staged and unstaged human edits and keep rollback instructions dry-run only.",
@@ -3469,7 +3637,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 19691,
       "archiveMembers": 6,
       "sha256": "e6741256aee632e2267d608c6fb716a1a37b6352c4b051cece357eb02065c10b"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Root-cause & side-effect audit",
+      "Full-suite regression check receipt",
+      "Safe refactoring & rollback plan",
+      "Untouched-teammate-edits verification"
+    ],
+    "cardSampleTeaser": "Test a patch that turns its targeted unit test green while quietly breaking invoice totals in another module."
   },
   {
     "id": "B17",
@@ -3489,7 +3665,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "See which confirmed defects the panel missed, where the review stopped and whether the findings still belong to this revision. Trace every approved obligation to the work and hand restricted evidence directly to its owner.",
+    "pitch": "Bring structure to AI and human pull-request reviews. Tracks which diff chunks actually got reviewed (versus skipped on timeout), checks every spec requirement against the code change, and reconciles disagreements across multiple reviewers.",
     "description": "Calibrate pull request reviewers with precision and recall, trace renamed findings and force-pushed revisions, check Spec Kit and OpenSpec obligations against tasks, and prepare local access review and vendor data-flow evidence.",
     "buyer": "Engineering leads, maintainers, developer tooling teams and internal control owners with authorized review exports and adjudicated examples.",
     "reviewOwner": "A current commit and human reviewer approval are required before any review is posted. Preserve incomplete coverage explicitly.",
@@ -3654,7 +3830,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 27793,
       "archiveMembers": 6,
       "sha256": "25e6e659a6c26cff704cf64645453109f5bb441c165d049cf54ad081683e0fa9"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Diff coverage & skipped-chunk report",
+      "Spec-requirement compliance checklist",
+      "Multi-reviewer agreement scorecard",
+      "Focused pre-merge summary for leads"
+    ],
+    "cardSampleTeaser": "Test a pull-request audit where a timed-out diff chunk prevents an unresolved review thread from being marked fixed."
   },
   {
     "id": "B18",
@@ -3674,7 +3858,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "See which answers a new prompt fixed, which refusals it broke and where the supporting evidence disappeared. Take a cited gate report, an index repair list and a separately calibrated preference study into release review.",
+    "pitch": "Evaluate RAG document search, structured data extraction, and prompt changes with real numbers before shipping. Compares old vs. new prompts side by side, catches newly hallucinated facts, finds stale index chunks, and controls for judge position bias.",
     "description": "Compare paired document-search runs and abstentions, trace lost clauses through overlapping windows, audit stale and withdrawn index rows, score extraction occurrences, and evaluate blind human or model preferences across swapped positions and stimulus families.",
     "buyer": "Retrieval engineers, evaluation leads, document automation teams and agencies reviewing recorded local outputs.",
     "reviewOwner": "The evaluation owner controls freeze dates and release thresholds. Never answer from withdrawn evidence.",
@@ -3779,7 +3963,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 25240,
       "archiveMembers": 6,
       "sha256": "fff365787858744b1f58e219e9c4efd3b00b8c6272523b3b5b06e883b1dce337"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Before/after prompt comparison report",
+      "Hallucination & broken-refusal log",
+      "Stale or missing search-chunk list",
+      "Position-swapped judge evaluation"
+    ],
+    "cardSampleTeaser": "Test a prompt upgrade that improves two answers while quietly inventing an unsupported refund credit on a third."
   },
   {
     "id": "B19",
@@ -3799,7 +3991,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Give the incoming shift a verified recovery point, a timed cutover plan and a list of unsafe assumptions tied to the original evidence. Reconcile repeated billing clocks, stale replica views and delayed workers before anyone proposes a retry or a retirement.",
+    "pitch": "Run database migrations, replica cutovers, and incident handoffs without guesswork. Verifies backup restores actually work, checks replica lag so reads never jump backward in time, forecasts disk runway, and produces a clear shift-change brief.",
     "description": "Prepare a production change rehearsal when teams need timed restore proof, online backfill checkpoints, replica safety, pool and disk limits, DNS and identity overlap, replay accounting, error-budget review or an incident handoff.",
     "buyer": "Site reliability engineers, database and platform owners, production support teams and technical incident leads",
     "reviewOwner": "The incident commander owns production actions. Run the tabletop on supplied observations only. Never touch production, secrets or live records.",
@@ -3951,7 +4143,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 12480,
       "archiveMembers": 6,
       "sha256": "5a2bb860827875d5fd0c28ecdef25f83d6b2e8c1ece486f82275db04dbc6adb0"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Timed database cutover checklist",
+      "Backup restore & replica-lag proof",
+      "Disk, cache & connection-pool forecast",
+      "Incoming on-call shift handoff brief"
+    ],
+    "cardSampleTeaser": "Test a database cutover rehearsal where switching to a lagging read replica would serve older data than the user just wrote."
   },
   {
     "id": "B20",
@@ -3971,7 +4171,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Restart a paused engineering task with a record of what still matches, who can safely work in parallel and which tool effects need investigation. Defend design choices with local case comparisons and measured path costs.",
+    "pitch": "Coordinate parallel coding agents across multi-day engineering projects without losing state or overwriting each other's files. Tracks workspace drift on resume, assigns non-overlapping file waves, and includes an offline computer-science algorithm guide.",
     "description": "Reconcile a stale agent handoff with current disk and Git evidence, propose disjoint worker waves, replay stateful booking calls and compare architecture and shortest-path alternatives offline.",
     "buyer": "Engineering leads, agent workflow designers, platform teams and contract reviewers",
     "reviewOwner": "The coordinating operator owns worker dispatch and tool authority. Validate state before resuming an action.",
@@ -4106,7 +4306,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 26525,
       "archiveMembers": 6,
       "sha256": "7e2af24edbf6a7e81822bf02c8e435cc5a77a203c683700f81bbf75828496d54"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Cross-session state & drift handoff",
+      "Conflict-free parallel agent wave plan",
+      "Architecture & algorithm trade-off memo",
+      "Offline CS fundamentals reference"
+    ],
+    "cardSampleTeaser": "Test a parallel 3-agent wave plan where two workers try to modify the same shared database schema and cache."
   },
   {
     "id": "B21",
@@ -4126,7 +4334,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Put the tested denominator, source passage and correction request beside each claim. Hand the editor a reproducible brief with exact evidence links, a survey audit and a separate record of regulatory date exceptions.",
+    "pitch": "Fact-check data journalism stories, market benchmarks, and regulatory filings so every published number can be defended. Pairs every headline claim with reproducible SQL queries, catches mismatched survey denominators, and logs reporting-date exceptions.",
     "description": "Reproduce a data story in SQL and Python, verify ordered keys and local source digests, pool ACS denominators and margins of error, reconcile QCEW jobs, check manuscript claims against contradictory passages and audit FDA or grant timelines.",
     "buyer": "Data journalists, research editors, public-interest analysts and consulting teams reviewing local extracts, market tables and historical notices.",
     "reviewOwner": "An editor and qualified reviewer approve claims. No legal, clinical, regulatory or safety determination follows from a descriptive benchmark.",
@@ -4231,7 +4439,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 14730,
       "archiveMembers": 6,
       "sha256": "2d343c13ceaebaf8fa86b470428a9b8fdefb8b69798acaaf15d294d56db07128"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Claim-by-claim source & SQL proof table",
+      "Survey sample & denominator audit",
+      "Reproducible benchmark queries",
+      "Editor's pre-publication correction list"
+    ],
+    "cardSampleTeaser": "Test an article draft comparing two regional percentages calculated from incompatible population denominators."
   },
   {
     "id": "B22",
@@ -4251,7 +4467,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Keep the pause that changes a speaker’s meaning. Turn a short draft into four timed shots, verify every caption against the edit and find the repeated frame or clipped peak before the client does.",
+    "pitch": "Tighten short-form videos, reels, and technical explainers without cutting out pauses or words that change the speaker's meaning. Breaks scripts into timed shot grids, checks `.srt`/`.vtt` captions frame by frame, and flags clipped audio or duplicate frames.",
     "description": "Expand a short reel into a four-beat portrait script and storyboard, protect interview qualifiers, conform frame-accurate SRT and WebVTT captions, compare stimulus scripts and meter local picture and audio before editorial review.",
     "buyer": "Short-form producers, freelance editors, documentary assistants, social video teams and agencies preparing a local reel review for an approving editor.",
     "reviewOwner": "The editor confirms source rights, quoted meaning and final playback. No upload, publication, voice cloning or content clearance is authorized.",
@@ -4378,7 +4594,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 21973,
       "archiveMembers": 6,
       "sha256": "c26cc3ef3ca0641a9108d44395097546c09ed15877e8fa253bab0cdd1bf88d4a"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Timed shot grid & pacing breakdown",
+      "Meaning-preserving cut verification",
+      "Frame-accurate SRT & VTT caption check",
+      "Audio clipping & frozen-frame report"
+    ],
+    "cardSampleTeaser": "Test a reel edit where trimming a 0.6-second pause accidentally flips the meaning of the speaker's sentence."
   },
   {
     "id": "B23",
@@ -4398,7 +4622,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Tell the key artist which drawing to change, how to pay for the added hold and which contact must stay put. Check camera movement against a side control before asking for a redraw.",
+    "pitch": "Plan readable character poses, weight shifts, and frame-by-frame exposure sheets for 2D/3D animation. Checks center-of-mass balance, foot-contact locks, and camera motion so directors give artists exact frame notes instead of vague redraw requests.",
     "description": "Build an engine-neutral movement brief and anime exposure sheet, audit locked contacts and dramatic holds, isolate camera pan and foreshortening, and direct a single corrective pass for a pose, scarf, hair or timing problem.",
     "buyer": "Animation directors, layout artists, story teams and technical artists coordinating original character work.",
     "reviewOwner": "A production lead confirms readability and timing. Treat drawing measurements as image observations. Never infer clinical conclusions.",
@@ -4499,7 +4723,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 66508,
       "archiveMembers": 6,
       "sha256": "a7acc056747e112b6f87b2c20e1c2a3b5012b3d4aa39c3206f781c340fbea481"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Frame-by-frame exposure & timing sheet",
+      "Pose balance & contact-lock check",
+      "Camera move vs. character readability log",
+      "Specific frame-level revision notes"
+    ],
+    "cardSampleTeaser": "Test an action cut that looks balanced in a still frame but misses ground-contact timing and audio sync in motion."
   },
   {
     "id": "B24",
@@ -4519,7 +4751,7 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
     ],
     "individualTotalsUsd": null,
     "differenceVsIndividualUsd": null,
-    "pitch": "Give the learner one task and only the material it needs. Keep the next comparison out of sight, record what the learner actually inspected, and carry a checked record to the next teacher. A coached success opens a new check before any independent claim.",
+    "pitch": "Deliver one-on-one skill coaching and movement/visual critiques without leaking future test answers to the AI or student. Serves one focused exercise at a time, checks whether the student observed real details rather than guessing, and tracks progress.",
     "description": "Run an adaptive single-task motion lesson, inspect one response, route a misconception, audit modality-gated competency evidence and resume a verified Academy state across teachers.",
     "buyer": "Motion instructors, animation leads and evaluation coordinators who need reproducible practice, artifact-aware critique and a private assessment process.",
     "reviewOwner": "Keep the assessment bank outside teaching and learner access. A designated evaluator rules on independent transfer.",
@@ -4617,7 +4849,15 @@ export const PUBLIC_BUNDLE_SKUS: readonly PublicBundleSku[] = [
       "bytes": 9958,
       "archiveMembers": 5,
       "sha256": "9b9def838c7a0cac04413ec6fc1605187ad9fb20fa5b781485d3f588c80f8c6b"
-    }
+    },
+    "cardHighlightsLabel": "What you get",
+    "cardHighlights": [
+      "Single-step student exercise packet",
+      "Evidence-based critique rubric",
+      "Skill progression & weak-spot tracker",
+      "Isolated instructor-only test bank"
+    ],
+    "cardSampleTeaser": "Test a coaching check that catches when a learner repeats vague textbook buzzwords instead of describing what actually happened."
   }
 ];
 

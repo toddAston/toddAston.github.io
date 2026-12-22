@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { parsePostDocument } from "../src/lib/frontmatter.ts";
+import { PUBLIC_BUNDLE_SKUS } from "../src/lib/bundles-data.ts";
 import { scanTextForLeaks } from "../src/lib/leak-scanner.ts";
 import { loadAllPostsFromDisk } from "../src/lib/posts-fs.ts";
 
@@ -57,6 +58,25 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
     const pageSource = await readFile(BUNDLES_PAGE_PATH, "utf8");
     const dataSource = await readFile(path.join(ROOT_DIR, "src", "lib", "bundles-data.ts"), "utf8");
     assert.ok(pageSource.includes('closedby="any"'), "expected light-dismiss native dialog");
+    assert.ok(pageSource.includes("See What&rsquo;s Inside"), "expected plain-English details CTA");
+    assert.ok(pageSource.includes("Try Free Sample"), "expected plain-English free sample CTA");
+    assert.equal(pageSource.includes("Free ZIP ("), false, "cryptic Free ZIP CTA must not remain");
+    assert.equal(pageSource.includes("CC BY-SA 4.0 ref"), false, "cryptic badge must not remain");
+
+    assert.equal(PUBLIC_BUNDLE_SKUS.length, 29, "expected 29 public products");
+    for (const sku of PUBLIC_BUNDLE_SKUS) {
+      assert.ok(sku.cardHighlightsLabel.length > 0, `${sku.id} missing cardHighlightsLabel`);
+      assert.ok(sku.cardHighlights.length >= 4, `${sku.id} expected >= 4 cardHighlights`);
+      assert.ok(sku.cardSampleTeaser.length >= 25, `${sku.id} missing plain-English sample teaser`);
+      for (const pill of sku.cardHighlights) {
+        assert.equal(
+          /\.(csv|json|md)$/i.test(pill),
+          false,
+          `${sku.id} card highlight "${pill}" must be plain English, not a raw filename`,
+        );
+      }
+    }
+
     for (const banned of [
       "unproven ROI",
       "model_inference_tested",
