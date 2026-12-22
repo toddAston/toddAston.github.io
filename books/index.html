@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+  <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Qkxjp5egvrNzdumQAau7gE",debug:true});</script>
+  <script>
+  oaiq(
+  "measure",
+  "page_viewed",
+  { type: "contents" }
+);
+</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
@@ -14,21 +22,22 @@
       } catch {}
     </script>
     <link rel="icon" href="data:,">
-    <title>Books &amp; Open-Source Code — Todd Aston</title>
-    <meta name="description" content="Open-source zero-dependency Python tooling (brief-guard) and the 85-page technical monograph Engineering Long-Horizon AI Agents, including a full chapter excerpt.">
+    <title>Engineering Long-Horizon AI Agents — Todd Aston</title>
+    <meta name="description" content="Harnesses, State, Recovery, and Verification for Software Work. A technical book by Todd Aston on durable agent harnesses, crash reconciliation, and fail-closed verification, with a free Chapter 5 excerpt.">
     <meta name="author" content="Todd Aston">
     <link rel="canonical" href="https://toddaston.github.io/books/">
     <link rel="alternate" type="application/rss+xml" title="Todd Aston — Engineering Notes RSS" href="/rss.xml">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Books &#38; Open-Source Code — Todd Aston">
-    <meta property="og:description" content="Open-source zero-dependency Python tooling (brief-guard) and the 85-page technical monograph Engineering Long-Horizon AI Agents, including a full chapter excerpt.">
+    <meta property="og:title" content="Engineering Long-Horizon AI Agents — Todd Aston">
+    <meta property="og:description" content="Harnesses, State, Recovery, and Verification for Software Work. A technical book by Todd Aston on durable agent harnesses, crash reconciliation, and fail-closed verification, with a free Chapter 5 excerpt.">
     <meta property="og:url" content="https://toddaston.github.io/books/">
     <meta property="og:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Books &#38; Open-Source Code — Todd Aston">
-    <meta name="twitter:description" content="Open-source zero-dependency Python tooling (brief-guard) and the 85-page technical monograph Engineering Long-Horizon AI Agents, including a full chapter excerpt.">
+    <meta name="twitter:title" content="Engineering Long-Horizon AI Agents — Todd Aston">
+    <meta name="twitter:description" content="Harnesses, State, Recovery, and Verification for Software Work. A technical book by Todd Aston on durable agent harnesses, crash reconciliation, and fail-closed verification, with a free Chapter 5 excerpt.">
     <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
-  <link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
+  <link rel="stylesheet" href="/_astro/index.B6Zo5LCf.css">
+<link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
@@ -75,264 +84,675 @@
 <script type="module">const o=document.getElementById("theme-toggle"),t=document.querySelector('meta[name="color-scheme"]'),c=window.matchMedia("(prefers-color-scheme: dark)");function a(){const e=t?.content??"light dark";return e==="dark"||e==="light"?e:c.matches?"dark":"light"}o?.addEventListener("click",()=>{if(!t)return;const r=a()==="dark"?"light":"dark",n=c.matches?"dark":"light";try{r===n?(localStorage.removeItem("color-scheme"),t.content="light dark"):(localStorage.setItem("color-scheme",r),t.content=r)}catch{t.content=r}});window.addEventListener("storage",e=>{e.key==="color-scheme"&&t&&(t.content=e.newValue==="light"||e.newValue==="dark"?e.newValue:"light dark")});</script>
     <main id="main-content" class="shell">
       
-  <header class="notebook-intro">
-    <p class="section-eyebrow">Code &amp; Monograph</p>
-    <h1>Open-Source Tooling &amp; Technical Monograph</h1>
-    <p class="post-summary" style="margin-block-end: 0;">
-      Standalone zero-dependency Python packages and architecture documentation extracted from
-      running autonomous software harnesses across restarts, budgets, and untrusted diffs.
-    </p>
-  </header>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"Engineering Long-Horizon AI Agents","alternateName":"Harnesses, State, Recovery, and Verification for Software Work","bookEdition":"First Edition 1.0.0","bookFormat":"https://schema.org/Paperback","numberOfPages":85,"datePublished":"2026-12","author":{"@type":"Person","name":"Todd Aston","url":"https://toddaston.github.io/"},"identifier":{"@type":"PropertyValue","propertyID":"ASIN","value":"B0HX48LQYJ"},"url":"https://toddaston.github.io/books/","sameAs":["https://www.amazon.com/dp/B0HX48LQYJ","https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents"],"description":"A systems manual for engineers building software agents that account for their work across restarts, dirty legacy baselines, untrusted diffs, and hard token budgets. 10 chapters, 8 Production Field Notes, 4 operating worksheets, and 79 dated primary sources (cutoff Dec 8, 2026)."}</script>
 
-  <section aria-labelledby="oss-heading">
-    <p class="section-eyebrow">MIT Open Source &middot; Python 3.11+ &middot; Zero Dependencies</p>
-    <h2 id="oss-heading" style="margin-block-start: 0.3rem;">
-      <code>brief-guard</code> (<code>v1.0.0</code>)
-    </h2>
-    <p style="max-inline-size: 48rem;">
-      In 142 under-specified repository runs, bare coding agents silently invented product and
-      policy decisions on 22.5% of runs—and upgrading to a stronger reasoning model lowered
-      stakeholder decision fidelity from 45% to 35% when boundaries lived only in prompt text.
-      <code>brief-guard</code> moves repository authority out of prompt prose into a committed
-      <code>.agent/brief.toml</code> contract enforced with zero LLM calls.
-    </p>
+  <div class="books-page">
+    <!-- ====================================================================
+         1. Book-First Product Stage
+         ==================================================================== -->
+    <section class="book-hero" aria-labelledby="book-title">
+      <div class="book-hero-grid">
+        <div class="book-cover-col">
+          <div class="book-cover-frame">
+            <picture>
+              <source srcset="/images/books/engineering-long-horizon-ai-agents-cover.webp" type="image/webp">
+              <img src="/images/books/engineering-long-horizon-ai-agents-cover.png" alt="Front cover of Engineering Long-Horizon AI Agents: Harnesses, State, Recovery, and Verification for Software Work by Todd Aston, First Edition" width="476" height="636" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <a class="cover-sample-link" href="#excerpt">Read Free Chapter 5 Excerpt&nbsp;&darr;</a>
+        </div>
 
-    <pre class="astro-code" tabindex="0"><code>python -m brief_guard check --repo .
-python -m brief_guard diff --repo . --base main</code></pre>
+        <div class="book-intro-col">
+          <p class="book-eyebrow">First Edition</p>
+          <h1 id="book-title">Engineering Long-Horizon AI Agents</h1>
+          <p class="book-subtitle">
+            Harnesses, State, Recovery, and Verification for Software Work
+          </p>
+          <p class="book-byline">
+            By <a href="#author">Todd Aston</a> &middot; December 2026
+          </p>
+          <p class="book-lead">
+            A systems manual for engineers building software agents that have to account for their
+            work after the original conversation moves on, across process restarts, dirty legacy
+            baselines, untrusted diffs, and hard token budgets.
+          </p>
+        </div>
 
-    <ul class="compact-list" style="max-inline-size: 48rem;">
-      <li>
-        <strong>Fail-closed TOML brief validation:</strong> Reads only committed
-        <code>.agent/brief.toml</code> policies and rejects unknown keys or patch-embedded overrides.
-      </li>
-      <li>
-        <strong>40-hop symlink &amp; path containment:</strong> Resolves multi-hop relative symlink
-        chains before checking protected paths and allowed edit scopes.
-      </li>
-      <li>
-        <strong>Structural manifest diffing:</strong> Parses <code>pyproject.toml</code>,
-        <code>package.json</code>, <code>Cargo.toml</code>, and <code>go.mod</code> dependency
-        changes structurally rather than via brittle line regexes.
-      </li>
-      <li>
-        <strong>Multiset check-integrity guard:</strong> Detects net-added
-        <code>pytest.mark.skip</code>, <code>xfail</code>, and <code># noqa</code> suppressions.
-      </li>
-    </ul>
-    <p class="mono" style="font-size: 0.83rem;">
-      Repository &amp; tests: <a href="https://github.com/toddAston/brief-guard">github.com/toddAston/brief-guard</a>
-    </p>
-  </section>
+        <aside class="purchase-panel" aria-label="Book purchase and free sample links">
+          <div class="cta-stack">
+            <a class="cta-primary" href="https://www.amazon.com/dp/B0HX48LQYJ" rel="noopener">
+              View Paperback on Amazon&nbsp;&rarr;
+            </a>
+            <a class="cta-secondary" href="#excerpt">
+              Read Free Chapter 5 Sample&nbsp;&darr;
+            </a>
+          </div>
 
-  <hr style="border: 0; border-block-start: 1px solid var(--line); margin-block: 2.5rem;">
+          <ul class="purchase-alt-links" role="list">
+            <li>
+              Amazon listing:
+              <a href="https://www.amazon.com/dp/B0HX48LQYJ" rel="noopener">amazon.com/dp/B0HX48LQYJ</a>
+            </li>
+            <li>
+              Digital PDF &amp; companion archives:
+              <a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Gumroad&nbsp;&rarr;</a>
+            </li>
+            <li>
+              Open-source scope gate:
+              <a href="https://github.com/toddAston/brief-guard"><code>brief-guard</code> (MIT)&nbsp;&rarr;</a>
+            </li>
+          </ul>
+        </aside>
 
-  <section aria-labelledby="monograph-heading">
-    <div class="book-layout">
-      <div>
-        <p class="section-eyebrow">Technical Monograph &middot; First Edition 1.0.0 &middot; 85 Pages</p>
-        <h2 id="monograph-heading" style="margin-block-start: 0.3rem;">
-          Engineering Long-Horizon AI Agents
-        </h2>
-        <p class="case-subtitle">
-          Harnesses, State, Recovery, and Verification for Software Work
-        </p>
+        <div class="book-details-col">
+          <p class="book-problems-label">Core Engineering Problems Addressed</p>
+          <ul class="book-highlights">
+            <li>
+              <strong>Deterministic repository authority:</strong> Move protected paths, 40-hop
+              symlink checks, and structural manifest diffs out of prompt prose into committed
+              <code>.agent/brief.toml</code> contracts.
+            </li>
+            <li>
+              <strong>Crash reconciliation &amp; lease fencing:</strong> Close the gap between
+              workspace edits and controller state using SQLite WAL
+              <code>(lease_owner, attempt)</code> compare-and-swap leases and
+              <code>(pid, start_time)</code> liveness.
+            </li>
+            <li>
+              <strong>Fail-closed verification:</strong> Catch <code>pytest</code> exit-code-5
+              empty-suite false greens, self-invalidating workspace hashes,
+              <code>git worktree</code> holdout leaks, and multi-round reviewer amnesia.
+            </li>
+            <li>
+              <strong>Containment &amp; uncertain-spend accounting:</strong> Run untrusted patches
+              in rootless <code>--network none</code> containers and reserve worst-case USD/token
+              exposure inside <code>BEGIN IMMEDIATE</code> before opening model sockets.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="section-jumps" aria-label="Book page sections">
+      <ul>
+        <li><a href="#mechanism">Recovery Mechanism</a></li>
+        <li><a href="#contents">Chapters &amp; Contents</a></li>
+        <li><a href="#excerpt">Free Chapter 5 Excerpt</a></li>
+        <li><a href="#author">About the Author</a></li>
+      </ul>
+    </nav>
+
+    <!-- ====================================================================
+         2. Explanatory Visual Mechanism Schematic (Chapter 5)
+         ==================================================================== -->
+    <section id="mechanism" class="book-section" aria-labelledby="mechanism-heading">
+      <div class="book-section-head">
+        <p class="section-eyebrow">Visual Mechanism &middot; Chapter 5</p>
+        <h2 id="mechanism-heading">Closing the Effect&ndash;Acknowledgement Gap on Restart</h2>
         <p>
-          A systems manual for engineers building software agents that have to account for their
-          work after the original conversation moves on. Covers durable task contracts, context
-          compaction without prompt-cache thrash, lease-fenced crash reconciliation, evidence-bound
-          verification, rootless container containment, and uncertain-spend budget ledgers.
+          SQLite commits controller state atomically, while filesystem edits and billed model
+          forward passes happen outside that transaction. A restart has to reconcile physical
+          artifacts before ordering another worker turn.
         </p>
-        <p>
-          Grounded in a dated 79-source primary inventory (including pinned comparisons across
-          OpenHands Software Agent SDK, Microsoft Agent Framework Python, OpenAI Agents SDK, and
-          LangGraph), eight Production Field Notes, vector schematics, the deterministic
-          <code>lharness</code> reference, and five standalone MIT Python packages.
-        </p>
-        <p class="mono" style="font-size: 0.83rem;">
-          <a href="#excerpt">Read inline chapter excerpt below &darr;</a>
-          <span> &middot; </span>
-          <a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Editions &amp; companion archives on Gumroad &rarr;</a>
-        </p>
-        <p><a href="https://www.amazon.com/dp/B0HX48LQYJ<>Paperback on Amazon</a> — currently $19.99 in the US, less than the $49 Gumroad Reader Edition, which includes digital companion materials. Prices may vary./p>
       </div>
 
-      <aside class="monograph-spine" aria-label="Monograph metadata">
-        <small>VOLUME 01 &middot; 1.0.0</small>
-        <h3>Engineering Long-Horizon AI Agents</h3>
-        <div class="rule"></div>
-        <p style="margin-block-end: 0.85rem; color: #dbe9eb;">
-          10 chapters, 8 Production Field Notes, 4 operating worksheets, 79 dated primary sources.
+      <figure class="mechanism-figure">
+        <svg class="mechanism-svg" viewBox="0 0 880 376" role="img" aria-labelledby="mech-title mech-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="mech-title">
+            Effect-Acknowledgement Gap and Lease-Fenced Crash Reconciliation Mechanism
+          </title>
+          <desc id="mech-desc">
+            Two-lane state diagram comparing the SQLite WAL controller ledger against external
+            workspace edits and model API billing when a worker crashes before acknowledgement,
+            followed by a restart fork contrasting naive replay against Chapter 5 reconciled
+            recovery.
+          </desc>
+
+          <defs>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--book-blue)"></path>
+            </marker>
+            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--book-border-strong)"></path>
+            </marker>
+          </defs>
+
+          <!-- Lane 1 Background: Durable SQLite WAL Controller -->
+          <rect x="10" y="10" width="860" height="112" rx="6" fill="var(--book-stage-bg)" stroke="var(--book-border)" stroke-width="1"></rect>
+          <text x="24" y="30" fill="var(--book-link)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.7">
+            LANE A &middot; SQLITE WAL CONTROLLER LEDGER (ATOMIC TRANSACTION BOUNDARY)
+          </text>
+
+          <!-- Step 1: Reserve Budget -->
+          <rect x="24" y="42" width="210" height="68" rx="5" fill="var(--book-surface)" stroke="var(--book-border-strong)" stroke-width="1.25"></rect>
+          <text x="36" y="62" fill="var(--book-ink)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">
+            1. Pre-Call Reservation
+          </text>
+          <text x="36" y="81" fill="var(--book-ink-muted)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">
+            BEGIN IMMEDIATE: book cap
+          </text>
+          <text x="36" y="98" fill="var(--book-ink-muted)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">
+            hold verification_reserve
+          </text>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="234" y1="76" x2="262" y2="76" stroke="var(--book-blue)" stroke-width="2" marker-end="url(#arrow-blue)"></line>
+
+          <!-- Step 2: Lease & Dispatch -->
+          <rect x="266" y="42" width="224" height="68" rx="5" fill="var(--book-surface)" stroke="var(--book-blue)" stroke-width="1.5"></rect>
+          <text x="278" y="62" fill="var(--book-ink)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">
+            2. CAS Lease &amp; Dispatch
+          </text>
+          <text x="278" y="81" fill="var(--book-ink-muted)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">
+            (lease_owner, attempt = 1)
+          </text>
+          <text x="278" y="98" fill="var(--book-ink-muted)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">
+            liveness: (pid, start_time)
+          </text>
+
+          <!-- Arrow 2 -> 3 -->
+          <line x1="490" y1="76" x2="520" y2="76" stroke="var(--book-warn-border)" stroke-width="2" stroke-dasharray="5 3"></line>
+
+          <!-- Step 3: Unacknowledged Crash Window -->
+          <rect x="524" y="42" width="332" height="68" rx="5" fill="var(--book-warn-bg)" stroke="var(--book-warn-border)" stroke-width="1.5" stroke-dasharray="5 3"></rect>
+          <text x="538" y="62" fill="var(--book-warn-ink)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">
+            3. Crash or 120s Timeout Before Ack
+          </text>
+          <text x="538" y="81" fill="var(--book-ink)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">
+            Ledger still reads: status = &quot;working&quot;
+          </text>
+          <text x="538" y="98" fill="var(--book-ink)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">
+            Settle timeout as cost_state = &quot;uncertain&quot;
+          </text>
+
+          <!-- Causal vertical link from Dispatch to External World -->
+          <line x1="378" y1="110" x2="378" y2="146" stroke="var(--book-blue)" stroke-width="1.75" marker-end="url(#arrow-blue)"></line>
+          <!-- Gap vertical indicator -->
+          <line x1="690" y1="110" x2="690" y2="146" stroke="var(--book-warn-border)" stroke-width="1.75" stroke-dasharray="4 3"></line>
+
+          <!-- Lane 2 Background: External World -->
+          <rect x="10" y="148" width="860" height="76" rx="6" fill="var(--book-surface-subtle)" stroke="var(--book-border)" stroke-width="1"></rect>
+          <text x="24" y="168" fill="var(--book-ink-muted)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.7">
+            LANE B &middot; EXTERNAL WORLD (OUTSIDE SQLITE TRANSACTION)
+          </text>
+
+          <rect x="266" y="177" width="590" height="36" rx="4" fill="var(--book-surface)" stroke="var(--book-border-strong)" stroke-width="1.25"></rect>
+          <text x="280" y="199" fill="var(--book-ink)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="600">
+            Provider forward pass already billed + candidate patch already written to Git workspace
+          </text>
+
+          <!-- Fork arrows down to Restart Decision -->
+          <path d="M 420 224 L 420 242 L 180 242 L 180 258" fill="none" stroke="var(--book-border-strong)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"></path>
+          <path d="M 560 224 L 560 242 L 615 242 L 615 258" fill="none" stroke="var(--book-blue)" stroke-width="2" marker-end="url(#arrow-blue)"></path>
+
+          <!-- Fork A: Blind Replay (Avoided) -->
+          <rect x="10" y="262" width="336" height="104" rx="6" fill="var(--book-reject-bg)" stroke="var(--book-border-strong)" stroke-width="1.25" stroke-dasharray="5 3"></rect>
+          <text x="24" y="285" fill="var(--book-reject-ink)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.5">
+            NAIVE REPLAY (AVOIDED)
+          </text>
+          <text x="24" y="306" fill="var(--book-ink)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">
+            Dispatch attempt = 2 immediately
+          </text>
+          <text x="24" y="327" fill="var(--book-ink-muted)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+            Repeats an edit that already succeeded on disk,
+          </text>
+          <text x="24" y="345" fill="var(--book-ink-muted)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+            burns duplicate budget, or races a waking worker.
+          </text>
+
+          <!-- Fork B: Reconciled Recovery (Chapter 5) -->
+          <rect x="366" y="262" width="504" height="104" rx="6" fill="var(--book-tint)" stroke="var(--book-blue)" stroke-width="2"></rect>
+          <text x="382" y="285" fill="var(--book-link)" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.5">
+            CHAPTER 5 &middot; RECONCILED RECOVERY SEQUENCE
+          </text>
+
+          <!-- 3 mini step pills inside Fork B -->
+          <rect x="382" y="296" width="142" height="56" rx="4" fill="var(--book-surface)" stroke="var(--book-border-strong)" stroke-width="1"></rect>
+          <text x="392" y="315" fill="var(--book-ink)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700">
+            A. Fence prior lease
+          </text>
+          <text x="392" y="333" fill="var(--book-ink-muted)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11">
+            Block stale writers
+          </text>
+          <text x="392" y="346" fill="var(--book-ink-muted)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11">
+            via epoch CAS
+          </text>
+
+          <line x1="524" y1="324" x2="540" y2="324" stroke="var(--book-blue)" stroke-width="1.75" marker-end="url(#arrow-blue)"></line>
+
+          <rect x="544" y="296" width="154" height="56" rx="4" fill="var(--book-surface)" stroke="var(--book-border-strong)" stroke-width="1"></rect>
+          <text x="554" y="315" fill="var(--book-ink)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700">
+            B. Inspect disk first
+          </text>
+          <text x="554" y="333" fill="var(--book-ink-muted)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11">
+            Filtered Git digest +
+          </text>
+          <text x="554" y="346" fill="var(--book-ink-muted)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11">
+            fail-closed pytest gate
+          </text>
+
+          <line x1="698" y1="324" x2="714" y2="324" stroke="var(--book-blue)" stroke-width="1.75" marker-end="url(#arrow-blue)"></line>
+
+          <rect x="718" y="296" width="138" height="56" rx="4" fill="var(--book-surface)" stroke="var(--book-blue)" stroke-width="1.5"></rect>
+          <text x="728" y="315" fill="var(--book-ink)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700">
+            C. Record verdict
+          </text>
+          <text x="728" y="333" fill="var(--book-ink-muted)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11">
+            Accept valid patch
+          </text>
+          <text x="728" y="346" fill="var(--book-ink-muted)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11">
+            with zero re-run
+          </text>
+        </svg>
+
+        <figcaption class="mechanism-caption">
+          <ul class="mechanism-key" role="list">
+            <li>
+              <strong>1. Pre-Call Spend Ledger</strong>
+              Book worst-case USD and token exposure inside <code>BEGIN IMMEDIATE</code> before
+              opening the socket, reserving <code>verification_reserve_tokens</code> so exploration
+              never starves final checks.
+            </li>
+            <li>
+              <strong>2. Epoch &amp; Identity Fencing</strong>
+              Every state transition compares-and-swaps on <code>(lease_owner, attempt)</code> and
+              checks <code>(pid, start_time)</code> so recycled PIDs or hung threads fail closed
+              with zero rows updated.
+            </li>
+            <li>
+              <strong>3. Artifact-First Acceptance</strong>
+              On restart, inspect the current working tree and run independently controlled
+              acceptance checks before dispatching another attempt.
+            </li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ====================================================================
+         3. Complete 10-Chapter Table of Contents & Included Material
+         ==================================================================== -->
+    <section id="contents" class="book-section" aria-labelledby="contents-heading">
+      <div class="book-section-head">
+        <p class="section-eyebrow">Contents</p>
+        <h2 id="contents-heading">Chapters &amp; Included Material</h2>
+        <p>
+          Ten chapters structured around the lifecycle of an accountable software harness, from
+          durable task contracts through crash reconciliation and verification stack selection.
         </p>
-        <small>Todd Aston &middot; Dec 2026</small>
-      </aside>
-    </div>
+      </div>
 
-    <h3 id="kits-table-caption">Companion Python Packages (Stdlib-Only, MIT Licensed)</h3>
-    <div tabindex="0" role="region" aria-labelledby="kits-table-caption" class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Package</th>
-            <th scope="col">Suite</th>
-            <th scope="col">Availability</th>
-            <th scope="col">Failure Mode Addressed</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-                <th scope="row">
-                  <code>01-brief-guard</code>
-                </th>
-                <td class="mono" style="white-space: nowrap;">12 unit tests</td>
-                <td>MIT Open Source (GitHub) + Practitioner / Team</td>
-                <td>Deterministic .agent/brief.toml authority gate: fail-closed TOML validation, 40-hop symlink escape checks, structural pyproject/package.json/Cargo/go.mod dependency diffs, and multiset skip/# noqa weakening detection.</td>
-              </tr><tr>
-                <th scope="row">
-                  <code>02-hermit-sandbox</code>
-                </th>
-                <td class="mono" style="white-space: nowrap;">7 unit tests</td>
-                <td>Practitioner / Team Editions</td>
-                <td>Rootless Podman/Docker --network none runner with 14-rule credential mount blocker, throwaway GIT_INDEX_FILE zero-history holdout isolator, and two-predicate high-entropy secret redactor.</td>
-              </tr><tr>
-                <th scope="row">
-                  <code>03-evidence-gates</code>
-                </th>
-                <td class="mono" style="white-space: nowrap;">6 unit tests</td>
-                <td>Practitioner / Team Editions</td>
-                <td>Pytest exit-code-5 (0 tests) fail-closed guard, (file, rule) multiset lint differential gate for dirty legacy baselines, digest-bound review finding ledger, and exact paired McNemar + bootstrap CI evaluator.</td>
-              </tr><tr>
-                <th scope="row">
-                  <code>04-workbench</code>
-                </th>
-                <td class="mono" style="white-space: nowrap;">69 unit tests</td>
-                <td>Reader + Practitioner / Team Editions</td>
-                <td>Git-native Markdown task control plane (TASK-*.md state machine + validate.py) stripped of unbounded pre-task LLM review bureaucracy.</td>
-              </tr><tr>
-                <th scope="row">
-                  <code>05-durable-supervisor</code>
-                </th>
-                <td class="mono" style="white-space: nowrap;">6 unit tests + EARS/arc42 specs</td>
-                <td>Practitioner / Team Editions</td>
-                <td>SQLite WAL compare-and-swap (lease_owner, attempt) worker supervisor, (pid, start_time) reuse-safe liveness, and BEGIN IMMEDIATE pre-call USD/token reservation ledger with verification_reserve_tokens.</td>
-              </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+      <div class="chapter-grid">
+        <ol class="chapter-list" role="list">
+          <li>
+                <span class="chapter-title-wrap">
+                  <span>Why long-horizon agents fail</span>
+                  
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Anatomy of an accountable harness</span>
+                  
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Durable progress and task contracts</span>
+                  
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Context, compaction and persistent memory</span>
+                  
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Checkpointing, resumption and recovery</span>
+                  <a class="chapter-sample-pill" href="#excerpt">
+                      Read free excerpt&nbsp;&darr;
+                    </a>
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Verification and evidence-bound completion</span>
+                  
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Coordination without losing control</span>
+                  
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Security, observability and execution budgets</span>
+                  
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Selecting an implementation stack</span>
+                  
+                </span>
+              </li><li>
+                <span class="chapter-title-wrap">
+                  <span>Reference implementation and production kits</span>
+                  
+                </span>
+              </li>
+        </ol>
 
-  <hr style="border: 0; border-block-start: 1px solid var(--line); margin-block: 2.5rem;">
+        <div class="included-ledger">
+          <h3>Also Included</h3>
+          <ul class="included-groups" role="list">
+            <li>
+              <strong class="included-group-title">8 Production Field Notes</strong>
+              <ul class="included-sublist">
+                <li>
+                  Post-send HTTP timeout spend and the 21.7% cross-provider prompt-cache token
+                  overcount
+                </li>
+                <li>
+                  Self-invalidating <code>pytest</code> directory hashes and
+                  <code>git worktree</code> holdout leaks
+                </li>
+                <li>Windows TLS environment scrubbing and multi-round reviewer amnesia</li>
+              </ul>
+            </li>
+            <li>
+              <strong class="included-group-title">
+                4 Operating Worksheets &amp; Decision Exercises
+              </strong>
+              <ul class="included-sublist">
+                <li>
+                  Practical checklists for scoping task authority, crash-recovery boundaries, and
+                  acceptance gates
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong class="included-group-title">79-Source Dated Primary Inventory</strong>
+              <ul class="included-sublist">
+                <li>
+                  Pinned architectural comparisons (cutoff December 8, 2026) across OpenHands
+                  Software Agent SDK, Microsoft Agent Framework Python, OpenAI Agents SDK, and
+                  LangGraph
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong class="included-group-title">Schematics &amp; Reference Architecture</strong>
+              <ul class="included-sublist">
+                <li>Original vector architecture diagrams</li>
+                <li>
+                  Deterministic <code>lharness</code> teaching reference and stdlib-only Python
+                  package specifications
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-  <section id="excerpt" class="article-wrap prose" aria-labelledby="excerpt-heading">
-    <p class="section-eyebrow">Full Excerpt from Chapter 5</p>
-    <h2 id="excerpt-heading" style="margin-block-start: 0.3rem;">
-      Restart Is a Reconciliation Problem
-    </h2>
+    <!-- ====================================================================
+         4. Free Sample Chapter: Full Excerpt from Chapter 5 (#excerpt)
+         ==================================================================== -->
+    <section id="excerpt" class="excerpt-sheet" aria-labelledby="excerpt-heading">
+      <div class="article-wrap prose">
+        <p class="section-eyebrow">Free Sample &middot; Full Excerpt from Chapter 5</p>
+        <h2 id="excerpt-heading" style="margin-block-start: 0.3rem;">
+          Restart Is a Reconciliation Problem
+        </h2>
 
-    <p>
-      Imagine that a worker repairs a file, then crashes before its controller records the result.
-      The durable run still says &ldquo;working.&rdquo; The edit is already on disk. Starting
-      another attempt immediately could repeat a change that has already succeeded. Recovery needs
-      to establish what happened before deciding what to do next.
-    </p>
+        <p>
+          Imagine that a worker repairs a file, then crashes before its controller records the
+          result. The durable run still says &ldquo;working.&rdquo; The edit is already on disk.
+          Starting another attempt immediately could repeat a change that has already succeeded.
+          Recovery needs to establish what happened before deciding what to do next.
+        </p>
 
-    <h3>Check the workspace first</h3>
-    <p>
-      Follow an attempt through its important boundaries: charge the attempt, dispatch the worker,
-      produce an effect, receive the result, verify the artifacts, and record completion. A stop at
-      each boundary leaves a different observation for the next controller.
-    </p>
-    <p>
-      The difficult gap lies between an effect and its durable acknowledgement. SQLite can commit
-      the controller&rsquo;s state update atomically under its documented assumptions. An
-      independent repository edit or service request remains outside that transaction. For a
-      controlled local repair, use this recovery sequence:
-    </p>
-    <ol>
-      <li>Read the saved task contract and retained attempt budget.</li>
-      <li>Establish that earlier actors can no longer modify the workspace.</li>
-      <li>Inspect current artifacts and run the independently controlled acceptance checks.</li>
-      <li>If acceptance passes, record which artifacts and verifier environment were checked.</li>
-      <li>
-        If acceptance rejects the candidate and the retained budget permits another attempt, choose
-        only operations whose effects and replay behavior are understood.
-      </li>
-      <li>
-        If the check cannot produce a trustworthy verdict, repair or escalate the checking problem
-        before ordering more worker edits.
-      </li>
-    </ol>
+        <h3>Check the workspace first</h3>
+        <p>
+          Follow an attempt through its important boundaries: charge the attempt, dispatch the
+          worker, produce an effect, receive the result, verify the artifacts, and record
+          completion. A stop at each boundary leaves a different observation for the next
+          controller.
+        </p>
+        <p>
+          The difficult gap lies between an effect and its durable acknowledgement. SQLite can
+          commit the controller&rsquo;s state update atomically under its documented assumptions. An
+          independent repository edit or service request remains outside that transaction. For a
+          controlled local repair, use this recovery sequence:
+        </p>
+        <ol>
+          <li>Read the saved task contract and retained attempt budget.</li>
+          <li>Establish that earlier actors can no longer modify the workspace.</li>
+          <li>Inspect current artifacts and run the independently controlled acceptance checks.</li>
+          <li>
+            If acceptance passes, record which artifacts and verifier environment were checked.
+          </li>
+          <li>
+            If acceptance rejects the candidate and the retained budget permits another attempt,
+            choose only operations whose effects and replay behavior are understood.
+          </li>
+          <li>
+            If the check cannot produce a trustworthy verdict, repair or escalate the checking
+            problem before ordering more worker edits.
+          </li>
+        </ol>
 
-    <aside class="field-note-callout">
-      <span class="field-note-eyebrow">Production Field Note</span>
-      <span class="field-note-title">
-        Accounting for post-send timeouts without losing real provider spend
-      </span>
-      <p style="margin-block-end: 0.65rem;">
-        When an LLM HTTP request times out at 120 seconds or a worker dies mid-stream, the provider
-        has usually already executed the forward pass and billed the account—yet no usage payload
-        ever arrives. Early iterations that treated failed requests as zero-cost allowed flaky
-        network intervals to silently overspend campaign caps, while runs that spent their entire
-        token pool exploring left zero budget for the final test gate.
-      </p>
-      <p style="margin-block-end: 0;">
-        Crucible&rsquo;s budget ledger resolved both by booking worst-case USD and token exposure
-        inside <code>BEGIN IMMEDIATE</code> <em>before</em> opening the socket, holding back an
-        explicit <code>verification_reserve_tokens</code> slice that exploration turns cannot
-        consume, and settling post-send timeouts as <code>cost_state = "uncertain"</code> at their
-        reserved upper bound rather than releasing them. Normalizing multi-provider usage reports
-        also exposed a <code>21.7%</code> prompt-token overcount caused by adding
-        <code>cache_read_tokens</code> onto OpenAI-dialect <code>input_tokens</code> (which already
-        include cache reads) the way Anthropic-dialect <code>input_tokens</code> (which exclude
-        them) require.
-      </p>
-    </aside>
+        <aside class="field-note-callout">
+          <span class="field-note-eyebrow">Production Field Note</span>
+          <span class="field-note-title">
+            Accounting for post-send timeouts without losing real provider spend
+          </span>
+          <p style="margin-block-end: 0.65rem;">
+            When an LLM HTTP request times out at 120 seconds or a worker dies mid-stream, the
+            provider has usually already executed the forward pass and billed the account, yet no
+            usage payload ever arrives. Early iterations that treated failed requests as zero-cost
+            allowed flaky network intervals to silently overspend campaign caps, while runs that
+            spent their entire token pool exploring left zero budget for the final test gate.
+          </p>
+          <p style="margin-block-end: 0;">
+            Crucible&rsquo;s budget ledger resolved both by booking worst-case USD and token
+            exposure inside <code>BEGIN IMMEDIATE</code> <em>before</em> opening the socket, holding
+            back an explicit <code>verification_reserve_tokens</code> slice that exploration turns
+            cannot consume, and settling post-send timeouts as
+            <code>cost_state = "uncertain"</code> at their reserved upper bound rather than
+            releasing them. Normalizing multi-provider usage reports also exposed a
+            <code>21.7%</code> prompt-token overcount caused by adding
+            <code>cache_read_tokens</code> onto OpenAI-dialect <code>input_tokens</code> (which
+            already include cache reads) the way Anthropic-dialect <code>input_tokens</code> (which
+            exclude them) require.
+          </p>
+        </aside>
 
-    <h3>Keep completion tied to current artifacts</h3>
-    <p>
-      Let the worker&rsquo;s success message request verification, and give the acceptance
-      procedure sole authority over the completion decision. After an interruption, the controller
-      can recognize an already accepted artifact and record completion without dispatching another
-      worker attempt. Charges persisted before dispatch remain spent across restarts.
-    </p>
+        <h3>Keep completion tied to current artifacts</h3>
+        <p>
+          Let the worker&rsquo;s success message request verification, and give the acceptance
+          procedure sole authority over the completion decision. After an interruption, the
+          controller can recognize an already accepted artifact and record completion without
+          dispatching another worker attempt. Charges persisted before dispatch remain spent across
+          restarts.
+        </p>
 
-    <aside class="field-note-callout">
-      <span class="field-note-eyebrow">Production Field Note</span>
-      <span class="field-note-title">
-        Self-invalidating receipts, the red-baseline lint slip, and reviewer amnesia
-      </span>
-      <p style="margin-block-end: 0.65rem;">
-        Binding completion to workspace hashes exposed four subtle failure modes once real
-        repositories met automated gates. First, running <code>pytest</code> wrote
-        <code>.coverage</code>, <code>.pytest_cache</code>, and <code>__pycache__</code> files
-        <em>during</em> verification, mutating raw directory hashes and invalidating the receipt the
-        check was trying to issue until incidental tool artifacts were filtered from the canonical
-        Git tree digest. Second, a misconfigured test selector exited with <code>pytest</code> code
-        <code>5</code> (<code>Ran 0 tests</code>); harnesses checking only
-        <code>returncode != 1</code> risk treating an empty run as green unless zero-check exits
-        fail closed.
-      </p>
-      <p style="margin-block-end: 0;">
-        Third, candidate commit <code>61dfe99</code> slipped three new <code>ruff</code> defects
-        past a boolean lint check because the parent repository already exited <code>1</code> on
-        legacy debt—forcing a switch to structured <code>(file, rule_code)</code> multiset
-        differentials. Fourth, multi-round LLM code reviewers routinely forgot round-one blockers
-        on round two (&ldquo;review silence&rdquo;), requiring an explicit finding ledger where
-        every raised issue stays open until closed against a matching file digest.
-      </p>
-    </aside>
+        <aside class="field-note-callout">
+          <span class="field-note-eyebrow">Production Field Note</span>
+          <span class="field-note-title">
+            Self-invalidating receipts, the red-baseline lint slip, and reviewer amnesia
+          </span>
+          <p style="margin-block-end: 0.65rem;">
+            Binding completion to workspace hashes exposed four subtle failure modes once real
+            repositories met automated gates. First, running <code>pytest</code> wrote
+            <code>.coverage</code>, <code>.pytest_cache</code>, and <code>__pycache__</code> files
+            <em>during</em> verification, mutating raw directory hashes and invalidating the receipt
+            the check was trying to issue until incidental tool artifacts were filtered from the
+            canonical Git tree digest. Second, a misconfigured test selector exited with
+            <code>pytest</code> code <code>5</code> (<code>Ran 0 tests</code>); harnesses checking
+            only <code>returncode != 1</code> risk treating an empty run as green unless zero-check
+            exits fail closed.
+          </p>
+          <p style="margin-block-end: 0;">
+            Third, candidate commit <code>61dfe99</code> slipped three new <code>ruff</code> defects
+            past a boolean lint check because the parent repository already exited <code>1</code> on
+            legacy debt, forcing a switch to structured <code>(file, rule_code)</code> multiset
+            differentials. Fourth, multi-round LLM code reviewers routinely forgot round-one
+            blockers on round two (&ldquo;review silence&rdquo;), requiring an explicit finding
+            ledger where every raised issue stays open until closed against a matching file digest.
+          </p>
+        </aside>
 
-    <p class="mono" style="font-size: 0.83rem;">
-      Complete monograph &amp; companion ZIP archives:
-      <a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents</a>
-      &middot; Open-source <code>brief-guard</code>:
-      <a href="https://github.com/toddAston/brief-guard">github.com/toddAston/brief-guard</a>
-    </p>
-  </section>
+        <div class="excerpt-cta-bar">
+          <a class="cta-primary" href="https://www.amazon.com/dp/B0HX48LQYJ" rel="noopener">
+            View Paperback on Amazon&nbsp;&rarr;
+          </a>
+          <div class="excerpt-secondary-links">
+            <a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Digital &amp; companion archives on Gumroad &rarr;</a>
+            <a href="/posts/seven-bugs-after-hour-four/">
+              Related essay: Seven Bugs After Hour Four &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. About the Author (Real Portrait + Authentic First-Person Voice)
+         ==================================================================== -->
+    <section id="author" class="book-section" aria-labelledby="author-heading">
+      <div class="book-section-head">
+        <p class="section-eyebrow">Author</p>
+        <h2 id="author-heading">About Todd Aston</h2>
+      </div>
+
+      <div class="author-grid">
+        <figure class="author-portrait-frame">
+          <picture>
+            <source srcset="/images/books/todd-aston-portrait.webp" type="image/webp">
+            <img src="/images/books/todd-aston-portrait.jpg" alt="Todd Aston smiling by a window in a red crew-neck shirt" width="560" height="630" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+
+        <div class="author-bio">
+          <p>Hello, I&rsquo;m Todd!</p>
+          <p>
+            First... thank you for your time and consideration. I cannot begin to convey my
+            appreciation to YOU for being here, reading this. In today&rsquo;s AI enabled age, time
+            is a precious commodity and I do not take yours lightly.
+          </p>
+          <p>
+            I build and experiment with the systems and subsystems around autonomous coding agents.
+            I&rsquo;m probably more passionate than I should be and am currently focusing on
+            prefilling thinking state, autonomous improvement (AI evolution over time), and paired
+            empirical evaluation.
+          </p>
+          <p>
+            The patterns in <em>Engineering Long-Horizon AI Agents</em> were extracted directly from
+            my own experiments with an 18-role autonomous coding workflow and evolutionary
+            evaluation harness across many AWS Fargate campaigns, building the Hermit rootless
+            container sandbox, and open-sourcing the zero-dependency <code>brief-guard</code>
+            repository authority gate.
+          </p>
+          <p>And again, thank you so much for your time.</p>
+
+          <ul class="author-links" role="list">
+            <li><a href="/">Engineering Log &amp; Essays</a></li>
+            <li><a href="/work/">Systems Case Studies</a></li>
+            <li><a href="https://github.com/toddAston">GitHub (@toddAston)</a></li>
+            <li><a href="https://www.linkedin.com/in/william-todd-aston-448652116/">LinkedIn</a></li>
+            <li><a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. Quiet Collapsible Note for Companion Code & Packages
+         ==================================================================== -->
+    <section id="open-source" class="book-section book-section--quiet" aria-label="Companion code and packages">
+      <details class="book-disclosure book-disclosure--quiet">
+        <summary>
+          <span>Companion Python packages &amp; open-source <code>brief-guard</code></span>
+        </summary>
+        <div class="book-disclosure-body">
+          <p class="quiet-code-note">
+            MIT open-source repository gate:
+            <a href="https://github.com/toddAston/brief-guard">github.com/toddAston/brief-guard</a>
+            <span> &middot; </span>
+            Digital PDF &amp; companion archives:
+            <a href="https://toadxaston.gumroad.com/l/engineering-long-horizon-ai-agents">Gumroad</a>
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="kits-table-caption" class="table-wrapper">
+            <table>
+              <caption id="kits-table-caption" class="table-caption">
+                Companion Python Packages (Stdlib-Only, MIT Licensed)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">Suite</th>
+                  <th scope="col">Availability</th>
+                  <th scope="col">Failure Mode Addressed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                      <th scope="row">
+                        <code>01-brief-guard</code>
+                      </th>
+                      <td class="mono" style="white-space: nowrap;">
+                        12 unit tests
+                      </td>
+                      <td>MIT Open Source (GitHub) + Practitioner / Team</td>
+                      <td>Deterministic .agent/brief.toml authority gate: fail-closed TOML validation, 40-hop symlink escape checks, structural pyproject/package.json/Cargo/go.mod dependency diffs, and multiset skip/# noqa weakening detection.</td>
+                    </tr><tr>
+                      <th scope="row">
+                        <code>02-hermit-sandbox</code>
+                      </th>
+                      <td class="mono" style="white-space: nowrap;">
+                        7 unit tests
+                      </td>
+                      <td>Practitioner / Team Editions</td>
+                      <td>Rootless Podman/Docker --network none runner with 14-rule credential mount blocker, throwaway GIT_INDEX_FILE zero-history holdout isolator, and two-predicate high-entropy secret redactor.</td>
+                    </tr><tr>
+                      <th scope="row">
+                        <code>03-evidence-gates</code>
+                      </th>
+                      <td class="mono" style="white-space: nowrap;">
+                        6 unit tests
+                      </td>
+                      <td>Practitioner / Team Editions</td>
+                      <td>Pytest exit-code-5 (0 tests) fail-closed guard, (file, rule) multiset lint differential gate for dirty legacy baselines, digest-bound review finding ledger, and exact paired McNemar + bootstrap CI evaluator.</td>
+                    </tr><tr>
+                      <th scope="row">
+                        <code>04-workbench</code>
+                      </th>
+                      <td class="mono" style="white-space: nowrap;">
+                        69 unit tests
+                      </td>
+                      <td>Reader + Practitioner / Team Editions</td>
+                      <td>Git-native Markdown task control plane (TASK-*.md state machine + validate.py) stripped of unbounded pre-task LLM review bureaucracy.</td>
+                    </tr><tr>
+                      <th scope="row">
+                        <code>05-durable-supervisor</code>
+                      </th>
+                      <td class="mono" style="white-space: nowrap;">
+                        6 unit tests + EARS/arc42 specs
+                      </td>
+                      <td>Practitioner / Team Editions</td>
+                      <td>SQLite WAL compare-and-swap (lease_owner, attempt) worker supervisor, (pid, start_time) reuse-safe liveness, and BEGIN IMMEDIATE pre-call USD/token reservation ledger with verification_reserve_tokens.</td>
+                    </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
 
     </main>
     <footer class="site-footer">
   <div class="shell footer-inner">
-    <span>&copy; 2026 Todd Aston &middot; Built with TypeScript, Node.js &amp; zero runtime bloat.</span>
+    <span>&copy; 2026 Todd Aston</span>
     <div class="footer-links">
       <a href="mailto:toadxaston@gmail.com">toadxaston@gmail.com</a>
       <a href="https://github.com/toddAston">GitHub</a>

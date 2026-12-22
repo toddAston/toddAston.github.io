@@ -1,0 +1,966 @@
+/* ==========================================================================
+   /books/ Landing Page — Scoped Neutral & Deep-Blue Monograph Product System
+   Imported exclusively by src/pages/books/index.astro so unrelated routes
+   remain unchanged. Supports light/dark preference, header theme toggle,
+   WCAG AA/AAA contrast, and Forced Colors Mode.
+   ========================================================================== */
+
+:target {
+  scroll-margin-top: 2rem;
+}
+
+.books-page {
+  /* Light mode tokens: cool archival neutral + deep authoritative blue */
+  --book-stage-bg-light: #f3f6fb;
+  --book-stage-bg-dark: #111a29;
+
+  --book-surface-light: #ffffff;
+  --book-surface-dark: #152033;
+
+  --book-surface-subtle-light: #edf2f9;
+  --book-surface-subtle-dark: #1a2840;
+
+  --book-tint-light: #e4eefb;
+  --book-tint-dark: #1d3252;
+
+  --book-ink-light: #0f1f33;
+  --book-ink-dark: #e8eef6;
+
+  --book-ink-muted-light: #3b5068;
+  --book-ink-muted-dark: #a8b9ce;
+
+  --book-blue-light: #16437e;
+  --book-blue-dark: #1d56b8;
+
+  --book-blue-hover-light: #0e2f5c;
+  --book-blue-hover-dark: #2563eb;
+
+  --book-link-light: #154684;
+  --book-link-dark: #7db4ff;
+
+  --book-border-light: #cfd9e6;
+  --book-border-dark: #293a52;
+
+  --book-border-strong-light: #687f9b;
+  --book-border-strong-dark: #5e789b;
+
+  --book-warn-bg-light: #fcf6ee;
+  --book-warn-bg-dark: #262016;
+
+  --book-warn-border-light: #a6520e;
+  --book-warn-border-dark: #e29b45;
+
+  --book-warn-ink-light: #873e06;
+  --book-warn-ink-dark: #f2b462;
+
+  --book-reject-bg-light: #f6f7f9;
+  --book-reject-bg-dark: #182130;
+
+  --book-reject-ink-light: #4a5a6e;
+  --book-reject-ink-dark: #9fb0c4;
+
+  /* Default light fallback */
+  --book-stage-bg: var(--book-stage-bg-light);
+  --book-surface: var(--book-surface-light);
+  --book-surface-subtle: var(--book-surface-subtle-light);
+  --book-tint: var(--book-tint-light);
+  --book-ink: var(--book-ink-light);
+  --book-ink-muted: var(--book-ink-muted-light);
+  --book-blue: var(--book-blue-light);
+  --book-blue-hover: var(--book-blue-hover-light);
+  --book-link: var(--book-link-light);
+  --book-border: var(--book-border-light);
+  --book-border-strong: var(--book-border-strong-light);
+  --book-warn-bg: var(--book-warn-bg-light);
+  --book-warn-border: var(--book-warn-border-light);
+  --book-warn-ink: var(--book-warn-ink-light);
+  --book-reject-bg: var(--book-reject-bg-light);
+  --book-reject-ink: var(--book-reject-ink-light);
+
+  /* Align page-level accent & ink inside /books/ without touching site chrome */
+  --accent: var(--book-link);
+  --accent-soft: var(--book-tint);
+  --ink: var(--book-ink);
+  --ink-muted: var(--book-ink-muted);
+  --line: var(--book-border);
+  --surface: var(--book-surface);
+  --surface-subtle: var(--book-surface-subtle);
+  --amber: var(--book-warn-ink);
+  --amber-bg: var(--book-warn-bg);
+
+  color: var(--book-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .books-page {
+    --book-stage-bg: var(--book-stage-bg-dark);
+    --book-surface: var(--book-surface-dark);
+    --book-surface-subtle: var(--book-surface-subtle-dark);
+    --book-tint: var(--book-tint-dark);
+    --book-ink: var(--book-ink-dark);
+    --book-ink-muted: var(--book-ink-muted-dark);
+    --book-blue: var(--book-blue-dark);
+    --book-blue-hover: var(--book-blue-hover-dark);
+    --book-link: var(--book-link-dark);
+    --book-border: var(--book-border-dark);
+    --book-border-strong: var(--book-border-strong-dark);
+    --book-warn-bg: var(--book-warn-bg-dark);
+    --book-warn-border: var(--book-warn-border-dark);
+    --book-warn-ink: var(--book-warn-ink-dark);
+    --book-reject-bg: var(--book-reject-bg-dark);
+    --book-reject-ink: var(--book-reject-ink-dark);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .books-page {
+  --book-stage-bg: var(--book-stage-bg-dark);
+  --book-surface: var(--book-surface-dark);
+  --book-surface-subtle: var(--book-surface-subtle-dark);
+  --book-tint: var(--book-tint-dark);
+  --book-ink: var(--book-ink-dark);
+  --book-ink-muted: var(--book-ink-muted-dark);
+  --book-blue: var(--book-blue-dark);
+  --book-blue-hover: var(--book-blue-hover-dark);
+  --book-link: var(--book-link-dark);
+  --book-border: var(--book-border-dark);
+  --book-border-strong: var(--book-border-strong-dark);
+  --book-warn-bg: var(--book-warn-bg-dark);
+  --book-warn-border: var(--book-warn-border-dark);
+  --book-warn-ink: var(--book-warn-ink-dark);
+  --book-reject-bg: var(--book-reject-bg-dark);
+  --book-reject-ink: var(--book-reject-ink-dark);
+}
+
+@supports (color: light-dark(white, black)) {
+  .books-page {
+    --book-stage-bg: light-dark(var(--book-stage-bg-light), var(--book-stage-bg-dark));
+    --book-surface: light-dark(var(--book-surface-light), var(--book-surface-dark));
+    --book-surface-subtle: light-dark(
+      var(--book-surface-subtle-light),
+      var(--book-surface-subtle-dark)
+    );
+    --book-tint: light-dark(var(--book-tint-light), var(--book-tint-dark));
+    --book-ink: light-dark(var(--book-ink-light), var(--book-ink-dark));
+    --book-ink-muted: light-dark(var(--book-ink-muted-light), var(--book-ink-muted-dark));
+    --book-blue: light-dark(var(--book-blue-light), var(--book-blue-dark));
+    --book-blue-hover: light-dark(var(--book-blue-hover-light), var(--book-blue-hover-dark));
+    --book-link: light-dark(var(--book-link-light), var(--book-link-dark));
+    --book-border: light-dark(var(--book-border-light), var(--book-border-dark));
+    --book-border-strong: light-dark(
+      var(--book-border-strong-light),
+      var(--book-border-strong-dark)
+    );
+    --book-warn-bg: light-dark(var(--book-warn-bg-light), var(--book-warn-bg-dark));
+    --book-warn-border: light-dark(var(--book-warn-border-light), var(--book-warn-border-dark));
+    --book-warn-ink: light-dark(var(--book-warn-ink-light), var(--book-warn-ink-dark));
+    --book-reject-bg: light-dark(var(--book-reject-bg-light), var(--book-reject-bg-dark));
+    --book-reject-ink: light-dark(var(--book-reject-ink-light), var(--book-reject-ink-dark));
+  }
+}
+
+.books-page a:not(.cta-primary):not(.cta-secondary) {
+  color: var(--book-link);
+}
+
+.books-page :focus-visible {
+  outline: 3px solid var(--book-link);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Hero Product Stage (Book-First Listing Composition)
+   ========================================================================== */
+
+.book-hero {
+  background: var(--book-stage-bg);
+  border: 1px solid var(--book-border);
+  border-radius: 8px;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  margin-block-end: 1.25rem;
+}
+
+.book-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(11.75rem, 14rem) minmax(0, 1fr) minmax(16.25rem, 18.25rem);
+  grid-template-areas:
+    "cover intro buy"
+    "cover details buy";
+  gap: 1.25rem 1.85rem;
+  align-items: start;
+}
+
+.book-cover-col {
+  grid-area: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.book-cover-frame {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 14rem;
+  border-radius: 4px 6px 6px 4px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 31, 51, 0.22);
+  box-shadow:
+    0 18px 34px -18px rgba(15, 31, 51, 0.45),
+    0 4px 10px -4px rgba(15, 31, 51, 0.22),
+    -4px 0 0 0 rgba(15, 31, 51, 0.08);
+  background: #142e44;
+}
+
+.book-cover-frame::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 10px;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.14),
+    rgba(0, 0, 0, 0.2) 45%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.book-cover-frame picture,
+.book-cover-frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.cover-sample-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.cover-sample-link:hover {
+  text-decoration: underline;
+}
+
+.book-intro-col {
+  grid-area: intro;
+  min-inline-size: 0;
+}
+
+.book-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--book-link);
+  background: var(--book-tint);
+  padding: 0.18rem 0.55rem;
+  border-radius: 3px;
+  margin-block: 0 0.6rem;
+}
+
+.book-intro-col h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--book-ink);
+  margin-block: 0 0.45rem;
+}
+
+.book-subtitle {
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--book-ink-muted);
+  font-weight: 500;
+  margin-block: 0 0.7rem;
+}
+
+.book-byline {
+  font-size: 0.92rem;
+  color: var(--book-ink-muted);
+  margin-block: 0 0.95rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--book-border);
+}
+
+.book-byline a {
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+}
+
+.book-lead {
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--book-ink);
+  margin-block: 0;
+}
+
+.book-details-col {
+  grid-area: details;
+  min-inline-size: 0;
+}
+
+.book-problems-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--book-ink-muted);
+  margin-block: 0 0.55rem;
+}
+
+.book-highlights {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--book-ink-muted);
+}
+
+.book-highlights li {
+  margin-block-end: 0.5rem;
+}
+
+.book-highlights li:last-child {
+  margin-block-end: 0;
+}
+
+.book-highlights strong {
+  color: var(--book-ink);
+}
+
+/* ==========================================================================
+   Right-Hand Purchase & Free Sample Action Panel
+   ========================================================================== */
+
+.purchase-panel {
+  grid-area: buy;
+  background: var(--book-surface);
+  border: 1px solid var(--book-border);
+  border-block-start: 3px solid var(--book-blue);
+  border-radius: 6px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cta-primary,
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  inline-size: 100%;
+  min-block-size: 2.85rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 5px;
+  font-size: 0.91rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.books-page a.cta-primary,
+.books-page a.cta-primary:visited,
+.cta-primary {
+  background: var(--book-blue);
+  color: #ffffff;
+  border: 1.5px solid var(--book-blue);
+}
+
+.books-page a.cta-primary:hover,
+.cta-primary:hover {
+  background: var(--book-blue-hover);
+  border-color: var(--book-blue-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.books-page a.cta-secondary,
+.books-page a.cta-secondary:visited,
+.cta-secondary {
+  background: var(--book-surface);
+  color: var(--book-ink);
+  border: 1.5px solid var(--book-border-strong);
+}
+
+.books-page a.cta-secondary:hover,
+.cta-secondary:hover {
+  background: var(--book-tint);
+  border-color: var(--book-blue);
+  color: var(--book-ink);
+  text-decoration: none;
+}
+
+.purchase-alt-links {
+  margin: 0;
+  padding: 0.85rem 0 0;
+  border-block-start: 1px solid var(--book-border);
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--book-ink-muted);
+}
+
+.purchase-alt-links a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   In-Page Section Jump Bar
+   ========================================================================== */
+
+.section-jumps {
+  border-block-end: 1px solid var(--book-border);
+  padding-block: 0.35rem 1rem;
+  margin-block-end: 2.25rem;
+}
+
+.section-jumps ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+}
+
+.section-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--book-ink-muted);
+  text-decoration: none;
+}
+
+.section-jumps a:hover {
+  color: var(--book-link);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Shared Editorial Section Rhythm
+   ========================================================================== */
+
+.book-section {
+  padding-block: 2.25rem;
+  border-block-start: 1px solid var(--book-border);
+}
+
+.book-section:first-of-type {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.book-section--quiet {
+  padding-block: 1.5rem 0.5rem;
+  border-block-start: 1px solid var(--book-border);
+}
+
+.book-section-head {
+  max-inline-size: 46rem;
+  margin-block-end: 1.4rem;
+}
+
+.book-section-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+  margin-block: 0.3rem 0.55rem;
+  color: var(--book-ink);
+}
+
+.book-section-head p {
+  color: var(--book-ink-muted);
+  margin-block-end: 0;
+}
+
+/* ==========================================================================
+   Explanatory Mechanism Schematic (Chapter 5 Reconciliation)
+   ========================================================================== */
+
+.mechanism-figure {
+  margin: 0;
+  background: var(--book-surface);
+  border: 1px solid var(--book-border);
+  border-radius: 6px;
+  padding: clamp(1rem, 2.4vw, 1.65rem);
+}
+
+.mechanism-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.mechanism-caption {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--book-border);
+}
+
+.mechanism-key {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mechanism-key li {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--book-ink-muted);
+}
+
+.mechanism-key strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  letter-spacing: 0.03em;
+  color: var(--book-ink);
+  margin-block-end: 0.2rem;
+}
+
+/* ==========================================================================
+   Table of Contents & Included Artifacts
+   ========================================================================== */
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.05fr);
+  gap: 2rem 2.5rem;
+  align-items: start;
+}
+
+.chapter-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: chapter;
+  border-block-start: 1px solid var(--book-border);
+}
+
+.chapter-list li {
+  counter-increment: chapter;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: baseline;
+  padding-block: 0.68rem;
+  border-block-end: 1px solid var(--book-border);
+  font-size: 0.97rem;
+}
+
+.chapter-list li::before {
+  content: counter(chapter, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--book-link);
+}
+
+.chapter-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  color: var(--book-ink);
+  font-weight: 500;
+}
+
+.chapter-sample-pill {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--book-tint);
+  color: var(--book-link);
+  padding: 0.14rem 0.55rem;
+  border-radius: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chapter-sample-pill:hover {
+  text-decoration: underline;
+}
+
+.included-ledger {
+  background: var(--book-stage-bg);
+  border: 1px solid var(--book-border);
+  border-radius: 6px;
+  padding: 1.25rem 1.35rem;
+}
+
+.included-ledger h3 {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  margin-block: 0 0.85rem;
+}
+
+.included-groups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.included-group-title {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 650;
+  color: var(--book-ink);
+  margin-block-end: 0.25rem;
+}
+
+.included-sublist {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  font-size: 0.89rem;
+  line-height: 1.52;
+  color: var(--book-ink-muted);
+}
+
+.included-sublist li {
+  margin-block-end: 0.3rem;
+}
+
+.included-sublist li:last-child {
+  margin-block-end: 0;
+}
+
+/* ==========================================================================
+   Free Chapter 5 Excerpt Reading Sheet
+   ========================================================================== */
+
+.excerpt-sheet {
+  background: var(--book-surface);
+  border: 1px solid var(--book-border);
+  border-inline-start: 4px solid var(--book-blue);
+  border-radius: 6px;
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
+  margin-block: 2.25rem;
+}
+
+.excerpt-sheet .article-wrap {
+  max-inline-size: 46rem;
+}
+
+.excerpt-sheet .field-note-callout {
+  background: var(--book-warn-bg);
+  border-color: var(--book-border);
+  border-inline-start: 4px solid var(--book-warn-border);
+}
+
+.excerpt-sheet .field-note-eyebrow {
+  color: var(--book-warn-ink);
+}
+
+.excerpt-cta-bar {
+  margin-block-start: 2rem;
+  padding-block-start: 1.35rem;
+  border-block-start: 1px solid var(--book-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.excerpt-cta-bar .cta-primary {
+  inline-size: auto;
+  padding-inline: 1.35rem;
+}
+
+.excerpt-secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--book-ink-muted);
+}
+
+/* ==========================================================================
+   Author Section (Real Portrait + Authentic First-Person Voice)
+   ========================================================================== */
+
+.author-grid {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+
+.author-portrait-frame {
+  margin: 0;
+  inline-size: 100%;
+  max-inline-size: 11.5rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--book-border);
+  background: var(--book-surface-subtle);
+}
+
+.author-portrait-frame picture,
+.author-portrait-frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.author-bio {
+  min-inline-size: 0;
+  max-inline-size: 44rem;
+}
+
+.author-bio p {
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: var(--book-ink);
+}
+
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  list-style: none;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+}
+
+/* ==========================================================================
+   Quiet Native <details> Progressive Disclosure for Companion Code
+   ========================================================================== */
+
+.book-disclosure {
+  background: var(--book-surface);
+  border: 1px solid var(--book-border);
+  border-radius: 6px;
+}
+
+.book-disclosure--quiet {
+  background: transparent;
+  border-color: var(--book-border);
+}
+
+.book-disclosure summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.78rem 1rem;
+  font-weight: 550;
+  font-size: 0.9rem;
+  color: var(--book-ink-muted);
+  cursor: pointer;
+  min-block-size: 2.75rem;
+}
+
+.book-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.book-disclosure summary:hover {
+  color: var(--book-ink);
+  background: var(--book-stage-bg);
+  border-radius: 5px;
+}
+
+.book-disclosure summary::before {
+  content: "";
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  flex-shrink: 0;
+  background-color: var(--book-link);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M3.2 5.5 8 10.3l4.8-4.8 1.2 1.2L8 12.7 2 6.7z'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M3.2 5.5 8 10.3l4.8-4.8 1.2 1.2L8 12.7 2 6.7z'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.book-disclosure[open] > summary {
+  color: var(--book-ink);
+  border-block-end: 1px solid var(--book-border);
+  border-radius: 5px 5px 0 0;
+}
+
+.book-disclosure[open] > summary::before {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-disclosure summary::before {
+    transition: rotate 0.2s ease;
+  }
+}
+
+.book-disclosure-body {
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--book-surface);
+  border-radius: 0 0 5px 5px;
+}
+
+.quiet-code-note {
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  color: var(--book-ink-muted);
+  margin-block: 0 0.85rem;
+}
+
+.book-disclosure-body .table-wrapper {
+  margin-block: 0;
+}
+
+.table-caption {
+  caption-side: top;
+  text-align: start;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--book-ink-muted);
+  padding: 0.65rem 0.85rem;
+  background: var(--book-stage-bg);
+  border-block-end: 1px solid var(--book-border);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile — Zero Horizontal Overflow)
+   ========================================================================== */
+
+@media (max-width: 60rem) {
+  .book-hero-grid {
+    grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 1fr);
+    grid-template-areas:
+      "cover intro"
+      "buy buy"
+      "details details";
+    gap: 1.35rem 1.75rem;
+  }
+
+  .purchase-panel {
+    max-inline-size: 100%;
+  }
+
+  .cta-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .chapter-grid,
+  .mechanism-key {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 41.99rem) {
+  .book-hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "cover"
+      "intro"
+      "buy"
+      "details";
+    gap: 1.25rem;
+  }
+
+  .book-cover-frame {
+    max-inline-size: 11.75rem;
+  }
+
+  .excerpt-cta-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .excerpt-cta-bar .cta-primary {
+    inline-size: 100%;
+  }
+}
+
+@media (max-width: 38rem) {
+  .author-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .author-portrait-frame {
+    max-inline-size: 10.5rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .section-jumps a,
+  .cover-sample-link,
+  .purchase-alt-links a {
+    min-block-size: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   Forced Colors Mode (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .book-hero,
+  .purchase-panel,
+  .mechanism-figure,
+  .included-ledger,
+  .excerpt-sheet,
+  .book-disclosure,
+  .book-cover-frame,
+  .author-portrait-frame {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    border: 2px solid ButtonText;
+    forced-color-adjust: auto;
+  }
+
+  .book-disclosure summary::before {
+    background-color: ButtonText;
+  }
+}
