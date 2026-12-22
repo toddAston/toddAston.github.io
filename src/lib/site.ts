@@ -37,3 +37,57 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { label: "Bundles", href: "/bundles/" },
   { label: "About", href: "/about/" },
 ] as const;
+
+export interface AnalyticsConfig {
+  readonly openaiAdsPixelId: string;
+  readonly clarityProjectId: string;
+  readonly posthogProjectKey: string;
+  readonly posthogHost: string;
+}
+
+export const DEFAULT_ANALYTICS_IDS = {
+  openaiAdsPixelId: "Qkxjp5egvrNzdumQAau7gE",
+  clarityProjectId: "zx96tshgqy",
+  posthogProjectKey: "",
+  posthogHost: "https://us.i.posthog.com",
+} as const satisfies AnalyticsConfig;
+
+export function resolveAnalyticsConfig(
+  env?: Readonly<Record<string, string | undefined>>,
+): AnalyticsConfig {
+  const metaEnv = (
+    import.meta as ImportMeta & { env?: Readonly<Record<string, string | undefined>> }
+  ).env;
+  const procEnv =
+    typeof process !== "undefined"
+      ? (process.env as Readonly<Record<string, string | undefined>>)
+      : undefined;
+  const read = (key: string): string | undefined => {
+    const val = env ? env[key] : (metaEnv?.[key] ?? procEnv?.[key]);
+    return typeof val === "string" ? val.trim() : undefined;
+  };
+
+  const pick = (envVal: string | undefined, fallback: string): string =>
+    envVal !== undefined && envVal.length > 0 ? envVal : fallback;
+
+  return {
+    openaiAdsPixelId: pick(
+      read("PUBLIC_OPENAI_ADS_PIXEL_ID"),
+      DEFAULT_ANALYTICS_IDS.openaiAdsPixelId,
+    ),
+    clarityProjectId: pick(
+      read("PUBLIC_CLARITY_PROJECT_ID"),
+      DEFAULT_ANALYTICS_IDS.clarityProjectId,
+    ),
+    posthogProjectKey: pick(
+      read("PUBLIC_POSTHOG_KEY"),
+      DEFAULT_ANALYTICS_IDS.posthogProjectKey,
+    ),
+    posthogHost: pick(
+      read("PUBLIC_POSTHOG_HOST"),
+      DEFAULT_ANALYTICS_IDS.posthogHost,
+    ).replace(/\/+$/, ""),
+  };
+}
+
+export const ANALYTICS_CONFIG: AnalyticsConfig = resolveAnalyticsConfig();

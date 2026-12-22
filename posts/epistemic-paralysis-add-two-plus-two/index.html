@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-  <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Qkxjp5egvrNzdumQAau7gE",debug:true});</script>
-  <script>
-  oaiq(
-  "measure",
-  "page_viewed",
-  { type: "contents" }
-);
-</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
@@ -21,6 +13,355 @@
         }
       } catch {}
     </script>
+    <script>(function(){const analyticsConfig = {"openaiAdsPixelId":"Qkxjp5egvrNzdumQAau7gE","clarityProjectId":"zx96tshgqy","posthogProjectKey":"","posthogHost":"https://us.i.posthog.com"};
+
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const debugMode = params.get("analytics_debug") === "1";
+    const host = window.location.hostname;
+    const isLocalOrPreview =
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "[::1]" ||
+      host.endsWith(".ts.net");
+
+    if (isLocalOrPreview && !debugMode) {
+      return;
+    }
+
+    const BOOK_ASIN = "B0HX48LQYJ";
+
+    function loadAsyncScript(src, options) {
+      const el = document.createElement("script");
+      el.type = "text/javascript";
+      el.async = true;
+      if ("fetchPriority" in el) {
+        el.fetchPriority = "low";
+      }
+      if (options && options.crossOrigin) {
+        el.crossOrigin = options.crossOrigin;
+      }
+      if (options && typeof options.onError === "function") {
+        el.onerror = options.onError;
+      }
+      el.src = src;
+      const firstScript = document.getElementsByTagName("script")[0];
+      if (firstScript && firstScript.parentNode) {
+        firstScript.parentNode.insertBefore(el, firstScript);
+      } else if (document.head) {
+        document.head.appendChild(el);
+      }
+      return el;
+    }
+
+    const pathname = window.location.pathname || "/";
+    const pageGroup = pathname.startsWith("/books")
+      ? "books"
+      : pathname.startsWith("/bundles")
+        ? "bundles"
+        : pathname.startsWith("/posts/")
+          ? "post"
+          : pathname.startsWith("/work")
+            ? "work"
+            : pathname.startsWith("/about")
+              ? "about"
+              : pathname === "/"
+                ? "home"
+                : "other";
+
+    const utmSource = (params.get("utm_source") || "").trim();
+    const utmMedium = (params.get("utm_medium") || "").trim();
+    const utmCampaign = (params.get("utm_campaign") || "").trim();
+    const utmContent = (params.get("utm_content") || "").trim();
+    const utmTerm = (params.get("utm_term") || "").trim();
+    const hasAdClickId = Boolean(
+      params.get("oppref") ||
+        params.get("gclid") ||
+        params.get("fbclid") ||
+        params.get("msclkid") ||
+        params.get("twclid") ||
+        params.get("li_fat_id"),
+    );
+    const isTaggedOrPaid = Boolean(
+      utmSource || utmMedium || utmCampaign || utmContent || utmTerm || hasAdClickId,
+    );
+
+    // 1. OpenAI Ads Pixel (oaiq)
+    if (analyticsConfig.openaiAdsPixelId) {
+      if (!window.oaiq) {
+        const q = function () {
+          q.q.push(arguments);
+        };
+        q.q = [];
+        window.oaiq = q;
+        loadAsyncScript("https://bzrcdn.openai.com/sdk/oaiq.min.js");
+      }
+      window.oaiq("init", {
+        pixelId: analyticsConfig.openaiAdsPixelId,
+        debug: debugMode,
+      });
+      window.oaiq("measure", "page_viewed", { type: "contents" });
+      if (pageGroup === "books") {
+        window.oaiq("measure", "contents_viewed", {
+          type: "contents",
+          contents: [
+            {
+              id: BOOK_ASIN,
+              name: "Engineering Long-Horizon AI Agents",
+              content_type: "product",
+            },
+          ],
+        });
+      }
+    }
+
+    // 2. Microsoft Clarity
+    if (analyticsConfig.clarityProjectId) {
+      window.clarity =
+        window.clarity ||
+        function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+      loadAsyncScript(
+        "https://www.clarity.ms/tag/" + encodeURIComponent(analyticsConfig.clarityProjectId),
+      );
+      window.clarity("set", "page_group", pageGroup);
+      window.clarity(
+        "set",
+        "traffic_channel",
+        isTaggedOrPaid ? "paid_or_tagged" : "organic_or_direct",
+      );
+      if (utmSource) window.clarity("set", "utm_source", utmSource);
+      if (utmMedium) window.clarity("set", "utm_medium", utmMedium);
+      if (utmCampaign) window.clarity("set", "utm_campaign", utmCampaign);
+    }
+
+    // 3. PostHog
+    if (analyticsConfig.posthogProjectKey) {
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          (window.posthog && window.posthog.__loaded) ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split(".");
+              2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                (t[e] = function () {
+                  t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                });
+            }
+            ((p = t.createElement("script")).type = "text/javascript"),
+              (p.crossOrigin = "anonymous"),
+              (p.async = !0),
+              "fetchPriority" in p && (p.fetchPriority = "low"),
+              (p.src =
+                s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js"),
+              (p.onerror = function () {
+                p = null;
+              }),
+              (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r);
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                u.people = u.people || [],
+                Object.defineProperty(u, "toString", {
+                  configurable: !0,
+                  enumerable: !0,
+                  writable: !0,
+                  value: function () {
+                    return u.toString(1) + ".people (stub)";
+                  },
+                }),
+                o =
+                  "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(
+                    " ",
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+
+      window.posthog.init(analyticsConfig.posthogProjectKey, {
+        api_host: analyticsConfig.posthogHost || "https://us.i.posthog.com",
+        defaults: "2026-08-30",
+        person_profiles: "identified_only",
+        capture_pageview: true,
+        capture_pageleave: true,
+      });
+    }
+
+    // 4. Unified DOM behavioral & funnel telemetry
+    function trackEvent(eventName, props) {
+      if (!eventName) return;
+      if (typeof window.clarity === "function") {
+        window.clarity("event", eventName);
+      }
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture(eventName, props || {});
+      }
+      if (debugMode && typeof console !== "undefined" && typeof console.debug === "function") {
+        console.debug("[analytics]", eventName, props || {});
+      }
+    }
+
+    function wireBehavioralTracking() {
+      document.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const amazonEl = target.closest("[data-track-amazon]");
+        if (amazonEl) {
+          const placement = amazonEl.getAttribute("data-track-amazon") || "unknown";
+          if (typeof window.oaiq === "function") {
+            window.oaiq("measure", "checkout_started", {
+              type: "contents",
+              contents: [
+                {
+                  id: BOOK_ASIN,
+                  name: "Engineering Long-Horizon AI Agents (Paperback)",
+                  content_type: "product",
+                },
+              ],
+            });
+          }
+          if (typeof window.clarity === "function") {
+            window.clarity("set", "amazon_intent", placement);
+            window.clarity("event", "amazon_cta_click");
+            window.clarity("event", "amazon_cta_" + placement);
+          }
+          const amazonProps = {
+            placement: placement,
+            asin: BOOK_ASIN,
+            page_path: window.location.pathname,
+            page_group: pageGroup,
+          };
+          if (window.posthog && typeof window.posthog.capture === "function") {
+            window.posthog.capture("amazon_cta_click", amazonProps);
+          }
+          if (debugMode && typeof console !== "undefined" && typeof console.debug === "function") {
+            console.debug("[analytics]", "amazon_cta_click", amazonProps);
+          }
+          return;
+        }
+
+        const actionEl = target.closest("[data-track-action]");
+        if (actionEl) {
+          const action = actionEl.getAttribute("data-track-action");
+          const placement = actionEl.getAttribute("data-track-placement") || "default";
+          if (action) {
+            trackEvent(action, {
+              placement: placement,
+              page_path: window.location.pathname,
+              page_group: pageGroup,
+            });
+          }
+          return;
+        }
+
+        const filterPill = target.closest(".filter-pill[data-filter]");
+        if (filterPill) {
+          trackEvent("pillar_filter_selected", {
+            pillar: filterPill.getAttribute("data-filter") || "all",
+            page_path: window.location.pathname,
+            page_group: pageGroup,
+          });
+          return;
+        }
+
+        const sampleLink = target.closest('a[href$="-FREE-SAMPLE.zip"]');
+        if (sampleLink) {
+          const href = sampleLink.getAttribute("href") || "";
+          const fileName = href.split("/").pop() || href;
+          if (typeof window.clarity === "function") {
+            window.clarity("set", "sample_downloaded", fileName);
+          }
+          trackEvent("free_sample_download", {
+            sample: fileName,
+            page_path: window.location.pathname,
+            page_group: pageGroup,
+          });
+        }
+      });
+
+      // Progressive disclosure toggles
+      const trackedDetails = document.querySelectorAll("details[data-track-details]");
+      trackedDetails.forEach(function (detailsEl) {
+        let fired = false;
+        detailsEl.addEventListener("toggle", function () {
+          if (!fired && detailsEl.open) {
+            fired = true;
+            trackEvent("disclosure_opened", {
+              section: detailsEl.getAttribute("data-track-details") || "unknown",
+              page_path: window.location.pathname,
+              page_group: pageGroup,
+            });
+          }
+        });
+      });
+
+      // Section reading & drop-off milestones via IntersectionObserver (1200ms continuous dwell)
+      const trackedSections = document.querySelectorAll("[data-track-section]");
+      if (trackedSections.length > 0 && "IntersectionObserver" in window) {
+        const seenSections = new Set();
+        const dwellTimers = new Map();
+
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              const el = entry.target;
+              const sectionId = el.getAttribute("data-track-section");
+              if (!sectionId || seenSections.has(sectionId)) return;
+
+              if (entry.isIntersecting) {
+                if (!dwellTimers.has(sectionId)) {
+                  const timerId = window.setTimeout(function () {
+                    dwellTimers.delete(sectionId);
+                    if (seenSections.has(sectionId)) return;
+                    seenSections.add(sectionId);
+                    observer.unobserve(el);
+                    if (typeof window.clarity === "function") {
+                      window.clarity("set", "last_engaged_section", sectionId);
+                    }
+                    trackEvent("section_engaged", {
+                      section: sectionId,
+                      page_path: window.location.pathname,
+                      page_group: pageGroup,
+                    });
+                  }, 1200);
+                  dwellTimers.set(sectionId, timerId);
+                }
+              } else {
+                const pending = dwellTimers.get(sectionId);
+                if (pending !== undefined) {
+                  window.clearTimeout(pending);
+                  dwellTimers.delete(sectionId);
+                }
+              }
+            });
+          },
+          { threshold: 0.05, rootMargin: "0px 0px -15% 0px" },
+        );
+
+        trackedSections.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", wireBehavioralTracking, { once: true });
+    } else {
+      wireBehavioralTracking();
+    }
+  })();
+})();</script>
     <link rel="icon" href="data:,">
     <title>Epistemic Paralysis: How 10 LLMs Talked Themselves Out of Fixing add(2, 2) == 0 — Todd Aston</title>
     <meta name="description" content="Ten upstream discovery and verification roles spent 28 API requests inspecting a deliberate one-character subtraction bug in add(a, b) and closed the run as declined because untested caveats multiplied across handoffs.">

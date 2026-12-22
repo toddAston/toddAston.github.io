@@ -56,7 +56,7 @@ const bookJsonLd = {
     <!-- ====================================================================
          1. Book-First Product Stage
          ==================================================================== -->
-    <section class="book-hero" aria-labelledby="book-title">
+    <section class="book-hero" aria-labelledby="book-title" data-track-section="books_1_hero">
       <div class="book-hero-grid">
         <div class="book-cover-col">
           <div class="book-cover-frame">
@@ -75,7 +75,14 @@ const bookJsonLd = {
               />
             </picture>
           </div>
-          <a class="cover-sample-link" href="#excerpt">Read Free Chapter 5 Excerpt&nbsp;&darr;</a>
+          <a
+            class="cover-sample-link"
+            href="#excerpt"
+            data-track-action="jump_to_excerpt"
+            data-track-placement="books_cover_link"
+          >
+            Read Free Chapter 5 Excerpt&nbsp;&darr;
+          </a>
         </div>
 
         <div class="book-intro-col">
@@ -96,10 +103,20 @@ const bookJsonLd = {
 
         <aside class="purchase-panel" aria-label="Book purchase and free sample links">
           <div class="cta-stack">
-            <a class="cta-primary" href={AMAZON_PAPERBACK_URL} rel="noopener">
+            <a
+              class="cta-primary"
+              href={AMAZON_PAPERBACK_URL}
+              rel="noopener"
+              data-track-amazon="books_hero_primary"
+            >
               View Paperback on Amazon&nbsp;&rarr;
             </a>
-            <a class="cta-secondary" href="#excerpt">
+            <a
+              class="cta-secondary"
+              href="#excerpt"
+              data-track-action="jump_to_excerpt"
+              data-track-placement="books_hero_secondary"
+            >
               Read Free Chapter 5 Sample&nbsp;&darr;
             </a>
           </div>
@@ -107,7 +124,9 @@ const bookJsonLd = {
           <ul class="purchase-alt-links" role="list">
             <li>
               Amazon listing:
-              <a href={AMAZON_PAPERBACK_URL} rel="noopener">amazon.com/dp/B0HX48LQYJ</a>
+              <a href={AMAZON_PAPERBACK_URL} rel="noopener" data-track-amazon="books_hero_url">
+                amazon.com/dp/B0HX48LQYJ
+              </a>
             </li>
             <li>
               Digital PDF &amp; companion archives:
@@ -115,7 +134,13 @@ const bookJsonLd = {
             </li>
             <li>
               Open-source scope gate:
-              <a href={SITE_META.briefGuardRepoUrl}><code>brief-guard</code> (MIT)&nbsp;&rarr;</a>
+              <a
+                href={SITE_META.briefGuardRepoUrl}
+                data-track-action="brief_guard_repo_click"
+                data-track-placement="books_hero_alt"
+              >
+                <code>brief-guard</code> (MIT)&nbsp;&rarr;
+              </a>
             </li>
           </ul>
         </aside>
@@ -161,7 +186,12 @@ const bookJsonLd = {
     <!-- ====================================================================
          2. Explanatory Visual Mechanism Schematic (Chapter 5)
          ==================================================================== -->
-    <section id="mechanism" class="book-section" aria-labelledby="mechanism-heading">
+    <section
+      id="mechanism"
+      class="book-section"
+      aria-labelledby="mechanism-heading"
+      data-track-section="books_2_mechanism"
+    >
       <div class="book-section-head">
         <p class="section-eyebrow">Visual Mechanism &middot; Chapter 5</p>
         <h2 id="mechanism-heading">Closing the Effect&ndash;Acknowledgement Gap on Restart</h2>
@@ -704,7 +734,12 @@ const bookJsonLd = {
     <!-- ====================================================================
          3. Complete 10-Chapter Table of Contents & Included Material
          ==================================================================== -->
-    <section id="contents" class="book-section" aria-labelledby="contents-heading">
+    <section
+      id="contents"
+      class="book-section"
+      aria-labelledby="contents-heading"
+      data-track-section="books_3_contents"
+    >
       <div class="book-section-head">
         <p class="section-eyebrow">Contents</p>
         <h2 id="contents-heading">Chapters &amp; Included Material</h2>
@@ -722,7 +757,12 @@ const bookJsonLd = {
                 <span class="chapter-title-wrap">
                   <span>{chapter}</span>
                   {idx === 4 && (
-                    <a class="chapter-sample-pill" href="#excerpt">
+                    <a
+                      class="chapter-sample-pill"
+                      href="#excerpt"
+                      data-track-action="jump_to_excerpt"
+                      data-track-placement="books_toc_pill"
+                    >
                       Read free excerpt&nbsp;&darr;
                     </a>
                   )}
@@ -788,7 +828,12 @@ const bookJsonLd = {
     <!-- ====================================================================
          4. Free Sample Chapter: Full Excerpt from Chapter 5 (#excerpt)
          ==================================================================== -->
-    <section id="excerpt" class="excerpt-sheet" aria-labelledby="excerpt-heading">
+    <section
+      id="excerpt"
+      class="excerpt-sheet"
+      aria-labelledby="excerpt-heading"
+      data-track-section="books_4_excerpt_start"
+    >
       <div class="article-wrap prose">
         <p class="section-eyebrow">Free Sample &middot; Full Excerpt from Chapter 5</p>
         <h2 id="excerpt-heading" style="margin-block-start: 0.3rem;">
@@ -893,8 +938,13 @@ const bookJsonLd = {
           </p>
         </aside>
 
-        <div class="excerpt-cta-bar">
-          <a class="cta-primary" href={AMAZON_PAPERBACK_URL} rel="noopener">
+        <div class="excerpt-cta-bar" data-track-section="books_5_excerpt_completed">
+          <a
+            class="cta-primary"
+            href={AMAZON_PAPERBACK_URL}
+            rel="noopener"
+            data-track-amazon="books_excerpt_bottom"
+          >
             View Paperback on Amazon&nbsp;&rarr;
           </a>
           <div class="excerpt-secondary-links">
@@ -910,7 +960,12 @@ const bookJsonLd = {
     <!-- ====================================================================
          5. About the Author (Real Portrait + Authentic First-Person Voice)
          ==================================================================== -->
-    <section id="author" class="book-section" aria-labelledby="author-heading">
+    <section
+      id="author"
+      class="book-section"
+      aria-labelledby="author-heading"
+      data-track-section="books_6_author"
+    >
       <div class="book-section-head">
         <p class="section-eyebrow">Author</p>
         <h2 id="author-heading">About {SITE_META.author}</h2>
@@ -973,14 +1028,23 @@ const bookJsonLd = {
       class="book-section book-section--quiet"
       aria-label="Companion code and packages"
     >
-      <details class="book-disclosure book-disclosure--quiet">
+      <details
+        class="book-disclosure book-disclosure--quiet"
+        data-track-details="books_7_companion_packages"
+      >
         <summary>
           <span>Companion Python packages &amp; open-source <code>brief-guard</code></span>
         </summary>
         <div class="book-disclosure-body">
           <p class="quiet-code-note">
             MIT open-source repository gate:
-            <a href={SITE_META.briefGuardRepoUrl}>github.com/toddAston/brief-guard</a>
+            <a
+              href={SITE_META.briefGuardRepoUrl}
+              data-track-action="brief_guard_repo_click"
+              data-track-placement="books_disclosure"
+            >
+              github.com/toddAston/brief-guard
+            </a>
             <span> &middot; </span>
             Digital PDF &amp; companion archives:
             <a href={SITE_META.gumroadBookUrl}>Gumroad</a>
