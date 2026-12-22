@@ -251,6 +251,44 @@
           return;
         }
 
+        const stripeEl = target.closest("[data-track-stripe]");
+        if (stripeEl) {
+          const placement = stripeEl.getAttribute("data-track-stripe") || "bundles_checkout";
+          const skuId = stripeEl.getAttribute("data-stripe-sku") || "unknown";
+          const skuTitle = stripeEl.getAttribute("data-stripe-title") || skuId;
+          const licenseTier = stripeEl.getAttribute("data-stripe-tier") || "internal";
+          const priceUsd = Number(stripeEl.getAttribute("data-stripe-price") || "0") || 0;
+
+          if (typeof window.oaiq === "function") {
+            window.oaiq("measure", "checkout_started", {
+              type: "contents",
+              value: priceUsd,
+              currency: "USD",
+              contents: [
+                {
+                  id: skuId + "-" + licenseTier,
+                  name: skuTitle + " (" + licenseTier + ")",
+                  content_type: "product",
+                },
+              ],
+            });
+          }
+          if (typeof window.clarity === "function") {
+            window.clarity("set", "stripe_intent", skuId + ":" + licenseTier);
+            window.clarity("event", "stripe_checkout_click");
+          }
+          trackEvent("stripe_checkout_click", {
+            placement: placement,
+            sku_id: skuId,
+            sku_title: skuTitle,
+            license_tier: licenseTier,
+            price_usd: priceUsd,
+            page_path: window.location.pathname,
+            page_group: pageGroup,
+          });
+          return;
+        }
+
         const actionEl = target.closest("[data-track-action]");
         if (actionEl) {
           const action = actionEl.getAttribute("data-track-action");
@@ -351,6 +389,20 @@
 
         trackedSections.forEach(function (el) {
           observer.observe(el);
+        });
+      }
+      if (pageGroup === "bundles" && params.get("checkout") === "success") {
+        const returnedSku = (params.get("sku") || "unknown").trim().toUpperCase();
+        const returnedTier = (params.get("tier") || "unknown").trim().toLowerCase();
+        if (typeof window.clarity === "function") {
+          window.clarity("set", "stripe_checkout_completed", returnedSku + ":" + returnedTier);
+          window.clarity("event", "stripe_checkout_returned");
+        }
+        trackEvent("stripe_checkout_returned", {
+          sku_id: returnedSku,
+          license_tier: returnedTier,
+          page_path: window.location.pathname,
+          page_group: pageGroup,
         });
       }
     }

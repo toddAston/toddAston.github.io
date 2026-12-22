@@ -60,6 +60,8 @@ describe("behavioral analytics head & zero-Gumroad funnel instrumentation", () =
     assert.ok(head.includes("IntersectionObserver"), "missing section dwell IntersectionObserver");
     assert.ok(head.includes('pathname.startsWith("/bundles")'), "missing /bundles/ page_group classification");
     assert.ok(head.includes("free_sample_download"), "missing free-sample ZIP download tracking");
+    assert.ok(head.includes("stripe_checkout_click"), "missing Stripe checkout CTA tracking");
+    assert.ok(head.includes("stripe_checkout_returned"), "missing Stripe checkout return tracking");
     assert.doesNotMatch(head, /gumroad/i, "AnalyticsHead must have zero Gumroad coupling");
   });
 

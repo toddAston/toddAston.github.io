@@ -13,10 +13,12 @@ function parseArgs(argv: readonly string[]): {
   dryRun: boolean;
   scarId: string | null;
   pubDate: string | null;
+  minGapDays: number;
 } {
   let dryRun = false;
   let scarId: string | null = null;
   let pubDate: string | null = null;
+  let minGapDays = 0;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -28,9 +30,22 @@ function parseArgs(argv: readonly string[]): {
     } else if (arg === "--date" && argv[i + 1]) {
       pubDate = argv[i + 1]!.trim();
       i += 1;
+    } else if (arg === "--min-gap-days" && argv[i + 1]) {
+      const parsedGap = Number(argv[i + 1]!.trim());
+      if (!Number.isInteger(parsedGap) || parsedGap < 0 || parsedGap > 365) {
+        throw new Error(`[publish-next-post] Invalid --min-gap-days value: ${argv[i + 1]}`);
+      }
+      minGapDays = parsedGap;
+      i += 1;
     }
   }
-  return { dryRun, scarId, pubDate };
+  return { dryRun, scarId, pubDate, minGapDays };
+}
+
+function diffWholeDaysUtc(olderIso: string, newerIso: string): number {
+  const olderMs = Date.parse(`${olderIso}T00:00:00Z`);
+  const newerMs = Date.parse(`${newerIso}T00:00:00Z`);
+  return Math.floor((newerMs - olderMs) / 86_400_000);
 }
 
 function todayIsoLocal(): string {
@@ -86,6 +101,41 @@ async function main(): Promise<void> {
   }
 
   const targetDate = opts.pubDate ?? todayIsoLocal();
+
+  if (opts.minGapDays > 0 && (await fileExists(LIVE_POSTS_DIR))) {
+    const liveEntries = await readdir(LIVE_POSTS_DIR, { withFileTypes: true });
+    let latestPubDate: string | null = null;
+    for (const entry of liveEntries) {
+      if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+      const liveRaw = await readFile(path.join(LIVE_POSTS_DIR, entry.name), "utf8");
+      const liveParsed = parsePostDocument(liveRaw, `src/posts/${entry.name}`);
+      if (latestPubDate === null || liveParsed.frontmatter.pubDate > latestPubDate) {
+        latestPubDate = liveParsed.frontmatter.pubDate;
+      }
+    }
+    if (latestPubDate !== null) {
+      const daysElapsed = diffWholeDaysUtc(latestPubDate, targetDate);
+      if (daysElapsed < opts.minGapDays) {
+        console.log(
+          JSON.stringify(
+            {
+              promoted: false,
+              skippedByCadenceGate: true,
+              latestLivePubDate: latestPubDate,
+              targetPubDate: targetDate,
+              daysElapsed,
+              requiredMinGapDays: opts.minGapDays,
+              nextCandidateFile: chosenFile,
+            },
+            null,
+            2,
+          ),
+        );
+        return;
+      }
+    }
+  }
+
   const updatedRaw = chosenRaw.replace(
     /^pubDate:\s*"[^"]*"/m,
     `pubDate: "${targetDate}"`,

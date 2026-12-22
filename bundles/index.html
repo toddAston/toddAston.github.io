@@ -251,6 +251,44 @@
           return;
         }
 
+        const stripeEl = target.closest("[data-track-stripe]");
+        if (stripeEl) {
+          const placement = stripeEl.getAttribute("data-track-stripe") || "bundles_checkout";
+          const skuId = stripeEl.getAttribute("data-stripe-sku") || "unknown";
+          const skuTitle = stripeEl.getAttribute("data-stripe-title") || skuId;
+          const licenseTier = stripeEl.getAttribute("data-stripe-tier") || "internal";
+          const priceUsd = Number(stripeEl.getAttribute("data-stripe-price") || "0") || 0;
+
+          if (typeof window.oaiq === "function") {
+            window.oaiq("measure", "checkout_started", {
+              type: "contents",
+              value: priceUsd,
+              currency: "USD",
+              contents: [
+                {
+                  id: skuId + "-" + licenseTier,
+                  name: skuTitle + " (" + licenseTier + ")",
+                  content_type: "product",
+                },
+              ],
+            });
+          }
+          if (typeof window.clarity === "function") {
+            window.clarity("set", "stripe_intent", skuId + ":" + licenseTier);
+            window.clarity("event", "stripe_checkout_click");
+          }
+          trackEvent("stripe_checkout_click", {
+            placement: placement,
+            sku_id: skuId,
+            sku_title: skuTitle,
+            license_tier: licenseTier,
+            price_usd: priceUsd,
+            page_path: window.location.pathname,
+            page_group: pageGroup,
+          });
+          return;
+        }
+
         const actionEl = target.closest("[data-track-action]");
         if (actionEl) {
           const action = actionEl.getAttribute("data-track-action");
@@ -353,6 +391,20 @@
           observer.observe(el);
         });
       }
+      if (pageGroup === "bundles" && params.get("checkout") === "success") {
+        const returnedSku = (params.get("sku") || "unknown").trim().toUpperCase();
+        const returnedTier = (params.get("tier") || "unknown").trim().toLowerCase();
+        if (typeof window.clarity === "function") {
+          window.clarity("set", "stripe_checkout_completed", returnedSku + ":" + returnedTier);
+          window.clarity("event", "stripe_checkout_returned");
+        }
+        trackEvent("stripe_checkout_returned", {
+          sku_id: returnedSku,
+          license_tier: returnedTier,
+          page_path: window.location.pathname,
+          page_group: pageGroup,
+        });
+      }
     }
 
     if (document.readyState === "loading") {
@@ -377,7 +429,7 @@
     <meta name="twitter:title" content="Agent Knowledge Bundles — Todd Aston">
     <meta name="twitter:description" content="24 practical workflow bundles and 5 multi-bundle suites by Todd Aston. Try interactive examples in your browser and download free sample ZIPs before buying.">
     <meta name="twitter:image" content="https://toddaston.github.io/gumroad-cover-1280x720.png">
-  <link rel="stylesheet" href="/_astro/index.Du8CcotJ.css">
+  <link rel="stylesheet" href="/_astro/index.4jWniuc_.css">
 <link rel="stylesheet" href="/_astro/index.Cy9L7b8I.css"></head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -433,6 +485,26 @@
 
   <div class="bundles-page">
     <p id="bundles-live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+
+    <aside id="stripe-checkout-banner" class="checkout-return-banner" role="status" aria-live="polite" hidden data-sku-titles="{&#34;C01&#34;:&#34;Commerce &#38; Wholesale Operations Suite&#34;,&#34;C02&#34;:&#34;Finance, Bookkeeping &#38; Cloud Cost Suite&#34;,&#34;C03&#34;:&#34;Client Proposal, Consulting &#38; Growth Suite&#34;,&#34;C04&#34;:&#34;Software Engineering &#38; AI Operations Suite&#34;,&#34;C05&#34;:&#34;Video Storytelling &#38; Motion Direction Suite&#34;,&#34;B01&#34;:&#34;Wholesale Catalog Conversion &#38; Store Import Kit&#34;,&#34;B02&#34;:&#34;Order, Packing List &#38; Three-Way Invoice Match Kit&#34;,&#34;B03&#34;:&#34;Multi-Location Inventory, Replenishment &#38; Margin Planner&#34;,&#34;B04&#34;:&#34;Warehouse Fulfillment, Slotting &#38; Carrier Logistics Kit&#34;,&#34;B05&#34;:&#34;E-Commerce &#38; Marketplace Payout Reconciliation Kit&#34;,&#34;B06&#34;:&#34;Accounts Payable, Vendor Statement &#38; Month-End Close Desk&#34;,&#34;B07&#34;:&#34;Cloud &#38; AI Cost Attribution Analyst&#34;,&#34;B08&#34;:&#34;Subscription Revenue, Cash Runway &#38; Stress-Testing Kit&#34;,&#34;B09&#34;:&#34;Launch Email, Claim Verification &#38; Deliverability Gate&#34;,&#34;B10&#34;:&#34;Website Migration, Redirect &#38; Search Visibility Auditor&#34;,&#34;B11&#34;:&#34;Proposal Operations, Bid Amendment &#38; Scope Compliance Desk&#34;,&#34;B12&#34;:&#34;Client Workbooks, Workshop Kits &#38; Consulting Deliverables&#34;,&#34;B13&#34;:&#34;Customer Support Escalation, Policy &#38; Quality Coaching Kit&#34;,&#34;B14&#34;:&#34;Construction Handover, Property Operations &#38; Trade Closeout Kit&#34;,&#34;B15&#34;:&#34;Framework, Interface &#38; Multi-Repository Migration Kit&#34;,&#34;B16&#34;:&#34;Verified Bug Repair, Refactoring Safety &#38; Regression Gate&#34;,&#34;B17&#34;:&#34;Code Review, Reviewer Calibration &#38; Spec Compliance Auditor&#34;,&#34;B18&#34;:&#34;Document Search, Data Extraction &#38; AI Evaluation Lab&#34;,&#34;B19&#34;:&#34;Database Cutover, Reliability &#38; Incident Recovery Runbook Pack&#34;,&#34;B20&#34;:&#34;Multi-Agent Orchestration, Session Memory &#38; Algorithm Kit&#34;,&#34;B21&#34;:&#34;Reproducible Data Journalism, Benchmarking &#38; Claim Auditor&#34;,&#34;B22&#34;:&#34;Short-Form Video Storytelling, Edit Revision &#38; Media Quality Studio&#34;,&#34;B23&#34;:&#34;Biomechanics, Pose Readability &#38; Animation Direction Pack&#34;,&#34;B24&#34;:&#34;Adaptive Motion Tutor, Critique &#38; Skill Assessment System&#34;}">
+      <div class="checkout-return-head">
+        <strong id="checkout-return-heading">Thank you for your purchase</strong>
+        <button type="button" class="util-btn" id="checkout-return-dismiss" aria-label="Dismiss purchase confirmation notice">
+          Dismiss
+        </button>
+      </div>
+      <p id="checkout-return-summary" class="checkout-return-summary"></p>
+      <ol class="checkout-return-steps">
+        <li>Keep your Stripe email receipt and PDF invoice recording your edition (1.0.0) and license tier (Internal or Agency).</li><li>Once your private release archive arrives, extract it into a fresh folder and open SKILL.md and HOSTS.md to pick your AI tool setup.</li><li>Run python -B evals/run_evals.py from the extracted package root (Python 3.10+) to verify the built-in test cases locally before running on your own files.</li>
+      </ol>
+      <p class="checkout-return-help">
+        Need assistance or an invoice adjustment? Email 
+        <a href="mailto:toadxaston@gmail.com?subject=Agent%20Knowledge%20Bundles%20Order%20Support">
+          toadxaston@gmail.com
+        </a> 
+        with your Stripe receipt reference (never send private customer data or API keys).
+      </p>
+    </aside>
 
     <!-- ====================================================================
          1. Product Stage
@@ -1281,13 +1353,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B01" aria-label="See what is inside Wholesale Catalog Conversion &#38; Store Import Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B01-wholesale-catalog-import-architect-FREE-SAMPLE.zip" download aria-label="Try free sample for Wholesale Catalog Conversion &#38; Store Import Kit (8.5 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B01" aria-label="See what is inside Wholesale Catalog Conversion &#38; Store Import Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B01-wholesale-catalog-import-architect-FREE-SAMPLE.zip" download aria-label="Try free sample for Wholesale Catalog Conversion &#38; Store Import Kit (8.5 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="agency-launch-email-deliverability-gate" class="sku-card " data-sku-card data-sku-id="B09" data-sku-stage="opening-offers" data-sku-kind="bundle" data-sku-search="b09 launch email, claim verification &#38; deliverability gate review product launch emails and marketing sequences before anyone hits send. verifies every factual claim and customer quote against approved proof, strips unverified claims cleanly, and checks opt-out lists and sender authentication (dmarc). draft and review a five-email launch or retention sequence with testimonial proof, opt-in and late unsubscribe checks, bounce and queued retry triage, dmarc alignment, utm validation and sponsor makegoods. lifecycle marketers, email agencies, editorial leads and newsletter sponsorship operators best places to start client proposal, consulting &#38; growth suite account_brief.md email_01.md email_02.md email_03.md email_04.md email_05.md sequence.md claim_proof.csv stripped_claims.csv permission.csv permission_history.csv gate_report.md dmarc_alignment.csv alignment_totals.csv retry_review.csv delivery_events.csv deliverability.md links.csv placements.csv makegoods.csv sponsor_review.md review.json campaign-links-sponsor-makegoods dmarc-aggregate-alignment-review launch-copy-proof-editor opt-in-withdrawal-review transactional-notice-queue-triage">
                       <div>
@@ -1321,13 +1396,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B09" aria-label="See what is inside Launch Email, Claim Verification &#38; Deliverability Gate">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B09-agency-launch-email-deliverability-gate-FREE-SAMPLE.zip" download aria-label="Try free sample for Launch Email, Claim Verification &#38; Deliverability Gate (65.0 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B09" aria-label="See what is inside Launch Email, Claim Verification &#38; Deliverability Gate">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B09-agency-launch-email-deliverability-gate-FREE-SAMPLE.zip" download aria-label="Try free sample for Launch Email, Claim Verification &#38; Deliverability Gate (65.0 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="proposal-bid-amendment-compliance-desk" class="sku-card " data-sku-card data-sku-id="B11" data-sku-stage="opening-offers" data-sku-kind="bundle" data-sku-search="b11 proposal operations, bid amendment &#38; scope compliance desk stay on top of high-stakes rfps and contract bids when agencies issue last-minute amendments. compares old and new solicitation pdfs/docs page by page, spots earlier deadlines or new insurance exhibits hidden under unchanged headings, and tracks missing signatures. compare bid and solicitation amendments, trace renumbered duties, build a cited proposal compliance matrix, verify required exhibits, walkthroughs and closing time zones, and test agency or trade scope, capacity and supplier quotes. proposal managers, bid coordinators, facilities contractors, creative agencies and estimators working from an authorized set of issued documents. best places to start client proposal, consulting &#38; growth suite bid_review.md change_log.csv compliance_matrix.csv document_register.csv deadline_board.csv evidence_plan.csv readiness.json scope_review.csv agency_work.csv trade_tasks.csv language_quote.csv print_options.csv quote_matrix.csv bid-amendment-crosswalk bid-deadline-review bid-evidence-owners bid-quote-proof bid-scope-capacity">
                       <div>
@@ -1361,13 +1439,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B11" aria-label="See what is inside Proposal Operations, Bid Amendment &#38; Scope Compliance Desk">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B11-proposal-bid-amendment-compliance-desk-FREE-SAMPLE.zip" download aria-label="Try free sample for Proposal Operations, Bid Amendment &#38; Scope Compliance Desk (21.7 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B11" aria-label="See what is inside Proposal Operations, Bid Amendment &#38; Scope Compliance Desk">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B11-proposal-bid-amendment-compliance-desk-FREE-SAMPLE.zip" download aria-label="Try free sample for Proposal Operations, Bid Amendment &#38; Scope Compliance Desk (21.7 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article>
               </div>
@@ -1418,13 +1499,16 @@
                         
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C01" aria-label="See what is inside Commerce &#38; Wholesale Operations Suite">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/C01-commerce-wholesale-agency-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Commerce &#38; Wholesale Operations Suite (7.6 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C01" aria-label="See what is inside Commerce &#38; Wholesale Operations Suite">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/C01-commerce-wholesale-agency-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Commerce &#38; Wholesale Operations Suite (7.6 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="fractional-cfo-bookkeeping-finops-suite" class="sku-card sku-card--collection" data-sku-card data-sku-id="C02" data-sku-stage="operations" data-sku-kind="collection" data-sku-search="c02 finance, bookkeeping &#38; cloud cost suite four finance packs for bookkeepers, fractional finance leads, and saas teams. reconciles stripe/marketplace payouts to bank deposits, audits month-end vendor statements, attributes cloud and ai bills by team, and stress-tests subscription cash runway. reconcile marketplace cash, month-end vendor workpapers, tenant cloud costs and saas liquidity scenarios using traceable settlement and invoice handoffs. fractional finance teams, bookkeepers, controllers and cost analysts preparing a review packet for a saas operator. commerce, finance &#38; operations review.md stages.csv handoffs.csv exceptions.csv transfer.json fractional-cfo-bookkeeping-finops-suite-router">
                       <div>
@@ -1461,13 +1545,16 @@
                         
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C02" aria-label="See what is inside Finance, Bookkeeping &#38; Cloud Cost Suite">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/C02-fractional-cfo-bookkeeping-finops-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Finance, Bookkeeping &#38; Cloud Cost Suite (7.3 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C02" aria-label="See what is inside Finance, Bookkeeping &#38; Cloud Cost Suite">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/C02-fractional-cfo-bookkeeping-finops-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Finance, Bookkeeping &#38; Cloud Cost Suite (7.3 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="order-fulfillment-three-way-match" class="sku-card " data-sku-card data-sku-id="B02" data-sku-stage="operations" data-sku-kind="bundle" data-sku-search="b02 order, packing list &#38; three-way invoice match kit match purchase orders, split-shipment packing slips, and vendor invoices line by line. separates real backordered boxes from duplicate billing, calculates true landed cost per sellable unit, and drafts a clear dispute note when freight charges don't match. reconcile purchase orders, split cartons, net receiving records and supplier invoices by exact po line. isolate repeated ocr entries and duplicate charges, allocate landed costs, age open receipts and draft a cited freight bill inquiry. wholesale operators, purchase-order reviewers, receiving teams and logistics consultants using structured local exports. commerce, finance &#38; operations commerce &#38; wholesale operations suite three_way.csv split_isolation.csv invoice_audit.csv receipt_aging.csv landed_cost.csv landed_cost.xlsx freight_variance.csv dispute_draft.md controls.json carrier-charge-inquiry landed-lot-allocation order-receipt-trace split-charge-isolation">
                       <div>
@@ -1501,13 +1588,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B02" aria-label="See what is inside Order, Packing List &#38; Three-Way Invoice Match Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B02-order-fulfillment-three-way-match-FREE-SAMPLE.zip" download aria-label="Try free sample for Order, Packing List &#38; Three-Way Invoice Match Kit (15.8 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B02" aria-label="See what is inside Order, Packing List &#38; Three-Way Invoice Match Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B02-order-fulfillment-three-way-match-FREE-SAMPLE.zip" download aria-label="Try free sample for Order, Packing List &#38; Three-Way Invoice Match Kit (15.8 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="inventory-replenishment-margin-ops" class="sku-card " data-sku-card data-sku-id="B03" data-sku-stage="operations" data-sku-kind="bundle" data-sku-search="b03 multi-location inventory, replenishment &#38; margin planner decide how much stock to order, transfer between locations, or put on clearance without starving higher-margin bundles. exposes when two product kits secretly compete for the same shared component and calculates whether a discount actually recovers margin. reconcile store inventory, constrained purchase budgets, branch safety stock, transfer freight, nested kit shortages, fifo markdowns, blind recounts and open-box recovery. use for replenishment plans, shared parts, seasonal sell-through or margin reviews from local csv and json evidence. retail buyers, merchandising analysts, multi-site inventory leads and agencies preparing purchasing and exception reviews for shops or wholesalers. commerce, finance &#38; operations commerce &#38; wholesale operations suite open_to_buy.csv branch_plan.csv lane_review.csv daily_positions.csv kit_capacity.csv component_pressure.csv fifo_aging.csv clearance_hurdles.csv clearance_memo.md recount_priority.csv return_recovery.csv stock-balance-kit-bom stock-fund-and-transfer stock-route-open-box stock-test-clearance stock-trace-recounts">
                       <div>
@@ -1541,13 +1631,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B03" aria-label="See what is inside Multi-Location Inventory, Replenishment &#38; Margin Planner">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B03-inventory-replenishment-margin-ops-FREE-SAMPLE.zip" download aria-label="Try free sample for Multi-Location Inventory, Replenishment &#38; Margin Planner (15.2 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B03" aria-label="See what is inside Multi-Location Inventory, Replenishment &#38; Margin Planner">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B03-inventory-replenishment-margin-ops-FREE-SAMPLE.zip" download aria-label="Try free sample for Multi-Location Inventory, Replenishment &#38; Margin Planner (15.2 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="warehouse-slotting-logistics-desk" class="sku-card " data-sku-card data-sku-id="B04" data-sku-stage="operations" data-sku-kind="bundle" data-sku-search="b04 warehouse fulfillment, slotting &#38; carrier logistics kit plan warehouse pick waves, bin slotting, and parcel carrier selection before trucks leave the dock. flags overweight totes, missed carrier cutoff times, and wrong-zone shipping rates while separating buyer-approved order changes from late supplier deliveries. plan warehouse pick waves and tote loads, audit bin fit and travel, compare zone-specific cartons and postage, check dispatch cutoffs and calculate supplier otif and freight bids from local wms, carrier and receiving exports. wholesale fulfillment leads, small distribution centers, merchant operations teams and agencies preparing a warehouse or trading-partner review. commerce, finance &#38; operations commerce &#38; wholesale operations suite pick_schedule.csv pick_tickets.csv stock_balance.csv wave_capacity.csv wave_trials.csv bin_fit.csv slotting.csv parcel_options.csv dispatch.csv carrier_balance.csv receipt_trace.csv otif_lines.csv supplier_scorecard.csv freight_bids.csv bid_breaks.csv shift_review.md warehouse-freight-bids warehouse-parcel-dispatch warehouse-slot-audit warehouse-supplier-otif warehouse-tote-waves">
                       <div>
@@ -1581,13 +1674,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B04" aria-label="See what is inside Warehouse Fulfillment, Slotting &#38; Carrier Logistics Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B04-warehouse-slotting-logistics-desk-FREE-SAMPLE.zip" download aria-label="Try free sample for Warehouse Fulfillment, Slotting &#38; Carrier Logistics Kit (16.7 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B04" aria-label="See what is inside Warehouse Fulfillment, Slotting &#38; Carrier Logistics Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B04-warehouse-slotting-logistics-desk-FREE-SAMPLE.zip" download aria-label="Try free sample for Warehouse Fulfillment, Slotting &#38; Carrier Logistics Kit (16.7 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="ecommerce-payout-exception-workpapers" class="sku-card " data-sku-card data-sku-id="B05" data-sku-stage="operations" data-sku-kind="bundle" data-sku-search="b05 e-commerce &#38; marketplace payout reconciliation kit reconcile shopify, amazon, or stripe payouts against your bank deposits down to the penny. explains rolling reserves without double-counting them, flags fee refunds that don't add up, and hands your bookkeeper a cited list of open items. reconcile marketplace settlements, processor deductions, split bank deposits and customer balances across a close. use for late payouts, reserve surprises, referral fee refunds, withheld tax, chargebacks and gift-card reversals. produce review workpapers with no posting or revenue decisions. e-commerce operators, marketplace bookkeepers and agency teams preparing settlement reviews for one merchant and currency at a time. commerce, finance &#38; operations commerce &#38; wholesale operations suite finance, bookkeeping &#38; cloud cost suite settlement_to_bank.csv payout_review.md components.csv settlement_lines.csv order_checks.csv reserve_rollforward.csv bank_control.csv bank_allocations.csv liability_rollforward.csv liability_events.csv missing_evidence.md handoff.json customer-funds-rollforward payout-cash-cutoff payout-fee-bridge settlement-evidence-handoff">
                       <div>
@@ -1621,13 +1717,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B05" aria-label="See what is inside E-Commerce &#38; Marketplace Payout Reconciliation Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B05-ecommerce-payout-exception-workpapers-FREE-SAMPLE.zip" download aria-label="Try free sample for E-Commerce &#38; Marketplace Payout Reconciliation Kit (10.0 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B05" aria-label="See what is inside E-Commerce &#38; Marketplace Payout Reconciliation Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B05-ecommerce-payout-exception-workpapers-FREE-SAMPLE.zip" download aria-label="Try free sample for E-Commerce &#38; Marketplace Payout Reconciliation Kit (10.0 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="ap-ar-close-workpaper-desk" class="sku-card " data-sku-card data-sku-id="B06" data-sku-stage="operations" data-sku-kind="bundle" data-sku-search="b06 accounts payable, vendor statement &#38; month-end close desk close the books faster at month-end by checking vendor statements, unapplied credits, billable hours, and spreadsheet formulas against raw invoices. catches hardcoded numbers hiding behind right-looking subtotals before your controller signs off. reconcile vendor statements and split credit memos, age receivables and broken promises, assemble hourly, retainer and change-order billing backup, and identify overwritten totals in local xlsx files for a month-end evidence review. bookkeepers, studio operations leads, fractional finance teams and agencies preparing a documented close for human review. commerce, finance &#38; operations finance, bookkeeping &#38; cloud cost suite close_brief.md vendor_summary.csv vendor_open.csv credit_trace.csv ar_aging.csv ar_queue.csv hours.csv retainer.csv changes.csv expenses.csv invoice_backup.csv financial_controls.csv cell_checks.csv workbook_audit.md close-plan-controls close-promise-aging close-retainer-backup close-vendor-credit close-workbook-controls">
                       <div>
@@ -1661,13 +1760,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B06" aria-label="See what is inside Accounts Payable, Vendor Statement &#38; Month-End Close Desk">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B06-ap-ar-close-workpaper-desk-FREE-SAMPLE.zip" download aria-label="Try free sample for Accounts Payable, Vendor Statement &#38; Month-End Close Desk (14.1 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B06" aria-label="See what is inside Accounts Payable, Vendor Statement &#38; Month-End Close Desk">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B06-ap-ar-close-workpaper-desk-FREE-SAMPLE.zip" download aria-label="Try free sample for Accounts Payable, Vendor Statement &#38; Month-End Close Desk (14.1 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="cloud-finops-ai-cost-attribution" class="sku-card " data-sku-card data-sku-id="B07" data-sku-stage="operations" data-sku-kind="bundle" data-sku-search="b07 cloud &#38; ai cost attribution analyst break down cloud and ai model bills by product feature, customer tenant, and engineering team. shows how retry storms inflate api costs, uncovers forgotten storage snapshots, and tests whether a committed-spend discount actually saves money. reconcile cloud and model charges to a payer export, attribute signed costs and token use to tenants and teams, audit hidden object versions and multipart uploads, compare ai routes and batch limits, and test commitment and cold-tier economics. cloud cost analysts, platform leads and service agencies reviewing a closed billing period with exported usage and cost records. commerce, finance &#38; operations finance, bookkeeping &#38; cloud cost suite chargeback.csv tenant_team.csv reconciliation.json token_audit.csv contract_margin.csv route_comparison.csv routing_trace.csv batch_windows.csv storage_audit.csv commitments.csv cold_crossover.csv review_brief.md finops-chargeback finops-commitment-crossover finops-inference-margin finops-meter-renewal finops-model-window finops-storage-exposure">
                       <div>
@@ -1701,13 +1803,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B07" aria-label="See what is inside Cloud &#38; AI Cost Attribution Analyst">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B07-cloud-finops-ai-cost-attribution-FREE-SAMPLE.zip" download aria-label="Try free sample for Cloud &#38; AI Cost Attribution Analyst (8.1 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B07" aria-label="See what is inside Cloud &#38; AI Cost Attribution Analyst">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B07-cloud-finops-ai-cost-attribution-FREE-SAMPLE.zip" download aria-label="Try free sample for Cloud &#38; AI Cost Attribution Analyst (8.1 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="saas-unit-economics-runway-analyst" class="sku-card " data-sku-card data-sku-id="B08" data-sku-stage="operations" data-sku-kind="bundle" data-sku-search="b08 subscription revenue, cash runway &#38; stress-testing kit audit subscription revenue changes, customer retention cohorts, usage-tier pricing, and cash runway scenarios. shows exactly which upgrades, downgrades, proration rules, or sla credits moved revenue this month - and where cash gets tight under stress. reconcile subscription monthly recurring revenue (mrr), opening-cohort retention and invoice-level movement. use for annual plan downgrades, missing churn, trial payback, graduated versus retroactive tiers, seat proration, cash runway and sla credit stress tests. saas operators, revenue analysts and fractional finance teams checking a close, repricing usage or challenging a plan before review. commerce, finance &#38; operations finance, bookkeeping &#38; cloud cost suite mrr_bridge.csv mrr_summary.json retention.csv economics.xlsx economics.csv meter_audit.csv tier_boundaries.csv sla_credits.csv cash_path.csv stress_memo.md saas-frozen-mrr saas-meter-cliff saas-reserve-stress saas-trial-payback">
                       <div>
@@ -1741,13 +1846,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B08" aria-label="See what is inside Subscription Revenue, Cash Runway &#38; Stress-Testing Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B08-saas-unit-economics-runway-analyst-FREE-SAMPLE.zip" download aria-label="Try free sample for Subscription Revenue, Cash Runway &#38; Stress-Testing Kit (7.8 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B08" aria-label="See what is inside Subscription Revenue, Cash Runway &#38; Stress-Testing Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B08-saas-unit-economics-runway-analyst-FREE-SAMPLE.zip" download aria-label="Try free sample for Subscription Revenue, Cash Runway &#38; Stress-Testing Kit (7.8 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article>
               </div>
@@ -1798,13 +1906,16 @@
                         
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C03" aria-label="See what is inside Client Proposal, Consulting &#38; Growth Suite">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/C03-b2b-consultancy-proposal-growth-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Client Proposal, Consulting &#38; Growth Suite (8.2 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C03" aria-label="See what is inside Client Proposal, Consulting &#38; Growth Suite">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/C03-b2b-consultancy-proposal-growth-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Client Proposal, Consulting &#38; Growth Suite (8.2 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="technical-seo-migration-release-auditor" class="sku-card " data-sku-card data-sku-id="B10" data-sku-stage="client-work" data-sku-kind="bundle" data-sku-search="b10 website migration, redirect &#38; search visibility auditor protect search traffic during a website redesign or platform migration. builds an exact 301 redirect map, flags lazy 'redirect everything to the homepage' traps, compares raw server html against the rendered page, and checks sitemap limits before launch. audit website migrations from local captures when a team needs an id-matched 301 map, retired product decisions, service-area and facet gates, hreflang returns, sitemap byte limits or javascript hydration parity. website migration leads, search specialists, ecommerce migration teams, content operations and agency release managers client delivery &#38; agencies client proposal, consulting &#38; growth suite release_review.md redirect_301.csv merchandising.csv redirect_trace.csv service_areas.csv facet_budget.csv hreflang.csv sitemap_report.json sitemap_entries.csv dom_diff.csv page_evidence.json launch_checks.csv scope.csv dom-locale-parity launch-proof-review redirect-intent-review service-facet-gates sitemap-byte-audit">
                       <div>
@@ -1838,13 +1949,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B10" aria-label="See what is inside Website Migration, Redirect &#38; Search Visibility Auditor">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B10-technical-seo-migration-release-auditor-FREE-SAMPLE.zip" download aria-label="Try free sample for Website Migration, Redirect &#38; Search Visibility Auditor (14.9 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B10" aria-label="See what is inside Website Migration, Redirect &#38; Search Visibility Auditor">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B10-technical-seo-migration-release-auditor-FREE-SAMPLE.zip" download aria-label="Try free sample for Website Migration, Redirect &#38; Search Visibility Auditor (14.9 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="client-workbooks-consulting-reporting-kit" class="sku-card " data-sku-card data-sku-id="B12" data-sku-stage="client-work" data-sku-kind="bundle" data-sku-search="b12 client workbooks, workshop kits &#38; consulting deliverables turn raw client operational data into clean executive briefings and live workshop materials. adjusts comparisons for calendar quirks (like a 28-day february vs. 31-day january) and keeps facilitator answer keys strictly separate from participant handouts. build branded editable participant workbooks and practice cards, isolate facilitator answers, inspect monthly metric claims and calendar effects, and reconcile client onboarding, studio capacity and retainer burn. consultants, agency account leads and workshop producers who prepare recurring client reviews and run practice sessions. client delivery &#38; agencies client proposal, consulting &#38; growth suite participant/workbook.docx participant/practice_cards.docx facilitator/guide.md facilitator/answer_key.csv facilitator/proof_log.csv export_audit.csv monthly_report.md metric_bridge.csv variance_register.csv onboarding.csv burn_schedule.csv retainer_status.csv capacity.csv proposal_review.csv seat_plan.csv status_brief.md client-calendar-bridge client-onboarding-seats client-practice-proof client-retainer-coverage">
                       <div>
@@ -1878,13 +1992,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B12" aria-label="See what is inside Client Workbooks, Workshop Kits &#38; Consulting Deliverables">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B12-client-workbooks-consulting-reporting-kit-FREE-SAMPLE.zip" download aria-label="Try free sample for Client Workbooks, Workshop Kits &#38; Consulting Deliverables (12.3 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B12" aria-label="See what is inside Client Workbooks, Workshop Kits &#38; Consulting Deliverables">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B12-client-workbooks-consulting-reporting-kit-FREE-SAMPLE.zip" download aria-label="Try free sample for Client Workbooks, Workshop Kits &#38; Consulting Deliverables (12.3 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="customer-support-escalation-qa-suite" class="sku-card " data-sku-card data-sku-id="B13" data-sku-stage="client-work" data-sku-kind="bundle" data-sku-search="b13 customer support escalation, policy &#38; quality coaching kit help customer support teams handle tricky escalations, policy updates, and quality coaching without making unauthorized promises. pinpoints which refund or warranty rule applies, budgets shift capacity, and drafts safe customer replies within agent authority. draft private customer support replies against dated policy pages, distinguish contractual first-response terms from goodwill, prepare sla shift handoffs, escalate ticket clusters and calibrate independent quality reviews with redacted practice cards. support leads, service operations teams, agency account managers and quality coaches who own a reviewed policy library and work from local ticket exports. client delivery &#38; agencies client proposal, consulting &#38; growth suite reply_drafts.md reply_register.csv policy_trace.csv first_response.csv handoff.csv shift_brief.md roster_load.csv shift_budget.csv ticket_windows.csv cluster_evidence.csv incident_packet.md calibration_summary.csv review_pairs.csv qa_discussion.csv exercise_cards.md exercise_cards.pdf coordinator_notes.md support-blind-calibration support-clause-review support-clock-transfer support-followup-triage support-incident-evidence">
                       <div>
@@ -1918,13 +2035,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B13" aria-label="See what is inside Customer Support Escalation, Policy &#38; Quality Coaching Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B13-customer-support-escalation-qa-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Customer Support Escalation, Policy &#38; Quality Coaching Kit (21.0 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B13" aria-label="See what is inside Customer Support Escalation, Policy &#38; Quality Coaching Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B13-customer-support-escalation-qa-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Customer Support Escalation, Policy &#38; Quality Coaching Kit (21.0 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="construction-closeout-property-ops-kit" class="sku-card " data-sku-card data-sku-id="B14" data-sku-stage="client-work" data-sku-kind="bundle" data-sku-search="b14 construction handover, property operations &#38; trade closeout kit keep construction turnovers, equipment swaps, and property maintenance budgets organized. verifies which manuals and warranties must be updated after a fixture model change, tracks contractor retainage on progress draws, and forecasts apartment turn schedules. reconcile trade handover requirements with approved addenda, warranties, o&#38;m manuals and training logs, flag superseded submittals and retainage holds, rebuild progress draws and change recovery, and test apartment turn schedules, component reserves and owner-paid retrofits. trade contractors, document controllers, project managers, owner representatives and multifamily operations teams preparing an internal closeout review. client delivery &#38; agencies client proposal, consulting &#38; growth suite handover.html turnover_index.csv register.csv issue_history.csv prerequisites.csv gaps.csv progress_draw.xlsx draw.csv change_recovery.csv forecast.csv turn_path.csv turns.csv component_reserves.csv reserve_events.csv retrofit.csv peak_shift.csv county_context.csv owner_brief.md component-reserve-review property-energy-screen trade-draw-controls trade-issue-register unit-turn-network">
                       <div>
@@ -1958,13 +2078,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B14" aria-label="See what is inside Construction Handover, Property Operations &#38; Trade Closeout Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B14-construction-closeout-property-ops-kit-FREE-SAMPLE.zip" download aria-label="Try free sample for Construction Handover, Property Operations &#38; Trade Closeout Kit (17.6 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B14" aria-label="See what is inside Construction Handover, Property Operations &#38; Trade Closeout Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B14-construction-closeout-property-ops-kit-FREE-SAMPLE.zip" download aria-label="Try free sample for Construction Handover, Property Operations &#38; Trade Closeout Kit (17.6 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article>
               </div>
@@ -2015,13 +2138,16 @@
                         
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C04" aria-label="See what is inside Software Engineering &#38; AI Operations Suite">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/C04-staff-autonomous-engineering-ai-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Software Engineering &#38; AI Operations Suite (10.6 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C04" aria-label="See what is inside Software Engineering &#38; AI Operations Suite">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/C04-staff-autonomous-engineering-ai-suite-FREE-SAMPLE.zip" download aria-label="Try free sample for Software Engineering &#38; AI Operations Suite (10.6 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="release-api-migration-architect" class="sku-card " data-sku-card data-sku-id="B15" data-sku-stage="engineering" data-sku-kind="bundle" data-sku-search="b15 framework, interface &#38; multi-repository migration kit upgrade shared libraries, apis, and schemas across multiple repositories without breaking hidden consumers. finds indirect callers that plain text search misses (like registries and generated sdks), orders the rollout steps, and verifies behavior matches. plan a framework or api migration across pinned repositories, trace alias registries, generated sdks and provider-only callers, compare same-arity writes and defaults, invalidate stale checkpoints and review adapter retirement. sdk maintainers, application migration leads and platform teams coordinating an interface change across fixed consumer snapshots. software &#38; ai engineering software engineering &#38; ai operations suite impact.md dependency_lock.csv caller_map.csv change_ledger.csv compatibility.csv behavior_checks.csv test_log.csv migration_order.csv checkpoints.json sunset.csv release_checks.csv rollout.md example.patch migration-behavior-check migration-caller-coverage migration-checkpoints migration-contract-diff migration-java-lst migration-retirement">
                       <div>
@@ -2055,13 +2181,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B15" aria-label="See what is inside Framework, Interface &#38; Multi-Repository Migration Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B15-release-api-migration-architect-FREE-SAMPLE.zip" download aria-label="Try free sample for Framework, Interface &#38; Multi-Repository Migration Kit (57.6 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B15" aria-label="See what is inside Framework, Interface &#38; Multi-Repository Migration Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B15-release-api-migration-architect-FREE-SAMPLE.zip" download aria-label="Try free sample for Framework, Interface &#38; Multi-Repository Migration Kit (57.6 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="verified-bug-repair-refactoring-gate" class="sku-card " data-sku-card data-sku-id="B16" data-sku-stage="engineering" data-sku-kind="bundle" data-sku-search="b16 verified bug repair, refactoring safety &#38; regression gate make sure a quick ai bug fix or refactor doesn't quietly break another feature. pairs targeted bug-fix tests against full-suite behavior checks, detects unexpected side effects (like double-charging a credit), and prepares a clean rollback plan. verify a bug fix, triage a suspicious green ci run, compare refactor side effects and prepare a dry-run rollback from pinned test receipts and snapshots. use for hidden suite regressions, flaky retries, concurrent edits or a behavior-preserving change. maintainers, engineering leads and agencies reviewing human or agent-generated patches before handoff. software &#38; ai engineering software engineering &#38; ai operations suite root_cause.md refactoring_plan.md observable_diff.csv manifest_audit.csv regression_verdict.json rollback_plan.md rollback_paths.csv rerun_brief.md refactor-effects repair-manifest repair-oracle repair-reruns repair-rollback">
                       <div>
@@ -2095,13 +2224,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B16" aria-label="See what is inside Verified Bug Repair, Refactoring Safety &#38; Regression Gate">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B16-verified-bug-repair-refactoring-gate-FREE-SAMPLE.zip" download aria-label="Try free sample for Verified Bug Repair, Refactoring Safety &#38; Regression Gate (19.2 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B16" aria-label="See what is inside Verified Bug Repair, Refactoring Safety &#38; Regression Gate">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B16-verified-bug-repair-refactoring-gate-FREE-SAMPLE.zip" download aria-label="Try free sample for Verified Bug Repair, Refactoring Safety &#38; Regression Gate (19.2 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="calibrated-pr-review-spec-auditor" class="sku-card " data-sku-card data-sku-id="B17" data-sku-stage="engineering" data-sku-kind="bundle" data-sku-search="b17 code review, reviewer calibration &#38; spec compliance auditor bring structure to ai and human pull-request reviews. tracks which diff chunks actually got reviewed (versus skipped on timeout), checks every spec requirement against the code change, and reconciles disagreements across multiple reviewers. calibrate pull request reviewers with precision and recall, trace renamed findings and force-pushed revisions, check spec kit and openspec obligations against tasks, and prepare local access review and vendor data-flow evidence. engineering leads, maintainers, developer tooling teams and internal control owners with authorized review exports and adjudicated examples. software &#38; ai engineering software engineering &#38; ai operations suite review_brief.md review_gate.json review_receipts.csv chunk_coverage.csv provider_reports.csv label_register.csv review_metrics.csv adjudication.csv thresholds.csv threads.csv panel_cost.csv obligation_delta.csv spec_controls.csv task_trace.csv scenario_trace.csv evidence_review.md access_counts.csv access_accounts.csv access_grants.csv vendor_flows.csv vendor_counts.csv vendor_topics.csv vendor_proofs.csv vendor_conditions.csv vendor_partners.csv access-path-evidence pr-panel-budget pr-panel-calibration pr-receipt-currency spec-obligation-trace supplier-flow-evidence">
                       <div>
@@ -2135,13 +2267,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B17" aria-label="See what is inside Code Review, Reviewer Calibration &#38; Spec Compliance Auditor">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B17-calibrated-pr-review-spec-auditor-FREE-SAMPLE.zip" download aria-label="Try free sample for Code Review, Reviewer Calibration &#38; Spec Compliance Auditor (27.1 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B17" aria-label="See what is inside Code Review, Reviewer Calibration &#38; Spec Compliance Auditor">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B17-calibrated-pr-review-spec-auditor-FREE-SAMPLE.zip" download aria-label="Try free sample for Code Review, Reviewer Calibration &#38; Spec Compliance Auditor (27.1 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="local-rag-extraction-eval-lab" class="sku-card " data-sku-card data-sku-id="B18" data-sku-stage="engineering" data-sku-kind="bundle" data-sku-search="b18 document search, data extraction &#38; ai evaluation lab evaluate rag document search, structured data extraction, and prompt changes with real numbers before shipping. compares old vs. new prompts side by side, catches newly hallucinated facts, finds stale index chunks, and controls for judge position bias. compare paired document-search runs and abstentions, trace lost clauses through overlapping windows, audit stale and withdrawn index rows, score extraction occurrences, and evaluate blind human or model preferences across swapped positions and stimulus families. retrieval engineers, evaluation leads, document automation teams and agencies reviewing recorded local outputs. software &#38; ai engineering software engineering &#38; ai operations suite gate.json regression_report.md paired_cases.csv chunk_diagnostics.csv window_trace.csv position_trials.csv index_audit.csv extraction_scorecard.json extraction_issues.csv judge_report.json judge_pairs.csv blind-family-panel clause-window-trace extraction-occurrence-score passage-revision-audit retrieval-release-check">
                       <div>
@@ -2175,13 +2310,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B18" aria-label="See what is inside Document Search, Data Extraction &#38; AI Evaluation Lab">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B18-local-rag-extraction-eval-lab-FREE-SAMPLE.zip" download aria-label="Try free sample for Document Search, Data Extraction &#38; AI Evaluation Lab (24.6 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B18" aria-label="See what is inside Document Search, Data Extraction &#38; AI Evaluation Lab">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B18-local-rag-extraction-eval-lab-FREE-SAMPLE.zip" download aria-label="Try free sample for Document Search, Data Extraction &#38; AI Evaluation Lab (24.6 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="sre-database-cutover-incident-pack" class="sku-card " data-sku-card data-sku-id="B19" data-sku-stage="engineering" data-sku-kind="bundle" data-sku-search="b19 database cutover, reliability &#38; incident recovery runbook pack run database migrations, replica cutovers, and incident handoffs without guesswork. verifies backup restores actually work, checks replica lag so reads never jump backward in time, forecasts disk runway, and produces a clear shift-change brief. prepare a production change rehearsal when teams need timed restore proof, online backfill checkpoints, replica safety, pool and disk limits, dns and identity overlap, replay accounting, error-budget review or an incident handoff. site reliability engineers, database and platform owners, production support teams and technical incident leads software &#38; ai engineering software engineering &#38; ai operations suite readiness.json scope.csv findings.csv restore_proof.csv restore_steps.csv backfill_checkpoints.csv cutover.csv pool_load.csv read_safety.csv disk_hours.csv disk_runway.csv cache_pressure.csv service_windows.csv milestones.csv webhook_ledger.csv cron_ledger.csv budget_windows.csv budget_summary.csv uptime.csv rollout.csv tabletop_48.md shift_handoff.md burn-and-rollout-review database-pressure-review dependency-window-review effect-replay-accounting incident-shift-rehearsal restore-backfill-review">
                       <div>
@@ -2215,13 +2353,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B19" aria-label="See what is inside Database Cutover, Reliability &#38; Incident Recovery Runbook Pack">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B19-sre-database-cutover-incident-pack-FREE-SAMPLE.zip" download aria-label="Try free sample for Database Cutover, Reliability &#38; Incident Recovery Runbook Pack (12.2 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B19" aria-label="See what is inside Database Cutover, Reliability &#38; Incident Recovery Runbook Pack">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B19-sre-database-cutover-incident-pack-FREE-SAMPLE.zip" download aria-label="Try free sample for Database Cutover, Reliability &#38; Incident Recovery Runbook Pack (12.2 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="multi-agent-memory-orchestration-kit" class="sku-card " data-sku-card data-sku-id="B20" data-sku-stage="engineering" data-sku-kind="bundle" data-sku-search="b20 multi-agent orchestration, session memory &#38; algorithm kit coordinate parallel coding agents across multi-day engineering projects without losing state or overwriting each other's files. tracks workspace drift on resume, assigns non-overlapping file waves, and includes an offline computer-science algorithm guide. reconcile a stale agent handoff with current disk and git evidence, propose disjoint worker waves, replay stateful booking calls and compare architecture and shortest-path alternatives offline. engineering leads, agent workflow designers, platform teams and contract reviewers software &#38; ai engineering software engineering &#38; ai operations suite handoff.md handoff.json drift.csv worker_plan.md wave_plan.json worker_waves.csv conflicts.csv coverage.csv replay_report.md replay_summary.json replay_results.csv replay_groups.csv decision_memo.md architecture_decisions.csv method_tradeoffs.csv algorithm_checks.csv heuristic_audit.csv checkpoint-evidence-handoff disjoint-worker-wave-planner engineering-design-comparison stateful-booking-effect-replay weighted-path-reference-check">
                       <div>
@@ -2255,13 +2396,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B20" aria-label="See what is inside Multi-Agent Orchestration, Session Memory &#38; Algorithm Kit">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B20-multi-agent-memory-orchestration-kit-FREE-SAMPLE.zip" download aria-label="Try free sample for Multi-Agent Orchestration, Session Memory &#38; Algorithm Kit (25.9 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B20" aria-label="See what is inside Multi-Agent Orchestration, Session Memory &#38; Algorithm Kit">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B20-multi-agent-memory-orchestration-kit-FREE-SAMPLE.zip" download aria-label="Try free sample for Multi-Agent Orchestration, Session Memory &#38; Algorithm Kit (25.9 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article>
               </div>
@@ -2312,13 +2456,16 @@
                         
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C05" aria-label="See what is inside Video Storytelling &#38; Motion Direction Suite">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/C05-video-storytelling-motion-direction-studio-FREE-SAMPLE.zip" download aria-label="Try free sample for Video Storytelling &#38; Motion Direction Suite (11.5 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-C05" aria-label="See what is inside Video Storytelling &#38; Motion Direction Suite">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/C05-video-storytelling-motion-direction-studio-FREE-SAMPLE.zip" download aria-label="Try free sample for Video Storytelling &#38; Motion Direction Suite (11.5 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="reproducible-data-regulatory-auditor" class="sku-card " data-sku-card data-sku-id="B21" data-sku-stage="evidence-creative" data-sku-kind="bundle" data-sku-search="b21 reproducible data journalism, benchmarking &#38; claim auditor fact-check data journalism stories, market benchmarks, and regulatory filings so every published number can be defended. pairs every headline claim with reproducible sql queries, catches mismatched survey denominators, and logs reporting-date exceptions. reproduce a data story in sql and python, verify ordered keys and local source digests, pool acs denominators and margins of error, reconcile qcew jobs, check manuscript claims against contradictory passages and audit fda or grant timelines. data journalists, research editors, public-interest analysts and consulting teams reviewing local extracts, market tables and historical notices. research, video &#38; instruction video storytelling &#38; motion direction suite analytical_brief.md integrity.csv survey_audit.csv survey.sql claim_matrix.csv evidence.csv timeline.csv timeline_report.md benchmarks.sql benchmark_results.csv benchmark_integrity.csv historical-notice-calendar manuscript-passage-audit market-benchmark-replay pooled-survey-check research-snapshot-controls">
                       <div>
@@ -2352,13 +2499,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B21" aria-label="See what is inside Reproducible Data Journalism, Benchmarking &#38; Claim Auditor">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B21-reproducible-data-regulatory-auditor-FREE-SAMPLE.zip" download aria-label="Try free sample for Reproducible Data Journalism, Benchmarking &#38; Claim Auditor (14.4 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B21" aria-label="See what is inside Reproducible Data Journalism, Benchmarking &#38; Claim Auditor">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B21-reproducible-data-regulatory-auditor-FREE-SAMPLE.zip" download aria-label="Try free sample for Reproducible Data Journalism, Benchmarking &#38; Claim Auditor (14.4 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="short-form-storytelling-media-qa-studio" class="sku-card " data-sku-card data-sku-id="B22" data-sku-stage="evidence-creative" data-sku-kind="bundle" data-sku-search="b22 short-form video storytelling, edit revision &#38; media quality studio tighten short-form videos, reels, and technical explainers without cutting out pauses or words that change the speaker's meaning. breaks scripts into timed shot grids, checks `.srt`/`.vtt` captions frame by frame, and flags clipped audio or duplicate frames. expand a short reel into a four-beat portrait script and storyboard, protect interview qualifiers, conform frame-accurate srt and webvtt captions, compare stimulus scripts and meter local picture and audio before editorial review. short-form producers, freelance editors, documentary assistants, social video teams and agencies preparing a local reel review for an approving editor. research, video &#38; instruction video storytelling &#38; motion direction suite script.md pacing.csv storyboard.md shot_grid.csv selects.csv meaning_chains.csv caption_qc.csv submitted_cues.csv captions.srt captions.vtt media_profile.json batch_screen.csv batch_pairs.csv qa_checks.csv certificate.json reel-batch-review reel-interview-conform reel-meter-evidence reel-portrait-storyboard reel-retention-rewrite">
                       <div>
@@ -2392,13 +2542,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B22" aria-label="See what is inside Short-Form Video Storytelling, Edit Revision &#38; Media Quality Studio">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B22-short-form-storytelling-media-qa-studio-FREE-SAMPLE.zip" download aria-label="Try free sample for Short-Form Video Storytelling, Edit Revision &#38; Media Quality Studio (21.5 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B22" aria-label="See what is inside Short-Form Video Storytelling, Edit Revision &#38; Media Quality Studio">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B22-short-form-storytelling-media-qa-studio-FREE-SAMPLE.zip" download aria-label="Try free sample for Short-Form Video Storytelling, Edit Revision &#38; Media Quality Studio (21.5 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="anime-biomechanics-motion-director" class="sku-card " data-sku-card data-sku-id="B23" data-sku-stage="evidence-creative" data-sku-kind="bundle" data-sku-search="b23 biomechanics, pose readability &#38; animation direction pack plan readable character poses, weight shifts, and frame-by-frame exposure sheets for 2d/3d animation. checks center-of-mass balance, foot-contact locks, and camera motion so directors give artists exact frame notes instead of vague redraw requests. build an engine-neutral movement brief and anime exposure sheet, audit locked contacts and dramatic holds, isolate camera pan and foreshortening, and direct a single corrective pass for a pose, scarf, hair or timing problem. animation directors, layout artists, story teams and technical artists coordinating original character work. research, video &#38; instruction video storytelling &#38; motion direction suite movement_specs.json exposure_sheet.csv deadlines.csv timing_book.xlsx secondary_drivers.csv view_checks.csv claims.csv revision_checks.csv correction_report.md practice_briefs.csv inkstride-change-review inkstride-exposure inkstride-layer-map inkstride-shot-handoff inkstride-view-controls">
                       <div>
@@ -2432,13 +2585,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B23" aria-label="See what is inside Biomechanics, Pose Readability &#38; Animation Direction Pack">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B23-anime-biomechanics-motion-director-FREE-SAMPLE.zip" download aria-label="Try free sample for Biomechanics, Pose Readability &#38; Animation Direction Pack (64.9 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B23" aria-label="See what is inside Biomechanics, Pose Readability &#38; Animation Direction Pack">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B23-anime-biomechanics-motion-director-FREE-SAMPLE.zip" download aria-label="Try free sample for Biomechanics, Pose Readability &#38; Animation Direction Pack (64.9 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article><article id="adaptive-motion-tutor-critique-academy" class="sku-card " data-sku-card data-sku-id="B24" data-sku-stage="evidence-creative" data-sku-kind="bundle" data-sku-search="b24 adaptive motion tutor, critique &#38; skill assessment system deliver one-on-one skill coaching and movement/visual critiques without leaking future test answers to the ai or student. serves one focused exercise at a time, checks whether the student observed real details rather than guessing, and tracks progress. run an adaptive single-task motion lesson, inspect one response, route a misconception, audit modality-gated competency evidence and resume a verified academy state across teachers. motion instructors, animation leads and evaluation coordinators who need reproducible practice, artifact-aware critique and a private assessment process. research, video &#38; instruction video storytelling &#38; motion direction suite learner.json turn.json current/task.md critique.md profile.csv route.csv practice.csv intervention.csv inkstride-corrective-practice inkstride-current-task inkstride-portfolio-review inkstride-production-brief inkstride-state-handoff">
                       <div>
@@ -2472,13 +2628,16 @@
                           </p>
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B24" aria-label="See what is inside Adaptive Motion Tutor, Critique &#38; Skill Assessment System">
-                          See What&rsquo;s Inside
-                        </button>
-                        <a class="sku-sample-link" href="/samples/B24-adaptive-motion-tutor-critique-academy-FREE-SAMPLE.zip" download aria-label="Try free sample for Adaptive Motion Tutor, Critique &#38; Skill Assessment System (9.7 KB)">
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        
+                        <div class="sku-card-actions">
+                          <button type="button" class="sku-spec-btn" data-open-dialog="dialog-B24" aria-label="See what is inside Adaptive Motion Tutor, Critique &#38; Skill Assessment System">
+                            See What&rsquo;s Inside
+                          </button>
+                          <a class="sku-sample-link" href="/samples/B24-adaptive-motion-tutor-critique-academy-FREE-SAMPLE.zip" download aria-label="Try free sample for Adaptive Motion Tutor, Critique &#38; Skill Assessment System (9.7 KB)">
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article>
               </div>
@@ -2613,12 +2772,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($199 Internal / $
-                    399 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Commerce%20%26%20Wholesale%20Operations%20Suite%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($199 Internal / $
+                      399 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Commerce%20%26%20Wholesale%20Operations%20Suite%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -2751,12 +2910,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($179 Internal / $
-                    349 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Finance%2C%20Bookkeeping%20%26%20Cloud%20Cost%20Suite%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($179 Internal / $
+                      349 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Finance%2C%20Bookkeeping%20%26%20Cloud%20Cost%20Suite%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -2893,12 +3052,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($199 Internal / $
-                    399 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Client%20Proposal%2C%20Consulting%20%26%20Growth%20Suite%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($199 Internal / $
+                      399 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Client%20Proposal%2C%20Consulting%20%26%20Growth%20Suite%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -3037,12 +3196,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($199 Internal / $
-                    399 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Software%20Engineering%20%26%20AI%20Operations%20Suite%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($199 Internal / $
+                      399 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Software%20Engineering%20%26%20AI%20Operations%20Suite%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -3175,12 +3334,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($169 Internal / $
-                    329 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Video%20Storytelling%20%26%20Motion%20Direction%20Suite%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($169 Internal / $
+                      329 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Video%20Storytelling%20%26%20Motion%20Direction%20Suite%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -3302,12 +3461,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($59 Internal / $
-                    149 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Wholesale%20Catalog%20Conversion%20%26%20Store%20Import%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($59 Internal / $
+                      149 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Wholesale%20Catalog%20Conversion%20%26%20Store%20Import%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -3437,12 +3596,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($59 Internal / $
-                    149 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Order%2C%20Packing%20List%20%26%20Three-Way%20Invoice%20Match%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($59 Internal / $
+                      149 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Order%2C%20Packing%20List%20%26%20Three-Way%20Invoice%20Match%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -3578,12 +3737,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($59 Internal / $
-                    149 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Multi-Location%20Inventory%2C%20Replenishment%20%26%20Margin%20Planner%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($59 Internal / $
+                      149 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Multi-Location%20Inventory%2C%20Replenishment%20%26%20Margin%20Planner%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -3729,12 +3888,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($79 Internal / $
-                    199 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Warehouse%20Fulfillment%2C%20Slotting%20%26%20Carrier%20Logistics%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($79 Internal / $
+                      199 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Warehouse%20Fulfillment%2C%20Slotting%20%26%20Carrier%20Logistics%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -3872,12 +4031,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($59 Internal / $
-                    149 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=E-Commerce%20%26%20Marketplace%20Payout%20Reconciliation%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($59 Internal / $
+                      149 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=E-Commerce%20%26%20Marketplace%20Payout%20Reconciliation%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -4019,12 +4178,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($59 Internal / $
-                    149 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Accounts%20Payable%2C%20Vendor%20Statement%20%26%20Month-End%20Close%20Desk%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($59 Internal / $
+                      149 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Accounts%20Payable%2C%20Vendor%20Statement%20%26%20Month-End%20Close%20Desk%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -4164,12 +4323,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($79 Internal / $
-                    199 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Cloud%20%26%20AI%20Cost%20Attribution%20Analyst%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($79 Internal / $
+                      199 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Cloud%20%26%20AI%20Cost%20Attribution%20Analyst%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -4301,12 +4460,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($69 Internal / $
-                    169 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Subscription%20Revenue%2C%20Cash%20Runway%20%26%20Stress-Testing%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($69 Internal / $
+                      169 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Subscription%20Revenue%2C%20Cash%20Runway%20%26%20Stress-Testing%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -4464,12 +4623,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($39 Internal / $
-                    99 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Launch%20Email%2C%20Claim%20Verification%20%26%20Deliverability%20Gate%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($39 Internal / $
+                      99 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Launch%20Email%2C%20Claim%20Verification%20%26%20Deliverability%20Gate%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -4609,12 +4768,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($49 Internal / $
-                    119 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Website%20Migration%2C%20Redirect%20%26%20Search%20Visibility%20Auditor%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($49 Internal / $
+                      119 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Website%20Migration%2C%20Redirect%20%26%20Search%20Visibility%20Auditor%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -4754,12 +4913,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($79 Internal / $
-                    199 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Proposal%20Operations%2C%20Bid%20Amendment%20%26%20Scope%20Compliance%20Desk%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($79 Internal / $
+                      199 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Proposal%20Operations%2C%20Bid%20Amendment%20%26%20Scope%20Compliance%20Desk%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -4905,12 +5064,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($49 Internal / $
-                    119 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Client%20Workbooks%2C%20Workshop%20Kits%20%26%20Consulting%20Deliverables%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($49 Internal / $
+                      119 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Client%20Workbooks%2C%20Workshop%20Kits%20%26%20Consulting%20Deliverables%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -5058,12 +5217,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($49 Internal / $
-                    119 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Customer%20Support%20Escalation%2C%20Policy%20%26%20Quality%20Coaching%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($49 Internal / $
+                      119 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Customer%20Support%20Escalation%2C%20Policy%20%26%20Quality%20Coaching%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -5213,12 +5372,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($79 Internal / $
-                    199 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Construction%20Handover%2C%20Property%20Operations%20%26%20Trade%20Closeout%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($79 Internal / $
+                      199 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Construction%20Handover%2C%20Property%20Operations%20%26%20Trade%20Closeout%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -5360,12 +5519,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($49 Internal / $
-                    119 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Framework%2C%20Interface%20%26%20Multi-Repository%20Migration%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($49 Internal / $
+                      119 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Framework%2C%20Interface%20%26%20Multi-Repository%20Migration%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -5495,12 +5654,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($49 Internal / $
-                    119 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Verified%20Bug%20Repair%2C%20Refactoring%20Safety%20%26%20Regression%20Gate%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($49 Internal / $
+                      119 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Verified%20Bug%20Repair%2C%20Refactoring%20Safety%20%26%20Regression%20Gate%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -5666,12 +5825,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($49 Internal / $
-                    119 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Code%20Review%2C%20Reviewer%20Calibration%20%26%20Spec%20Compliance%20Auditor%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($49 Internal / $
+                      119 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Code%20Review%2C%20Reviewer%20Calibration%20%26%20Spec%20Compliance%20Auditor%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -5807,12 +5966,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($69 Internal / $
-                    169 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Document%20Search%2C%20Data%20Extraction%20%26%20AI%20Evaluation%20Lab%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($69 Internal / $
+                      169 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Document%20Search%2C%20Data%20Extraction%20%26%20AI%20Evaluation%20Lab%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -5972,12 +6131,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($59 Internal / $
-                    149 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Database%20Cutover%2C%20Reliability%20%26%20Incident%20Recovery%20Runbook%20Pack%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($59 Internal / $
+                      149 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Database%20Cutover%2C%20Reliability%20%26%20Incident%20Recovery%20Runbook%20Pack%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -6127,12 +6286,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($39 Internal / $
-                    99 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Multi-Agent%20Orchestration%2C%20Session%20Memory%20%26%20Algorithm%20Kit%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($39 Internal / $
+                      99 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Multi-Agent%20Orchestration%2C%20Session%20Memory%20%26%20Algorithm%20Kit%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -6268,12 +6427,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($59 Internal / $
-                    149 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Reproducible%20Data%20Journalism%2C%20Benchmarking%20%26%20Claim%20Auditor%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($59 Internal / $
+                      149 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Reproducible%20Data%20Journalism%2C%20Benchmarking%20%26%20Claim%20Auditor%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -6419,12 +6578,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($49 Internal / $
-                    119 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Short-Form%20Video%20Storytelling%2C%20Edit%20Revision%20%26%20Media%20Quality%20Studio%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($49 Internal / $
+                      119 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Short-Form%20Video%20Storytelling%2C%20Edit%20Revision%20%26%20Media%20Quality%20Studio%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -6558,12 +6717,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($69 Internal / $
-                    169 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Biomechanics%2C%20Pose%20Readability%20%26%20Animation%20Direction%20Pack%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($69 Internal / $
+                      169 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Biomechanics%2C%20Pose%20Readability%20%26%20Animation%20Direction%20Pack%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -6695,12 +6854,12 @@
 
                 <div class="spec-dialog-footer">
                   <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry ($79 Internal / $
-                    199 Agency): 
-                    <a href="mailto:toadxaston@gmail.com?subject=Adaptive%20Motion%20Tutor%2C%20Critique%20%26%20Skill%20Assessment%20System%20License%20Inquiry">
-                      toadxaston@gmail.com
-                    </a>
-                  </span>
+                      Order or license inquiry ($79 Internal / $
+                      199 Agency): 
+                      <a href="mailto:toadxaston@gmail.com?subject=Adaptive%20Motion%20Tutor%2C%20Critique%20%26%20Skill%20Assessment%20System%20License%20Inquiry">
+                        toadxaston@gmail.com
+                      </a>
+                    </span>
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -6956,7 +7115,7 @@
     </section>
   </div>
 
-  <script type="module">const y=document.getElementById("bundles-live-announcer"),l=e=>{y&&(y.textContent=e)};function p(e,t){const a=e.dataset.expected==="HOLD"?"HOLD":"ACCEPTED",o=e.dataset.recordId??"item";e.dataset.revealed="true";for(const c of e.querySelectorAll("[data-predict-btn]")){const s=t!==null&&c.dataset.predictBtn===t;c.setAttribute("aria-pressed",s?"true":"false")}const r=e.querySelector("[data-verdict-box]"),n=e.querySelector("[data-call-feedback]");r&&(r.hidden=!1),n&&(t===null?n.textContent="Answer shown":t===a?n.textContent="Good catch: your call matched":n.textContent=t==="HOLD"?"You chose Hold for Review":"You chose Accept"),t!==null&&l(`${o}: your choice ${t===a?"matches":"differs from"} the checked result.`)}for(const e of document.querySelectorAll("[data-exercise-id]"))e.addEventListener("click",t=>{const a=t.target instanceof Element?t.target:null;if(!a)return;const o=a.closest("[data-predict-btn]");if(o){const r=o.closest("[data-record-card]"),n=o.dataset.predictBtn==="HOLD"?"HOLD":"ACCEPTED";r&&p(r,n);return}if(a.closest("[data-exercise-reveal]")){for(const r of e.querySelectorAll("[data-record-card]")){const n=r.querySelector('[data-predict-btn][aria-pressed="true"]'),c=n?n.dataset.predictBtn==="HOLD"?"HOLD":"ACCEPTED":null;p(r,c)}l("Showing checked results for all items in this example.");return}if(a.closest("[data-exercise-reset]")){for(const r of e.querySelectorAll("[data-record-card]")){r.dataset.revealed="false";for(const c of r.querySelectorAll("[data-predict-btn]"))c.setAttribute("aria-pressed","false");const n=r.querySelector("[data-verdict-box]");n&&(n.hidden=!0)}l("Reset choices for this example.")}});let u="all",f="all",A="";const b=Array.from(document.querySelectorAll("[data-stage-filter]")),S=Array.from(document.querySelectorAll("[data-kind-filter]")),i=document.querySelector("#bundle-query"),h=document.getElementById("catalog-count"),C=Array.from(document.querySelectorAll("[data-stage-section]")),L=Array.from(document.querySelectorAll("[data-sku-card]"));function d(e){const t=A.trim().toLowerCase();let a=0,o=0;for(const c of L){const s=c.dataset.skuStage??"",g=c.dataset.skuKind??"",E=c.dataset.skuSearch??"",k=u==="all"||s===u,q=f==="all"||g===f,v=t===""||E.includes(t),m=k&&q&&v;c.hidden=!m,m&&(g==="collection"?a+=1:o+=1)}for(const c of C){const s=c.querySelector("[data-sku-card]:not([hidden])")!==null;c.hidden=!s}const r=a+o,n=r===29?"Showing all 29 packages (5 suites and 24 individual bundles).":`Showing ${r} matching package${r===1?"":"s"} (${a} suite${a===1?"":"s"}, ${o} bundle${o===1?"":"s"}).`;h&&(h.textContent=n),e&&l(n)}for(const e of b)e.addEventListener("click",()=>{u=e.dataset.stageFilter??"all";for(const t of b)t.setAttribute("aria-pressed",t===e?"true":"false");d(!0)});for(const e of S)e.addEventListener("click",()=>{f=e.dataset.kindFilter??"all";for(const t of S)t.setAttribute("aria-pressed",t===e?"true":"false");d(!0)});if(i){let e;i.addEventListener("input",()=>{A=i.value,d(!1),window.clearTimeout(e),e=window.setTimeout(()=>d(!0),350)})}document.addEventListener("click",e=>{const a=(e.target instanceof Element?e.target:null)?.closest("[data-open-dialog]");if(!a)return;const o=a.dataset.openDialog;if(!o)return;const r=document.getElementById(o);r instanceof HTMLDialogElement&&!r.open&&r.showModal()});for(const e of document.querySelectorAll("dialog.spec-dialog"))e.addEventListener("close",()=>{e.returnValue=""});if(!("closedBy"in HTMLDialogElement.prototype)){const e=(t,a)=>{const o=a.getBoundingClientRect();return t.clientX<o.left||t.clientX>o.right||t.clientY<o.top||t.clientY>o.bottom};for(const t of document.querySelectorAll('dialog[closedby="any"]')){let a=!1;t.addEventListener("pointerdown",o=>{a=!e(o,t)}),t.addEventListener("click",o=>{const r=o.target===t&&!a&&e(o,t);a=!1,r&&t.close()})}}</script>
+  <script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.Bcg5EePv.js"></script>
 
     </main>
     <footer class="site-footer">

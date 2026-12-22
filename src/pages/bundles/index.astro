@@ -12,9 +12,14 @@ import {
   formatBytesKiB,
 } from "../../lib/bundles-data.ts";
 import { SITE_META } from "../../lib/site.ts";
+import {
+  POST_PURCHASE_QUICKSTART_STEPS,
+  resolveSkuStripeCheckout,
+} from "../../lib/stripe-checkout.ts";
 import "../../styles/bundles.css";
 
 const skusById = new Map(PUBLIC_BUNDLE_SKUS.map((sku) => [sku.id, sku]));
+const skuTitlesJson = Object.fromEntries(PUBLIC_BUNDLE_SKUS.map((sku) => [sku.id, sku.title]));
 
 function fullSuiteName(suiteId: string): string {
   return skusById.get(suiteId)?.title ?? suiteId;
@@ -52,6 +57,38 @@ const catalogJsonLd = {
       aria-live="polite"
       aria-atomic="true"
     ></p>
+
+    <aside
+      id="stripe-checkout-banner"
+      class="checkout-return-banner"
+      role="status"
+      aria-live="polite"
+      hidden
+      data-sku-titles={JSON.stringify(skuTitlesJson)}
+    >
+      <div class="checkout-return-head">
+        <strong id="checkout-return-heading">Thank you for your purchase</strong>
+        <button
+          type="button"
+          class="util-btn"
+          id="checkout-return-dismiss"
+          aria-label="Dismiss purchase confirmation notice"
+        >
+          Dismiss
+        </button>
+      </div>
+      <p id="checkout-return-summary" class="checkout-return-summary"></p>
+      <ol class="checkout-return-steps">
+        {POST_PURCHASE_QUICKSTART_STEPS.map((step) => <li>{step}</li>)}
+      </ol>
+      <p class="checkout-return-help">
+        Need assistance or an invoice adjustment? Email{" "}
+        <a href={`mailto:${SITE_META.email}?subject=Agent%20Knowledge%20Bundles%20Order%20Support`}>
+          {SITE_META.email}
+        </a>{" "}
+        with your Stripe receipt reference (never send private customer data or API keys).
+      </p>
+    </aside>
 
     <!-- ====================================================================
          1. Product Stage
@@ -392,6 +429,7 @@ const catalogJsonLd = {
                 {stageSkus.map((sku) => {
                   const isCollection = sku.kind === "collection";
                   const suiteNames = sku.includedInSuites.map(fullSuiteName);
+                  const stripeCheckout = resolveSkuStripeCheckout(sku.id);
                   const searchBlob = [
                     sku.id,
                     sku.title,
@@ -462,25 +500,63 @@ const catalogJsonLd = {
                         )}
                       </div>
 
-                      <div class="sku-card-actions">
-                        <button
-                          type="button"
-                          class="sku-spec-btn"
-                          data-open-dialog={`dialog-${sku.id}`}
-                          aria-label={`See what is inside ${sku.title}`}
-                        >
-                          See What&rsquo;s Inside
-                        </button>
-                        <a
-                          class="sku-sample-link"
-                          href={sku.freeSample.publicPath}
-                          download
-                          aria-label={`Try free sample for ${sku.title} (${formatBytesKiB(
-                            sku.freeSample.bytes,
-                          )})`}
-                        >
-                          Try Free Sample
-                        </a>
+                      <div class="sku-card-footer">
+                        {stripeCheckout.hasLiveStripe && (
+                          <div class="sku-buy-row">
+                            {stripeCheckout.internalUrl && (
+                              <a
+                                class="sku-buy-btn sku-buy-btn--primary"
+                                href={stripeCheckout.internalUrl}
+                                rel="noopener"
+                                data-track-stripe="card_internal"
+                                data-stripe-sku={sku.id}
+                                data-stripe-title={sku.title}
+                                data-stripe-tier="internal"
+                                data-stripe-price={String(sku.pricesUsd.internal)}
+                              >
+                                Buy Team (${sku.pricesUsd.internal})
+                              </a>
+                            )}
+                            {stripeCheckout.agencyUrl && (
+                              <a
+                                class="sku-buy-btn sku-buy-btn--secondary"
+                                href={stripeCheckout.agencyUrl}
+                                rel="noopener"
+                                data-track-stripe="card_agency"
+                                data-stripe-sku={sku.id}
+                                data-stripe-title={sku.title}
+                                data-stripe-tier="agency"
+                                data-stripe-price={String(sku.pricesUsd.agency)}
+                              >
+                                Buy Agency (${sku.pricesUsd.agency})
+                              </a>
+                            )}
+                          </div>
+                        )}
+                        <div class="sku-card-actions">
+                          <button
+                            type="button"
+                            class={
+                              stripeCheckout.hasLiveStripe
+                                ? "sku-sample-link"
+                                : "sku-spec-btn"
+                            }
+                            data-open-dialog={`dialog-${sku.id}`}
+                            aria-label={`See what is inside ${sku.title}`}
+                          >
+                            See What&rsquo;s Inside
+                          </button>
+                          <a
+                            class="sku-sample-link"
+                            href={sku.freeSample.publicPath}
+                            download
+                            aria-label={`Try free sample for ${sku.title} (${formatBytesKiB(
+                              sku.freeSample.bytes,
+                            )})`}
+                          >
+                            Try Free Sample
+                          </a>
+                        </div>
                       </div>
                     </article>
                   );
@@ -496,6 +572,7 @@ const catalogJsonLd = {
         PUBLIC_BUNDLE_SKUS.map((sku) => {
           const isCollection = sku.kind === "collection";
           const suiteNames = sku.includedInSuites.map((sid) => skusById.get(sid)?.title ?? sid);
+          const modalCheckout = resolveSkuStripeCheckout(sku.id);
           return (
             <dialog
               id={`dialog-${sku.id}`}
@@ -646,17 +723,50 @@ const catalogJsonLd = {
                 </div>
 
                 <div class="spec-dialog-footer">
-                  <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                    Order or license inquiry (${sku.pricesUsd.internal} Internal / $
-                    {sku.pricesUsd.agency} Agency):{" "}
-                    <a
-                      href={`mailto:${SITE_META.email}?subject=${encodeURIComponent(
-                        `${sku.title} License Inquiry`,
-                      )}`}
-                    >
-                      {SITE_META.email}
-                    </a>
-                  </span>
+                  {modalCheckout.hasLiveStripe ? (
+                    <div class="spec-dialog-buy-wrap">
+                      {modalCheckout.internalUrl && (
+                        <a
+                          class="bnd-btn-primary"
+                          href={modalCheckout.internalUrl}
+                          rel="noopener"
+                          data-track-stripe="modal_internal"
+                          data-stripe-sku={sku.id}
+                          data-stripe-title={sku.title}
+                          data-stripe-tier="internal"
+                          data-stripe-price={String(sku.pricesUsd.internal)}
+                        >
+                          Buy Team License (${sku.pricesUsd.internal})
+                        </a>
+                      )}
+                      {modalCheckout.agencyUrl && (
+                        <a
+                          class="bnd-btn-secondary"
+                          href={modalCheckout.agencyUrl}
+                          rel="noopener"
+                          data-track-stripe="modal_agency"
+                          data-stripe-sku={sku.id}
+                          data-stripe-title={sku.title}
+                          data-stripe-tier="agency"
+                          data-stripe-price={String(sku.pricesUsd.agency)}
+                        >
+                          Buy Agency License (${sku.pricesUsd.agency})
+                        </a>
+                      )}
+                    </div>
+                  ) : (
+                    <span style="font-size: 0.82rem; color: var(--bnd-muted);">
+                      Order or license inquiry (${sku.pricesUsd.internal} Internal / $
+                      {sku.pricesUsd.agency} Agency):{" "}
+                      <a
+                        href={`mailto:${SITE_META.email}?subject=${encodeURIComponent(
+                          `${sku.title} License Inquiry`,
+                        )}`}
+                      >
+                        {SITE_META.email}
+                      </a>
+                    </span>
+                  )}
                   <form method="dialog">
                     <button type="submit" value="close" class="dialog-close-btn">
                       Close
@@ -851,6 +961,59 @@ const catalogJsonLd = {
     const announce = (msg: string) => {
       if (announcer) announcer.textContent = msg;
     };
+
+    // 0. Post-Checkout Return Confirmation Banner (?checkout=success&sku=ID&tier=internal|agency)
+    const checkoutBanner = document.getElementById("stripe-checkout-banner");
+    if (checkoutBanner) {
+      const searchParams = new URLSearchParams(window.location.search);
+      if (searchParams.get("checkout") === "success") {
+        const rawSku = (searchParams.get("sku") ?? "").trim().toUpperCase();
+        const rawTier = (searchParams.get("tier") ?? "").trim().toLowerCase();
+        const rawSession = (searchParams.get("session_id") ?? "").trim();
+        let skuTitles: Record<string, string> = {};
+        try {
+          skuTitles = JSON.parse(checkoutBanner.dataset.skuTitles ?? "{}");
+        } catch {
+          skuTitles = {};
+        }
+
+        const matchedTitle = /^[BC]\d{2}$/.test(rawSku) ? skuTitles[rawSku] : undefined;
+        const tierLabel =
+          rawTier === "agency"
+            ? "Client & Agency License"
+            : rawTier === "internal"
+              ? "Team (Internal) License"
+              : "Selected License";
+        const headingEl = document.getElementById("checkout-return-heading");
+        const summaryEl = document.getElementById("checkout-return-summary");
+
+        if (headingEl) {
+          headingEl.textContent = matchedTitle
+            ? `Order confirmed: ${matchedTitle}`
+            : "Thank you for your Agent Knowledge Bundles order";
+        }
+        if (summaryEl) {
+          const refNote =
+            /^cs_(?:live|test)_[A-Za-z0-9_]{8,120}$/.test(rawSession)
+              ? ` Stripe reference ending in ...${rawSession.slice(-8)}.`
+              : "";
+          summaryEl.textContent = `Stripe recorded your ${tierLabel} (Edition 1.0.0) and sent your tax receipt to your checkout email.${refNote}`;
+        }
+
+        checkoutBanner.hidden = false;
+
+        const dismissBtn = document.getElementById("checkout-return-dismiss");
+        dismissBtn?.addEventListener("click", () => {
+          checkoutBanner.hidden = true;
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete("checkout");
+          cleanUrl.searchParams.delete("sku");
+          cleanUrl.searchParams.delete("tier");
+          cleanUrl.searchParams.delete("session_id");
+          window.history.replaceState({}, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+        });
+      }
+    }
 
     // 1. Interactive "Predict-the-Held-Record" Exercises
     function revealRecordCard(card: HTMLElement, chosen: "HOLD" | "ACCEPTED" | null) {

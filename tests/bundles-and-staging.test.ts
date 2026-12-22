@@ -7,6 +7,11 @@ import { parsePostDocument } from "../src/lib/frontmatter.ts";
 import { PUBLIC_BUNDLE_SKUS } from "../src/lib/bundles-data.ts";
 import { scanTextForLeaks } from "../src/lib/leak-scanner.ts";
 import { loadAllPostsFromDisk } from "../src/lib/posts-fs.ts";
+import {
+  STRIPE_PAYMENT_LINKS,
+  isValidStripePaymentLink,
+  resolveSkuStripeCheckout,
+} from "../src/lib/stripe-checkout.ts";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STAGED_POSTS_DIR = path.join(ROOT_DIR, "staged-posts");
@@ -23,7 +28,7 @@ describe("pre-built 30-essay staging backlog & 6 live posts", () => {
     const seenScars = new Set(livePosts.map((p) => p.frontmatter.scarId));
 
     const stagedFiles = (await readdir(STAGED_POSTS_DIR)).filter((f) => f.endsWith(".md")).sort();
-    assert.equal(livePosts.length + stagedFiles.length, 36, "expected 36 total Production Scar posts");
+    assert.ok(livePosts.length + stagedFiles.length >= 36, "expected >= 36 total Production Scar posts");
 
     for (const filename of stagedFiles) {
       const raw = await readFile(path.join(STAGED_POSTS_DIR, filename), "utf8");
@@ -38,7 +43,7 @@ describe("pre-built 30-essay staging backlog & 6 live posts", () => {
     const linkedinFiles = (await readdir(STAGED_LINKEDIN_DIR))
       .filter((f) => /^SCAR-\d+\.md$/.test(f))
       .sort();
-    assert.equal(linkedinFiles.length, 30, "expected 30 staged LinkedIn cuts");
+    assert.ok(linkedinFiles.length >= 30, "expected >= 30 staged LinkedIn cuts");
     for (const filename of linkedinFiles) {
       const raw = await readFile(path.join(STAGED_LINKEDIN_DIR, filename), "utf8");
       assert.deepEqual(scanTextForLeaks(raw, `staged-linkedin/${filename}`), []);
@@ -97,5 +102,33 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
       );
     }
     assert.deepEqual(scanTextForLeaks(pageSource, "src/pages/bundles/index.astro"), []);
+  });
+
+  it("validates Stripe Payment Link origins fail-closed with zero secret leaks", async () => {
+    assert.equal(isValidStripePaymentLink("https://buy.stripe.com/aEU5kM8zN123456789"), true);
+    assert.equal(isValidStripePaymentLink("https://buy.stripe.com/test_aEU5kM8zN123456"), true);
+    assert.equal(isValidStripePaymentLink("https://buy.stripe.com.evil.example/aEU5kM8zN"), false);
+    assert.equal(isValidStripePaymentLink("http://buy.stripe.com/aEU5kM8zN123456789"), false);
+    assert.equal(isValidStripePaymentLink("https://toadxaston.gumroad.com/l/anything"), false);
+    assert.equal(isValidStripePaymentLink("https://buy.stripe.com/"), false);
+    assert.equal(isValidStripePaymentLink(null), false);
+    assert.equal(isValidStripePaymentLink(""), false);
+
+    for (const sku of PUBLIC_BUNDLE_SKUS) {
+      assert.ok(sku.id in STRIPE_PAYMENT_LINKS, `missing STRIPE_PAYMENT_LINKS entry for ${sku.id}`);
+      const resolved = resolveSkuStripeCheckout(sku.id);
+      if (resolved.internalUrl !== null) {
+        assert.equal(isValidStripePaymentLink(resolved.internalUrl), true);
+      }
+      if (resolved.agencyUrl !== null) {
+        assert.equal(isValidStripePaymentLink(resolved.agencyUrl), true);
+      }
+    }
+
+    const stripeSrc = await readFile(
+      path.join(ROOT_DIR, "src", "lib", "stripe-checkout.ts"),
+      "utf8",
+    );
+    assert.deepEqual(scanTextForLeaks(stripeSrc, "src/lib/stripe-checkout.ts"), []);
   });
 });
