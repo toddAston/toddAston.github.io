@@ -48,7 +48,7 @@ export interface AnalyticsConfig {
 export const DEFAULT_ANALYTICS_IDS = {
   openaiAdsPixelId: "Qkxjp5egvrNzdumQAau7gE",
   clarityProjectId: "zx96tshgqy",
-  posthogProjectKey: "",
+  posthogProjectKey: "phc_xAZempLV5V4eHfdd5bbBggnCwhS4VUzhPUtcMFWobiVm",
   posthogHost: "https://us.i.posthog.com",
 } as const satisfies AnalyticsConfig;
 

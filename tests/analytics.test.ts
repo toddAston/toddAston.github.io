@@ -19,7 +19,7 @@ describe("analytics configuration resolver", () => {
     assert.equal(cfg.openaiAdsPixelId, DEFAULT_ANALYTICS_IDS.openaiAdsPixelId);
     assert.equal(cfg.openaiAdsPixelId, "Qkxjp5egvrNzdumQAau7gE");
     assert.equal(cfg.clarityProjectId, "zx96tshgqy");
-    assert.equal(cfg.posthogProjectKey, "");
+    assert.equal(cfg.posthogProjectKey, "phc_xAZempLV5V4eHfdd5bbBggnCwhS4VUzhPUtcMFWobiVm");
     assert.equal(cfg.posthogHost, "https://us.i.posthog.com");
   });
 
