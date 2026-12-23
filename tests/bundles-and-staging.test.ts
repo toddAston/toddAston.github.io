@@ -107,8 +107,18 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
     assert.deepEqual(scanTextForLeaks(pageSource, "src/pages/bundles/index.astro"), []);
   });
 
-  it("validates Stripe Payment Link origins fail-closed with zero secret leaks", async () => {
+  it("validates Stripe Payment Link origins, 50% LAUNCH50 prefill, and Worker fulfillment fail-closed", async () => {
     assert.equal(isValidStripePaymentLink("https://buy.stripe.com/aEU5kM8zN123456789"), true);
+    assert.equal(
+      isValidStripePaymentLink(
+        "https://buy.stripe.com/aEU5kM8zN123456789?prefilled_promo_code=LAUNCH50",
+      ),
+      true,
+    );
+    assert.equal(
+      isValidStripePaymentLink("https://buy.stripe.com/aEU5kM8zN123456789?evil=1"),
+      false,
+    );
     assert.equal(isValidStripePaymentLink("https://buy.stripe.com/test_aEU5kM8zN123456"), true);
     assert.equal(isValidStripePaymentLink("https://buy.stripe.com.evil.example/aEU5kM8zN"), false);
     assert.equal(isValidStripePaymentLink("http://buy.stripe.com/aEU5kM8zN123456789"), false);
@@ -139,6 +149,14 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
         resolved.agencyUrl.includes("/test_"),
         false,
         `expected live-mode agencyUrl on ${sku.id}`,
+      );
+      assert.ok(
+        resolved.internalUrl.includes("prefilled_promo_code=LAUNCH50"),
+        `expected 50% LAUNCH50 prefilled promo on ${sku.id} internalUrl`,
+      );
+      assert.ok(
+        resolved.agencyUrl.includes("prefilled_promo_code=LAUNCH50"),
+        `expected 50% LAUNCH50 prefilled promo on ${sku.id} agencyUrl`,
       );
       assert.equal(
         seenStripeUrls.has(resolved.internalUrl),
@@ -209,8 +227,12 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
       "books.css must use :where(a:not(...)) so component link classes are never overridden",
     );
     assert.ok(
-      bundlesCss.includes("grid-template-columns: repeat(2, minmax(0, 1fr))"),
-      "expected 2-column grid alignment across .sku-buy-row and .sku-card-actions",
+      bundlesCss.includes("grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr))"),
+      "expected 3-column pack grid in bundles.css",
+    );
+    assert.ok(
+      bundlesCss.includes('[data-license-ready="true"][data-license-view="internal"]'),
+      "expected CSS dual-anchor license toggle in bundles.css",
     );
 
     const chan = (hex: string, idx: number): number => {

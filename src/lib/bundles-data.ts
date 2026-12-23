@@ -6,6 +6,7 @@ export type BundleKind = "bundle" | "collection";
 export type PlaybookStageId =
   | "opening-offers"
   | "operations"
+  | "finance-cloud"
   | "client-work"
   | "engineering"
   | "evidence-creative";
@@ -165,28 +166,26 @@ export const CATALOG_META = {
 
 export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   {
-    "id": "opening-offers",
-    "label": "Best places to start",
-    "buyerQuestion": "Can I use a finished workpaper or checked draft on my very next project?",
-    "evidenceToVerify": "Try a realistic sample file first: see which item gets held for review and what proof clears it.",
-    "skuIds": [
-      "B01",
-      "B09",
-      "B11"
-    ]
-  },
-  {
     "id": "operations",
-    "label": "Commerce, finance & operations",
-    "buyerQuestion": "Can receiving, finance, and operations staff work from the same reconciled numbers?",
-    "evidenceToVerify": "Follow a split shipment, an open vendor balance, and a cash forecast across shared spreadsheet checks.",
+    "label": "Commerce & wholesale",
+    "buyerQuestion": "Supplier catalog imports, 3-way PO & invoice matching, multi-site inventory, warehouse shipping, and marketplace payouts.",
+    "evidenceToVerify": "1 multi-pack suite + 5 individual workflow packs.",
     "skuIds": [
       "C01",
-      "C02",
+      "B01",
       "B02",
       "B03",
       "B04",
-      "B05",
+      "B05"
+    ]
+  },
+  {
+    "id": "finance-cloud",
+    "label": "Finance, close & cloud cost",
+    "buyerQuestion": "Accounts payable & month-end close, AWS/cloud & AI spend attribution, and SaaS cash-runway stress testing.",
+    "evidenceToVerify": "1 multi-pack suite + 3 individual packs (suite also includes Marketplace Payouts above).",
+    "skuIds": [
+      "C02",
       "B06",
       "B07",
       "B08"
@@ -194,12 +193,14 @@ export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   },
   {
     "id": "client-work",
-    "label": "Client delivery & agencies",
-    "buyerQuestion": "Can we deliver clear client reports while keeping internal working notes private?",
-    "evidenceToVerify": "Inspect redirect checks, day-adjusted monthly reports, support coaching notes, and construction draw holds.",
+    "label": "Agencies, proposals & client work",
+    "buyerQuestion": "Launch email checks, website migration redirects, RFP & bid compliance, client workbooks, support QA, and construction handovers.",
+    "evidenceToVerify": "1 multi-pack suite + 6 individual workflow packs.",
     "skuIds": [
       "C03",
+      "B09",
       "B10",
+      "B11",
       "B12",
       "B13",
       "B14"
@@ -208,8 +209,8 @@ export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   {
     "id": "engineering",
     "label": "Software & AI engineering",
-    "buyerQuestion": "Will our team catch a hidden regression or a stale handoff before release?",
-    "evidenceToVerify": "Replay a missed side effect, an unreviewed pull-request diff, a search evaluation, and a database cutover check.",
+    "buyerQuestion": "Multi-repo migrations, bug-fix regression gates, calibrated PR review, local RAG evaluations, database cutovers, and agent memory.",
+    "evidenceToVerify": "1 multi-pack suite + 6 individual workflow packs.",
     "skuIds": [
       "C04",
       "B15",
@@ -222,9 +223,9 @@ export const PLAYBOOK_STAGES: readonly PlaybookStage[] = [
   },
   {
     "id": "evidence-creative",
-    "label": "Research, video & instruction",
-    "buyerQuestion": "Can we back up every published figure, video edit, or student evaluation?",
-    "evidenceToVerify": "Check a mismatched survey denominator, an edit timing pause, and an isolated instructor grading bank.",
+    "label": "Research, video & teaching",
+    "buyerQuestion": "Data-journalism claim verification, short-form video edit QA, animation pose readability, and instructor grading rubrics.",
+    "evidenceToVerify": "1 multi-pack suite + 4 individual workflow packs.",
     "skuIds": [
       "C05",
       "B21",
@@ -347,34 +348,34 @@ export const SUITE_COMPARISON_ROWS: readonly SuiteComparisonRow[] = [
 
 export const LICENSE_GRANT_ROWS: readonly LicenseGrantRow[] = [
   {
-    "use": "One named operator in one purchasing business",
+    "use": "1 person running the AI guides & Python scripts inside your company",
     "internal": "Included",
     "agency": "Included"
   },
   {
-    "use": "Share finished reports inside that business",
+    "use": "Share the generated spreadsheets & checked reports with teammates",
     "internal": "Included",
     "agency": "Included"
   },
   {
-    "use": "Personnel and contractors within the purchasing business's controlled client work",
-    "internal": "Requires the appropriate additional grant",
-    "agency": "Included under the stated controls"
-  },
-  {
-    "use": "Deliver finished, client-specific reports and populated work",
-    "internal": "Outside the grant",
+    "use": "Run checks on client project files with your staff or contractors",
+    "internal": "Not included (choose Client & Agency)",
     "agency": "Included"
   },
   {
-    "use": "Give a client the underlying reusable pack, create a template store or publish source prompts",
-    "internal": "Outside the grant",
-    "agency": "Outside the grant"
+    "use": "Deliver finished spreadsheets, audits & reports to paying clients",
+    "internal": "Not included",
+    "agency": "Included"
   },
   {
-    "use": "Rights granted separately by public-domain status or an open license",
-    "internal": "Unchanged",
-    "agency": "Unchanged"
+    "use": "Hand clients the raw pack ZIP, resell templates, or republish source prompts",
+    "internal": "Not permitted",
+    "agency": "Not permitted"
+  },
+  {
+    "use": "Open-licensed study reference folders (CC BY-SA 4.0 where included)",
+    "internal": "Open license terms apply",
+    "agency": "Open license terms apply"
   }
 ];
 

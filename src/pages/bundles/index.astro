@@ -13,8 +13,11 @@ import {
 } from "../../lib/bundles-data.ts";
 import { SITE_META } from "../../lib/site.ts";
 import {
+  ACTIVE_LAUNCH_DISCOUNT,
   FULFILLMENT_WORKER_ORIGIN,
   POST_PURCHASE_QUICKSTART_STEPS,
+  computeDiscountedUsd,
+  formatUsd,
   isValidFulfillmentWorkerOrigin,
   resolveSkuStripeCheckout,
 } from "../../lib/stripe-checkout.ts";
@@ -22,17 +25,39 @@ import "../../styles/bundles.css";
 
 const skusById = new Map(PUBLIC_BUNDLE_SKUS.map((sku) => [sku.id, sku]));
 const skuTitlesJson = Object.fromEntries(PUBLIC_BUNDLE_SKUS.map((sku) => [sku.id, sku.title]));
+const POPULAR_STARTER_IDS = new Set(["B01", "B09", "B11", "B17"]);
 
-function fullSuiteName(suiteId: string): string {
-  return skusById.get(suiteId)?.title ?? suiteId;
+const EXERCISE_TAB_LABELS: Readonly<Record<string, string>> = {
+  "ex-b01": "1. Wholesale Price ($48 vs. $4)",
+  "ex-b09": "2. Launch Email Claim",
+  "ex-b11": "3. RFP Bid Deadline",
+  "ex-c04": "4. Software Release Handoff",
+};
+
+function firstSentence(text: string): string {
+  const idx = text.indexOf(". ");
+  return idx > 20 ? text.slice(0, idx + 1) : text;
 }
+
+const minPackRegular = Math.min(
+  ...PUBLIC_BUNDLE_SKUS.filter((s) => s.kind === "bundle").map((s) => s.pricesUsd.internal),
+);
+const maxPackRegular = Math.max(
+  ...PUBLIC_BUNDLE_SKUS.filter((s) => s.kind === "bundle").map((s) => s.pricesUsd.internal),
+);
+const minSuiteRegular = Math.min(
+  ...PUBLIC_BUNDLE_SKUS.filter((s) => s.kind === "collection").map((s) => s.pricesUsd.internal),
+);
+const maxSuiteRegular = Math.max(
+  ...PUBLIC_BUNDLE_SKUS.filter((s) => s.kind === "collection").map((s) => s.pricesUsd.internal),
+);
 
 const catalogJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: `${CATALOG_META.name} · Edition ${CATALOG_META.edition}`,
   description:
-    "24 local-first workflow verification bundles and 5 multi-bundle suites with Python 3.10+ checks, free evaluation samples, and clear human sign-off checklists.",
+    "24 downloadable AI workflow guides + offline Python 3.10+ error-checkers and 5 multi-pack suites with free sample output previews.",
   numberOfItems: CATALOG_META.totalSkus,
   url: `${SITE_META.siteUrl}/bundles/`,
   itemListElement: PUBLIC_BUNDLE_SKUS.map((sku, index) => ({
@@ -46,8 +71,8 @@ const catalogJsonLd = {
 ---
 
 <BaseLayout
-  title="Agent Knowledge Bundles"
-  description="24 practical workflow bundles and 5 multi-bundle suites by Todd Aston. Try interactive examples in your browser and download free sample ZIPs before buying."
+  title="Agent Knowledge Bundles — 50% Launch Sale"
+  description="24 downloadable AI workflow packs and 5 multi-pack suites with offline Python 3.10+ verification scripts. 50% launch discount auto-applied at Stripe checkout."
   canonicalPath="/bundles/"
 >
   <script type="application/ld+json" set:html={JSON.stringify(catalogJsonLd)} />
@@ -60,11 +85,15 @@ const catalogJsonLd = {
       aria-atomic="true"
     ></p>
 
+    <!-- ====================================================================
+         0. Resilient Post-Checkout Return & 72-Hour Download Banner
+         ==================================================================== -->
     <aside
       id="stripe-checkout-banner"
       class="checkout-return-banner"
       role="status"
       aria-live="polite"
+      tabindex="-1"
       hidden
       data-sku-titles={JSON.stringify(skuTitlesJson)}
       data-fulfillment-origin={
@@ -72,7 +101,7 @@ const catalogJsonLd = {
       }
     >
       <div class="checkout-return-head">
-        <strong id="checkout-return-heading">Thank you for your purchase</strong>
+        <strong id="checkout-return-heading">Order confirmed: preparing your download</strong>
         <button
           type="button"
           class="util-btn"
@@ -95,278 +124,223 @@ const catalogJsonLd = {
             data-track-placement="checkout_return_banner"
             hidden
           >
-            Download Your Release Package
+            Download Your Bundle (.zip)
           </a>
         </div>
-        <p id="checkout-sha-wrap" class="checkout-sha-wrap" hidden>
-          Verified SHA-256: <code id="checkout-sha-code"></code>
-        </p>
+        <details id="checkout-sha-wrap" class="checkout-sha-details" hidden>
+          <summary>
+            Optional file integrity checksum (SHA-256, no license key or activation needed)
+          </summary>
+          <code id="checkout-sha-code"></code>
+        </details>
       </div>
-      <ol class="checkout-return-steps">
-        {POST_PURCHASE_QUICKSTART_STEPS.map((step) => <li>{step}</li>)}
-      </ol>
+      <div id="checkout-quickstart-wrap">
+        <p class="checkout-steps-heading">How to get started in 2 minutes:</p>
+        <ol class="checkout-return-steps">
+          {POST_PURCHASE_QUICKSTART_STEPS.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
       <p class="checkout-return-help">
-        Need assistance or an invoice adjustment? Email{" "}
+        Need help setting up or want a fresh download link? Email{" "}
         <a href={`mailto:${SITE_META.email}?subject=Agent%20Knowledge%20Bundles%20Order%20Support`}>
           {SITE_META.email}
         </a>{" "}
-        with your Stripe receipt reference (never send private customer data or API keys).
+        with your Stripe receipt email.
       </p>
     </aside>
 
     <!-- ====================================================================
-         1. Product Stage
+         1. Storefront Hero + 50% Launch Sale + 3-Step "How It Works"
          ==================================================================== -->
-    <section class="bundles-hero" aria-labelledby="bundles-title">
+    <section
+      class="bundles-hero"
+      aria-labelledby="bundles-title"
+      data-track-section="bundles_hero"
+    >
       <div class="bundles-hero-grid">
         <div>
-          <p class="bundles-eyebrow">
-            Edition {CATALOG_META.edition} &middot; 24 Workflow Bundles &amp; 5 Multi-Bundle Suites
-          </p>
-          <h1 id="bundles-title">Agent Knowledge Bundles</h1>
+          <div class="hero-badge-row">
+            {ACTIVE_LAUNCH_DISCOUNT.enabled && (
+              <span class="sale-pill">
+                50% Launch Discount &middot; Auto-Applied at Checkout ({ACTIVE_LAUNCH_DISCOUNT.promoCode})
+              </span>
+            )}
+            <span class="bundles-eyebrow">
+              Edition {CATALOG_META.edition} &middot; 29 Downloadable <code>.zip</code> Packs
+            </span>
+          </div>
+
+          <h1 id="bundles-title">
+            Stop AI From Guessing on Your Spreadsheets, Campaigns, Bids, and Releases
+          </h1>
           <p class="bundles-subtitle">
-            Local Python workflow checks, structured workpapers, and portable AI skill packs that
-            catch costly mistakes before you sign off
+            Downloadable AI instruction guides paired with offline Python error-checkers that verify
+            every row on your computer before you sign off.
           </p>
           <p class="bundles-lead">
-            Drop-in workflow guides and local Python check scripts for Claude Code, Codex, Cursor,
-            and Antigravity. Instead of letting an AI guess on messy spreadsheets, contracts, or
-            software deploys, each pack runs deterministic checks on your files, flags hidden
-            mistakes for a person to review, and produces clean, ready-to-use deliverables.
+            AI chat tools are great at reading messy files, and terrible at trustworthy math and
+            row-by-row auditing. Each pack gives your AI workspace (<strong>Claude Code, Cursor,
+            OpenAI Codex, Claude Projects, Windsurf, or Google Antigravity</strong>) a step-by-step
+            domain playbook plus <strong>local Python 3.10+ check scripts</strong> that catch
+            mismatched prices, missing clauses, or regressions and output clean{" "}
+            <code>.csv</code>, <code>.xlsx</code>, and <code>.md</code> deliverables.
           </p>
-          <ul class="bundles-boundary-list">
+
+          <ol class="how-it-works-strip" aria-label="How buying and running a bundle works">
             <li>
-              <strong>Try a real example first:</strong> Test four interactive exercises right below
-              or download any of the 29 free sample ZIPs to inspect the exact files you get.
+              <strong>1. Buy once &amp; download .zip</strong>
+              <span>
+                Secure Stripe checkout (50% off pre-applied) redirects right back here with your
+                instant <code>.zip</code> download, with no account signup.
+              </span>
             </li>
             <li>
-              <strong>Works with your AI coding &amp; chat tools:</strong> Ready for Claude Code,
-              OpenAI Codex, Google Antigravity, Cursor, Windsurf, Roo Code, Cline, Claude Projects,
-              or standalone Python 3.10+.
+              <strong>2. Open in your AI tool</strong>
+              <span>
+                Unzip and open <code>HOSTS.md</code>. Load the folder in Claude Code or Cursor (runs
+                Python automatically) or use Terminal alongside Claude/ChatGPT.
+              </span>
             </li>
             <li>
-              <strong>Straightforward licensing:</strong> Choose the{" "}
-              <strong>Internal</strong> license for your own team, or the{" "}
-              <strong>Agency</strong> license when delivering finished client work.
+              <strong>3. Review flagged rows</strong>
+              <span>
+                Clean rows export ready to use; questionable rows pause in <code>holds.csv</code>{" "}
+                for a human call before anything goes live.
+              </span>
             </li>
-          </ul>
+          </ol>
         </div>
 
-        <aside class="bundles-action-card" aria-label="Evaluation and catalog navigation">
+        <aside class="bundles-action-card" aria-label="Launch pricing and quick navigation">
+          {ACTIVE_LAUNCH_DISCOUNT.enabled ? (
+            <div class="hero-price-box">
+              <span class="hero-price-kicker">50% Off Launch Pricing (One-Time Buy)</span>
+              <p class="hero-price-main">
+                Single packs:{" "}
+                <strong>
+                  {formatUsd(computeDiscountedUsd(minPackRegular))}&ndash;{
+                    formatUsd(computeDiscountedUsd(maxPackRegular))
+                  }
+                </strong>{" "}
+                <s class="price-strike">${minPackRegular}&ndash;${maxPackRegular}</s>
+              </p>
+              <p class="hero-price-sub">
+                Multi-pack suites:{" "}
+                <strong>
+                  {formatUsd(computeDiscountedUsd(minSuiteRegular))}&ndash;{
+                    formatUsd(computeDiscountedUsd(maxSuiteRegular))
+                  }
+                </strong>{" "}
+                <s class="price-strike">${minSuiteRegular}&ndash;${maxSuiteRegular}</s>
+              </p>
+            </div>
+          ) : (
+            <div class="hero-price-box">
+              <span class="hero-price-kicker">One-Time Download (No Subscription)</span>
+              <p class="hero-price-main">
+                Single packs: <strong>${minPackRegular}&ndash;${maxPackRegular}</strong>
+              </p>
+              <p class="hero-price-sub">
+                Multi-pack suites: <strong>${minSuiteRegular}&ndash;${maxSuiteRegular}</strong>
+              </p>
+            </div>
+          )}
+
           <div class="bnd-cta-stack">
-            <a class="bnd-btn-primary" href="#exercises">
-              Try 4 Interactive Examples&nbsp;&darr;
-            </a>
-            <a class="bnd-btn-secondary" href="#catalog">
+            <a class="bnd-btn-primary" href="#catalog">
               Browse All 29 Packages&nbsp;&darr;
             </a>
+            <a class="bnd-btn-secondary" href="#exercises">
+              Try 30-Second Live Demo&nbsp;&darr;
+            </a>
           </div>
+
           <ul class="bundles-quick-facts" role="list">
-            <li>24 individual workflow bundles + 5 multi-bundle suites</li>
+            <li>Requires Python 3.10+ &amp; an AI coding/chat workspace (local files, not a web app)</li>
+            <li>29 free sample output ZIPs available to inspect before buying</li>
             <li>
-              29 free sample ZIPs available immediately ({formatBytesKiB(
-                CATALOG_META.totalFreeSampleBytes,
-              )} total)
-            </li>
-            <li>Runs locally with Python 3.10+ &middot; works offline</li>
-            <li>
-              Questions &amp; licensing:
-              <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
+              Questions? <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
             </li>
           </ul>
         </aside>
       </div>
     </section>
 
-    <nav class="bundles-jumps" aria-label="Bundles page sections">
-      <ul>
-        <li><a href="#exercises">1. Interactive Examples (4 Previews)</a></li>
-        <li><a href="#catalog">2. All 29 Workflow Packages</a></li>
-        <li><a href="#suites-and-licenses">3. Suite Savings &amp; Licensing</a></li>
-        <li><a href="#disclosures">4. Supported AI Tools &amp; FAQ</a></li>
-      </ul>
-    </nav>
-
     <!-- ====================================================================
-         2. 4 Interactive "Predict-the-Held-Record" Live Browser Exercises
+         2. Storefront Catalog FIRST (5 Suite-Led Job Domains + License Toggle)
          ==================================================================== -->
-    <section id="exercises" class="bundles-section" aria-labelledby="exercises-heading">
+    <section
+      id="catalog"
+      class="bundles-section"
+      aria-labelledby="catalog-heading"
+      data-track-section="bundles_catalog"
+      data-license-view="internal"
+    >
       <div class="bundles-section-head">
-        <p class="section-eyebrow">Interactive Previews &middot; From the Free Sample Downloads</p>
-        <h2 id="exercises-heading">Spot Which Item Should Be Held Before Sign-Off</h2>
-        <p>
-          These four quick exercises come straight from our free sample downloads for wholesale
-          catalog imports, launch email checks, bid compliance, and software release handoffs. Click
-          <strong>Hold for Review</strong> or <strong>Accept</strong> on any item to compare your
-          call against the automated check.
+        <p class="section-eyebrow">
+          Storefront &middot; 5 Multi-Pack Suites &amp; 24 Individual Workflow Packs
         </p>
-      </div>
-
-      <div class="exercises-stack">
-        {
-          LIVE_EXERCISES.map((ex) => {
-            const linkedBundle = skusById.get(ex.skuId);
-            return (
-              <article class="exercise-card" data-exercise-id={ex.id}>
-                <div class="exercise-header">
-                  <span class="exercise-stage-tag">{ex.stageLabel}</span>
-                  <span class="exercise-run-meta">{ex.runSummary}</span>
-                </div>
-                <h3>{ex.title}</h3>
-                <p class="exercise-prompt">{ex.promptQuestion}</p>
-
-                <div class="exercise-records-grid">
-                  {ex.records.map((rec) => {
-                    const isHold = rec.expectedDisposition === "HOLD";
-                    return (
-                      <div
-                        class="intake-record"
-                        data-record-card
-                        data-record-id={rec.recordId}
-                        data-expected={rec.expectedDisposition}
-                        data-revealed="false"
-                      >
-                        <div>
-                          <div class="record-head-line">
-                            <span class="record-id-pill">{rec.recordId}</span>
-                            <span class="record-title">{rec.heading}</span>
-                          </div>
-                          <code class="record-citation">{rec.citation}</code>
-
-                          <dl class="record-fields">
-                            {rec.fields.map((f) => (
-                              <div class="record-field-row">
-                                <dt>{f.label}</dt>
-                                <dd>{f.value}</dd>
-                              </div>
-                            ))}
-                          </dl>
-                        </div>
-
-                        <div class="record-interaction">
-                          <div class="record-actions">
-                            <button
-                              type="button"
-                              class="predict-btn predict-btn--hold"
-                              data-predict-btn="HOLD"
-                              aria-pressed="false"
-                              aria-label={`Predict Hold for Review on ${rec.recordId}`}
-                            >
-                              Hold for Review
-                            </button>
-                            <button
-                              type="button"
-                              class="predict-btn predict-btn--accept"
-                              data-predict-btn="ACCEPTED"
-                              aria-pressed="false"
-                              aria-label={`Predict Accept on ${rec.recordId}`}
-                            >
-                              Accept
-                            </button>
-                          </div>
-
-                          <div
-                            class={`record-verdict ${
-                              isHold ? "record-verdict--hold" : "record-verdict--accept"
-                            }`}
-                            data-verdict-box
-                            hidden
-                          >
-                            <div class="verdict-badges">
-                              <span
-                                class={
-                                  isHold ? "verdict-status-tag--hold" : "verdict-status-tag--accept"
-                                }
-                              >
-                                {isHold ? "Held for review" : "Cleared"} &middot; {rec.reasonCode}
-                              </span>
-                              <span class="verdict-call-feedback" data-call-feedback></span>
-                            </div>
-                            <p class="verdict-headline">{rec.verdictHeadline}</p>
-                            <p class="verdict-body">{rec.explanation}</p>
-                            <p class="verdict-clearing">
-                              <strong>How to resolve:</strong> {rec.clearingEvidence}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div class="exercise-footer">
-                  <div class="exercise-sample-box">
-                    <div class="exercise-sample-row">
-                      <a href={ex.sample.publicPath} download>
-                        <strong>Download free sample ZIP</strong> ({formatBytesKiB(ex.sample.bytes)})
-                      </a>
-                      <button
-                        type="button"
-                        class="util-btn"
-                        data-open-dialog={`dialog-${ex.skuId}`}
-                      >
-                        View {linkedBundle ? linkedBundle.title : "bundle"} details
-                      </button>
-                    </div>
-                    <span class="exercise-sha">{ex.reviewOwner}</span>
-                    {ex.relatedSamples.length > 0 && (
-                      <span class="exercise-sha">
-                        Additional free samples from this suite:{" "}
-                        {ex.relatedSamples.map((rel, idx) => (
-                          <>
-                            {idx > 0 && " · "}
-                            <a href={rel.publicPath} download>
-                              {rel.name}
-                            </a>
-                          </>
-                        ))}
-                      </span>
-                    )}
-                  </div>
-
-                  <div class="exercise-util-btns">
-                    <button type="button" class="util-btn" data-exercise-reveal>
-                      Show all answers
-                    </button>
-                    <button type="button" class="util-btn" data-exercise-reset>
-                      Reset
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })
-        }
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         3. Filterable 29-Package Catalog + Native <dialog> Modals
-         ==================================================================== -->
-    <section id="catalog" class="bundles-section" aria-labelledby="catalog-heading">
-      <div class="bundles-section-head">
-        <p class="section-eyebrow">Full Catalog &middot; 5 Suites &amp; 24 Individual Bundles</p>
-        <h2 id="catalog-heading">Browse by Workflow Category or Deliverable</h2>
+        <h2 id="catalog-heading">Pick Your Work Area &amp; License</h2>
         <p>
-          Pick up a single bundle for one specific job, or choose a multi-bundle suite when several
-          roles on your team hand work off to each other. Every individual bundle is sold on its own
-          with no suite required.
+          Buy a single pack for one recurring job, or grab that domain&rsquo;s multi-pack suite to
+          save even further. Every price below includes the{" "}
+          <strong>50% launch discount</strong> (automatically applied when Stripe Checkout opens).
         </p>
       </div>
 
       <search
         class="catalog-controls"
-        aria-label="Filter workflow bundles by category, package format, or keyword"
+        aria-label="Choose license tier, filter by job domain, or search workflow packs"
       >
-        <div class="filter-row" role="group" aria-label="Filter by workflow category">
-          <span class="filter-group-label">Category:</span>
+        <div class="license-toggle-bar">
+          <fieldset class="license-fieldset">
+            <legend class="filter-group-label">1. License:</legend>
+            <div class="license-segmented">
+              <label class="license-option">
+                <input
+                  type="radio"
+                  name="catalog-license-tier"
+                  value="internal"
+                  checked
+                  data-track-action="license_tier_toggle"
+                  data-track-placement="internal"
+                />
+                <span>
+                  <strong>Personal &amp; In-House</strong>
+                  <small>For yourself or inside your own company</small>
+                </span>
+              </label>
+              <label class="license-option">
+                <input
+                  type="radio"
+                  name="catalog-license-tier"
+                  value="agency"
+                  data-track-action="license_tier_toggle"
+                  data-track-placement="agency"
+                />
+                <span>
+                  <strong>Client &amp; Agency</strong>
+                  <small>Delivering finished reports to paying clients</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p class="stripe-trust-cue">
+            Secure Stripe Checkout &middot; 50% off (<code>LAUNCH50</code>) pre-applied &middot;
+            Redirects right back here for your instant <code>.zip</code> download
+          </p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter by work area">
+          <span class="filter-group-label">2. Work area:</span>
           <button
             type="button"
             class="bnd-filter-pill"
             data-stage-filter="all"
             aria-pressed="true"
           >
-            All categories (29)
+            All areas (29)
           </button>
           {
             PLAYBOOK_STAGES.map((st) => (
@@ -382,34 +356,6 @@ const catalogJsonLd = {
           }
         </div>
 
-        <div class="filter-row" role="group" aria-label="Filter by package format">
-          <span class="filter-group-label">Format:</span>
-          <button
-            type="button"
-            class="bnd-filter-pill"
-            data-kind-filter="all"
-            aria-pressed="true"
-          >
-            All packages (29)
-          </button>
-          <button
-            type="button"
-            class="bnd-filter-pill"
-            data-kind-filter="collection"
-            aria-pressed="false"
-          >
-            Multi-bundle suites (5)
-          </button>
-          <button
-            type="button"
-            class="bnd-filter-pill"
-            data-kind-filter="bundle"
-            aria-pressed="false"
-          >
-            Individual workflow bundles (24)
-          </button>
-        </div>
-
         <div class="search-input-row">
           <div class="search-field-wrap">
             <label for="bundle-query">Search:</label>
@@ -421,7 +367,7 @@ const catalogJsonLd = {
             />
           </div>
           <p id="catalog-count" class="catalog-status-line">
-            Showing all 29 packages (5 suites and 24 individual bundles).
+            Showing all 29 packages (5 suites and 24 individual packs).
           </p>
         </div>
       </search>
@@ -432,6 +378,8 @@ const catalogJsonLd = {
             const found = skusById.get(id);
             return found ? [found] : [];
           });
+          const suiteSkus = stageSkus.filter((s) => s.kind === "collection");
+          const bundleSkus = stageSkus.filter((s) => s.kind === "bundle");
 
           return (
             <section
@@ -441,27 +389,172 @@ const catalogJsonLd = {
             >
               <div class="stage-group-head">
                 <h3 id={`stage-heading-${stage.id}`}>
-                  {stage.label} ({stageSkus.length})
+                  {stage.label}
                 </h3>
                 <p class="stage-question">
-                  <strong>Question this answers:</strong> {stage.buyerQuestion} &middot;{" "}
-                  {stage.evidenceToVerify}
+                  {stage.buyerQuestion}
+                  {stage.id === "finance-cloud" && (
+                    <>
+                      {" "}
+                      (Also pairs with{" "}
+                      <a href="#ecommerce-payout-exception-workpapers">
+                        E-Commerce &amp; Marketplace Payout Reconciliation Kit
+                      </a>{" "}
+                      above.)
+                    </>
+                  )}
                 </p>
               </div>
 
+              {/* Full-Width Domain Suite Banner */}
+              {suiteSkus.map((suite) => {
+                const stripeCheckout = resolveSkuStripeCheckout(suite.id);
+                const internalNow = computeDiscountedUsd(suite.pricesUsd.internal);
+                const agencyNow = computeDiscountedUsd(suite.pricesUsd.agency);
+                const sepInternalNow = suite.individualTotalsUsd
+                  ? computeDiscountedUsd(suite.individualTotalsUsd.internal)
+                  : null;
+                const sepAgencyNow = suite.individualTotalsUsd
+                  ? computeDiscountedUsd(suite.individualTotalsUsd.agency)
+                  : null;
+                const searchBlob = [
+                  suite.id,
+                  suite.title,
+                  suite.pitch,
+                  suite.description,
+                  suite.buyer,
+                  stage.label,
+                  ...suite.cardHighlights,
+                ]
+                  .join(" ")
+                  .toLowerCase();
+
+                return (
+                  <article
+                    id={suite.slug}
+                    class="suite-banner-card"
+                    data-sku-card
+                    data-sku-id={suite.id}
+                    data-sku-stage={stage.id}
+                    data-sku-kind="collection"
+                    data-sku-search={searchBlob}
+                  >
+                    <div class="suite-banner-main">
+                      <div class="sku-top-badges">
+                        <span class="sale-badge-sm">50% OFF</span>
+                        <span class="sku-kind-badge">
+                          {suite.members.length}-Pack Complete Suite
+                          {sepInternalNow && (
+                            <>
+                              {" "}
+                              &middot; Save extra vs. {formatUsd(sepInternalNow)} separately
+                            </>
+                          )}
+                        </span>
+                      </div>
+
+                      <h4>
+                        <button
+                          type="button"
+                          class="card-title-trigger"
+                          data-open-dialog={`dialog-${suite.id}`}
+                          data-track-action="bundle_modal_open"
+                          data-track-placement={suite.id}
+                        >
+                          {suite.title}
+                        </button>
+                      </h4>
+
+                      <p class="suite-banner-pitch">{firstSentence(suite.pitch)}</p>
+
+                      <ul class="suite-member-chips" role="list" aria-label="Included workflow packs">
+                        {suite.cardHighlights.map((item) => (
+                          <li class="deliverable-pill">{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="suite-banner-cta">
+                      <div class="price-stack">
+                        <div class="price-tier-line" data-tier-price="internal">
+                          <span class="price-now">{formatUsd(internalNow)}</span>
+                          <s class="price-was">${suite.pricesUsd.internal}</s>
+                          <span class="price-tier-tag">Personal &amp; In-House</span>
+                        </div>
+                        <div class="price-tier-line" data-tier-price="agency">
+                          <span class="price-now">{formatUsd(agencyNow)}</span>
+                          <s class="price-was">${suite.pricesUsd.agency}</s>
+                          <span class="price-tier-tag">Client &amp; Agency</span>
+                          {sepAgencyNow && (
+                            <span class="price-sep-note">({formatUsd(sepAgencyNow)} separately)</span>
+                          )}
+                        </div>
+                      </div>
+
+                      {stripeCheckout.hasLiveStripe && (
+                        <div class="sku-buy-slot">
+                          {stripeCheckout.internalUrl && (
+                            <a
+                              class="sku-buy-btn sku-buy-btn--primary"
+                              href={stripeCheckout.internalUrl}
+                              rel="noopener"
+                              data-track-stripe="card_internal"
+                              data-stripe-sku={suite.id}
+                              data-stripe-title={suite.title}
+                              data-stripe-tier="internal"
+                              data-stripe-price={String(internalNow)}
+                            >
+                              Buy Suite (In-House): {formatUsd(internalNow)} &rarr;
+                            </a>
+                          )}
+                          {stripeCheckout.agencyUrl && (
+                            <a
+                              class="sku-buy-btn sku-buy-btn--agency"
+                              href={stripeCheckout.agencyUrl}
+                              rel="noopener"
+                              data-track-stripe="card_agency"
+                              data-stripe-sku={suite.id}
+                              data-stripe-title={suite.title}
+                              data-stripe-tier="agency"
+                              data-stripe-price={String(agencyNow)}
+                            >
+                              Buy Suite (Client &amp; Agency): {formatUsd(agencyNow)} &rarr;
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        class="sku-sample-link"
+                        data-open-dialog={`dialog-${suite.id}`}
+                        data-track-action="bundle_modal_open"
+                        data-track-placement={suite.id}
+                      >
+                        See What&rsquo;s Inside &amp; Free Sample
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+
+              {/* 3-Column Individual Workflow Pack Grid (< 3-second scan budget) */}
               <div class="sku-grid">
-                {stageSkus.map((sku) => {
-                  const isCollection = sku.kind === "collection";
-                  const suiteNames = sku.includedInSuites.map(fullSuiteName);
+                {bundleSkus.map((sku) => {
                   const stripeCheckout = resolveSkuStripeCheckout(sku.id);
+                  const internalNow = computeDiscountedUsd(sku.pricesUsd.internal);
+                  const agencyNow = computeDiscountedUsd(sku.pricesUsd.agency);
+                  const isStarter = POPULAR_STARTER_IDS.has(sku.id);
+                  const stageTokens =
+                    sku.id === "B05" ? `${stage.id} finance-cloud` : stage.id;
                   const searchBlob = [
                     sku.id,
                     sku.title,
                     sku.pitch,
                     sku.description,
                     sku.buyer,
-                    sku.stageLabel,
-                    ...suiteNames,
+                    stage.label,
+                    ...sku.cardHighlights,
                     ...sku.deliverables.map((d) => d.file),
                     ...sku.modules.map((m) => m.name),
                   ]
@@ -471,62 +564,56 @@ const catalogJsonLd = {
                   return (
                     <article
                       id={sku.slug}
-                      class={`sku-card ${isCollection ? "sku-card--collection" : ""}`}
+                      class="sku-card"
                       data-sku-card
                       data-sku-id={sku.id}
-                      data-sku-stage={sku.stageId}
+                      data-sku-stage={stageTokens}
                       data-sku-kind={sku.kind}
                       data-sku-search={searchBlob}
                     >
                       <div>
-                        <div class="sku-top-badges">
-                          <span class="sku-kind-badge">
-                            {isCollection && sku.differenceVsIndividualUsd
-                              ? `${sku.members.length}-Pack Suite · Save $${sku.differenceVsIndividualUsd.internal}`
-                              : isCollection
-                                ? `${sku.members.length}-Pack Suite`
-                                : "Single Workflow Pack"}
-                          </span>
+                        <div class="card-head-bar">
+                          <div class="sku-top-badges">
+                            <span class="sale-badge-sm">50% OFF</span>
+                            {isStarter && <span class="sku-kind-badge">Popular Starter</span>}
+                          </div>
+
+                          <div class="card-price-compact">
+                            <span class="card-price-pair" data-tier-price="internal">
+                              <strong class="price-now">{formatUsd(internalNow)}</strong>{" "}
+                              <s class="price-was">${sku.pricesUsd.internal}</s>
+                            </span>
+                            <span class="card-price-pair" data-tier-price="agency">
+                              <strong class="price-now">{formatUsd(agencyNow)}</strong>{" "}
+                              <s class="price-was">${sku.pricesUsd.agency}</s>
+                            </span>
+                          </div>
                         </div>
 
-                        <h4>{sku.title}</h4>
+                        <h4>
+                          <button
+                            type="button"
+                            class="card-title-trigger"
+                            data-open-dialog={`dialog-${sku.id}`}
+                            data-track-action="bundle_modal_open"
+                            data-track-placement={sku.id}
+                          >
+                            {sku.title}
+                          </button>
+                        </h4>
 
-                        <p class="sku-price-line">
-                          <span class="price-nowrap">${sku.pricesUsd.internal}</span> for your team
-                          &middot; <span class="price-nowrap">${sku.pricesUsd.agency}</span> for client
-                          &amp; agency work
-                          {sku.individualTotalsUsd && (
-                            <span class="sku-price-muted">
-                              {" "}
-                              (bought separately:{" "}
-                              <span class="price-nowrap">${sku.individualTotalsUsd.internal}</span> /{" "}
-                              <span class="price-nowrap">${sku.individualTotalsUsd.agency}</span>)
-                            </span>
-                          )}
-                        </p>
+                        <p class="sku-pitch">{firstSentence(sku.pitch)}</p>
 
-                        <p class="sku-pitch">{sku.pitch}</p>
-
-                        <p class="sku-includes-heading">{sku.cardHighlightsLabel}:</p>
-                        <ul class="deliverable-pills" role="list" aria-label={sku.cardHighlightsLabel}>
-                          {sku.cardHighlights.map((item) => (
-                            <li class="deliverable-pill">{item}</li>
+                        <ul class="card-check-list" role="list" aria-label={sku.cardHighlightsLabel}>
+                          {sku.cardHighlights.slice(0, 3).map((item) => (
+                            <li>{item}</li>
                           ))}
                         </ul>
-
-                        <p class="sku-sample-note">
-                          <strong>Free sample:</strong> {sku.cardSampleTeaser}
-                        </p>
-                        {!isCollection && suiteNames.length > 0 && (
-                          <p class="sku-suite-membership">
-                            Also included in: {suiteNames.join(" and ")}
-                          </p>
-                        )}
                       </div>
 
                       <div class="sku-card-footer">
                         {stripeCheckout.hasLiveStripe && (
-                          <div class="sku-buy-row">
+                          <div class="sku-buy-slot">
                             {stripeCheckout.internalUrl && (
                               <a
                                 class="sku-buy-btn sku-buy-btn--primary"
@@ -536,51 +623,40 @@ const catalogJsonLd = {
                                 data-stripe-sku={sku.id}
                                 data-stripe-title={sku.title}
                                 data-stripe-tier="internal"
-                                data-stripe-price={String(sku.pricesUsd.internal)}
+                                data-stripe-price={String(internalNow)}
                               >
-                                Buy Team (${sku.pricesUsd.internal})
+                                Buy In-House: {formatUsd(internalNow)} &rarr;
                               </a>
                             )}
                             {stripeCheckout.agencyUrl && (
                               <a
-                                class="sku-buy-btn sku-buy-btn--secondary"
+                                class="sku-buy-btn sku-buy-btn--agency"
                                 href={stripeCheckout.agencyUrl}
                                 rel="noopener"
                                 data-track-stripe="card_agency"
                                 data-stripe-sku={sku.id}
                                 data-stripe-title={sku.title}
                                 data-stripe-tier="agency"
-                                data-stripe-price={String(sku.pricesUsd.agency)}
+                                data-stripe-price={String(agencyNow)}
                               >
-                                Buy Agency (${sku.pricesUsd.agency})
+                                Buy Client / Agency: {formatUsd(agencyNow)} &rarr;
                               </a>
                             )}
                           </div>
                         )}
-                        <div class="sku-card-actions">
-                          <button
-                            type="button"
-                            class={
-                              stripeCheckout.hasLiveStripe
-                                ? "sku-sample-link"
-                                : "sku-spec-btn"
-                            }
-                            data-open-dialog={`dialog-${sku.id}`}
-                            aria-label={`See what is inside ${sku.title}`}
-                          >
-                            See What&rsquo;s Inside
-                          </button>
-                          <a
-                            class="sku-sample-link"
-                            href={sku.freeSample.publicPath}
-                            download
-                            aria-label={`Try free sample for ${sku.title} (${formatBytesKiB(
-                              sku.freeSample.bytes,
-                            )})`}
-                          >
-                            Try Free Sample
-                          </a>
-                        </div>
+                        <button
+                          type="button"
+                          class="sku-sample-link"
+                          data-open-dialog={`dialog-${sku.id}`}
+                          data-track-action="bundle_modal_open"
+                          data-track-placement={sku.id}
+                          aria-label={`See what is inside ${sku.title}`}
+                        >
+                          See What&rsquo;s Inside &amp; Sample
+                        </button>
+                        <p class="card-micro-req">
+                          Instant <code>.zip</code> via Stripe &middot; Python 3.10+ &amp; AI tool
+                        </p>
                       </div>
                     </article>
                   );
@@ -591,12 +667,17 @@ const catalogJsonLd = {
         })
       }
 
-      <!-- 29 Native Modal Detail Sheet Dialogs (Modern Web Guidance) -->
+      <!-- 29 Decision-Ready Native Modal Detail Sheets -->
       {
         PUBLIC_BUNDLE_SKUS.map((sku) => {
           const isCollection = sku.kind === "collection";
           const suiteNames = sku.includedInSuites.map((sid) => skusById.get(sid)?.title ?? sid);
           const modalCheckout = resolveSkuStripeCheckout(sku.id);
+          const internalNow = computeDiscountedUsd(sku.pricesUsd.internal);
+          const agencyNow = computeDiscountedUsd(sku.pricesUsd.agency);
+          const primaryDeliverables = sku.deliverables.slice(0, 5);
+          const extraDeliverables = sku.deliverables.slice(5);
+
           return (
             <dialog
               id={`dialog-${sku.id}`}
@@ -608,9 +689,9 @@ const catalogJsonLd = {
                 <div class="spec-dialog-header">
                   <div>
                     <div class="sku-top-badges">
+                      <span class="sale-badge-sm">50% LAUNCH DISCOUNT</span>
                       <span class="sku-kind-badge">
-                        {isCollection ? `${sku.members.length}-Bundle Suite` : "Workflow Bundle"} &middot;{" "}
-                        {sku.stageLabel}
+                        {isCollection ? `${sku.members.length}-Pack Suite` : "Workflow Pack"}
                       </span>
                     </div>
                     <h1 id={`dialog-title-${sku.id}`}>{sku.title}</h1>
@@ -629,48 +710,51 @@ const catalogJsonLd = {
                 </div>
 
                 {sku.specialNotices.map((notice) => (
-                  <div class="spec-notice-callout">
+                  <div class="spec-info-callout">
                     <strong>{notice.badge}:</strong> {notice.text}
                   </div>
                 ))}
 
-                <p>{sku.pitch}</p>
+                <p class="modal-lead-pitch">{sku.pitch}</p>
 
                 <dl class="spec-meta-dl">
-                  <dt>License pricing</dt>
+                  <dt>50% off pricing</dt>
                   <dd>
-                    <strong>${sku.pricesUsd.internal} USD Internal</strong> /{" "}
-                    <strong>${sku.pricesUsd.agency} USD Agency</strong>
-                    {sku.individualTotalsUsd && sku.differenceVsIndividualUsd && (
-                      <>
-                        {" "}
-                        (Save ${sku.differenceVsIndividualUsd.internal} Internal / $
-                        {sku.differenceVsIndividualUsd.agency} Agency compared to $
-                        {sku.individualTotalsUsd.internal} / ${sku.individualTotalsUsd.agency}{" "}
-                        bought individually)
-                      </>
-                    )}
+                    <strong>{formatUsd(internalNow)} USD Personal &amp; In-House</strong>{" "}
+                    <s class="price-was">${sku.pricesUsd.internal}</s> (for yourself or inside your
+                    company) &middot;{" "}
+                    <strong>{formatUsd(agencyNow)} USD Client &amp; Agency</strong>{" "}
+                    <s class="price-was">${sku.pricesUsd.agency}</s> (delivering finished reports to
+                    paying clients)
                   </dd>
-                  <dt>Built for</dt>
+                  <dt>Who this is for</dt>
                   <dd>{sku.buyer}</dd>
-                  <dt>Human sign-off</dt>
-                  <dd>{sku.reviewOwner}</dd>
-                  <dt>What is inside</dt>
+                  <dt>What you download</dt>
                   <dd>
-                    {sku.counts.skills} workflow guides &middot; {sku.counts.tools} local Python
-                    check scripts &middot; {sku.counts.evals} worked test cases
+                    Local <code>.zip</code> folder with <strong>{sku.counts.skills} AI guides</strong>{" "}
+                    (<code>HOSTS.md</code>, <code>PORTABLE_EDITION.md</code>, <code>SKILL.md</code>),{" "}
+                    <strong>{sku.counts.tools} offline Python 3.10+ check scripts</strong>, and{" "}
+                    <strong>{sku.counts.evals} built-in sample test cases</strong>.
                   </dd>
-                  {!isCollection && (
+                  <dt>How it runs</dt>
+                  <dd>
+                    Open the unzipped folder in <strong>Claude Code, Cursor, Codex, Windsurf, or
+                    Antigravity</strong> (your AI formats your messy files and runs the Python checks
+                    for you), or paste <code>PORTABLE_EDITION.md</code> into{" "}
+                    <strong>Claude Projects / ChatGPT</strong> and run the Python scripts locally in
+                    Terminal or PowerShell.
+                  </dd>
+                  {!isCollection && suiteNames.length > 0 && (
                     <>
-                      <dt>Suite inclusion</dt>
-                      <dd>{suiteNames.length > 0 ? suiteNames.join(", ") : "Sold individually"}</dd>
+                      <dt>Also in suite</dt>
+                      <dd>{suiteNames.join(", ")}</dd>
                     </>
                   )}
                 </dl>
 
                 {isCollection && (
                   <>
-                    <h2>Included Bundles in This Suite</h2>
+                    <h2>Included Workflow Packs ({sku.members.length})</h2>
                     <ul class="spec-list">
                       {sku.members.map((memberId) => {
                         const member = skusById.get(memberId);
@@ -678,7 +762,7 @@ const catalogJsonLd = {
                           <li>
                             <strong>{member ? member.title : memberId}</strong>
                             {member
-                              ? ` ($${member.pricesUsd.internal} Internal / $${member.pricesUsd.agency} Agency individually)`
+                              ? ` (${formatUsd(computeDiscountedUsd(member.pricesUsd.internal))} In-House / ${formatUsd(computeDiscountedUsd(member.pricesUsd.agency))} Client & Agency individually)`
                               : ""}
                           </li>
                         );
@@ -687,115 +771,134 @@ const catalogJsonLd = {
                   </>
                 )}
 
-                <h2>Files Produced for Your Review</h2>
+                <h2>Spreadsheets &amp; Reports Generated From Your Files</h2>
                 <ul class="spec-list">
                   {!isCollection && (
                     <li>
                       <code>decisions.csv</code>, <code>holds.csv</code> &amp;{" "}
-                      <code>receipt.json</code> &middot; Complete pass/hold breakdown, items waiting
-                      for a human call, source citations, and file verification receipts.
+                      <code>receipt.json</code> &middot; Complete pass/hold breakdown, questionable
+                      rows held for your review, source citations, and verification receipts.
                     </li>
                   )}
-                  {sku.deliverables.map((d) => (
+                  {primaryDeliverables.map((d) => (
                     <li>
                       <code>{d.file}</code> &middot; {d.description}
                     </li>
                   ))}
                 </ul>
+                {extraDeliverables.length > 0 && (
+                  <details class="modal-sub-disclosure">
+                    <summary>
+                      Show {extraDeliverables.length} additional generated output files
+                    </summary>
+                    <ul class="spec-list" style="margin-block-start: 0.5rem;">
+                      {extraDeliverables.map((d) => (
+                        <li>
+                          <code>{d.file}</code> &middot; {d.description}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
 
-                <h2>Included Workflow Steps</h2>
-                <ul class="spec-list">
-                  {sku.modules.map((m) => (
-                    <li>
-                      <code>{m.name}</code> &middot; {m.description}
-                    </li>
-                  ))}
-                </ul>
-
-                <h2>Good to Know Before Buying</h2>
-                <ul class="spec-list">
-                  {sku.limits.map((lim) => (
-                    <li>{lim}</li>
-                  ))}
-                  <li>
-                    Local check scripts run on <strong>Python 3.10 or newer</strong> and work
-                    alongside Claude Code, OpenAI Codex, Google Antigravity, Cursor, Windsurf, Roo
-                    Code, Cline, Claude Projects, or standalone Python.
-                  </li>
-                </ul>
+                <details class="modal-sub-disclosure">
+                  <summary>
+                    Automated check modules ({sku.modules.length}) &amp; input scope boundaries
+                  </summary>
+                  <div class="modal-sub-body">
+                    <p class="modal-split-note">
+                      <strong>How AI + Python split the work:</strong> Your AI assistant uses{" "}
+                      <code>SKILL.md</code> to structure messy spreadsheets or docs into clean tables;
+                      the offline Python 3.10+ modules below verify the math and rules deterministically:
+                    </p>
+                    <ul class="spec-list">
+                      {sku.modules.map((m) => (
+                        <li>
+                          {m.description}{" "}
+                          <span class="muted-code-ref">
+                            (<code>{m.name}</code>)
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="modal-split-note">
+                      <strong>Scope boundaries &amp; human review ({sku.reviewOwner}):</strong>
+                    </p>
+                    <ul class="spec-list">
+                      {sku.limits.map((lim) => (
+                        <li>{lim}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
 
                 <div class="spec-sample-panel">
-                  <strong>Try the Free Sample First</strong>
-                  <p style="margin-block: 0.35rem 0.45rem;">
-                    {sku.cardSampleTeaser} Includes {sku.freeSample.archiveMembers} sample files (
-                    {sku.freeSample.files.join(", ")}) so you can inspect a realistic run before
-                    purchasing.
+                  <strong>Try Free Sample Output First</strong>
+                  <p style="margin-block: 0.3rem 0.55rem;">
+                    {sku.cardSampleTeaser} Contains {sku.freeSample.archiveMembers} example input &amp;
+                    generated preview files ({sku.freeSample.files.join(", ")}) so you can inspect a
+                    finished report before buying. <em>(Reusable AI guides and Python scripts are in
+                    the paid download below.)</em>
                   </p>
-                  <a class="bnd-btn-primary" href={sku.freeSample.publicPath} download>
-                    Download Free Sample ZIP ({formatBytesKiB(sku.freeSample.bytes)})
+                  <a class="bnd-btn-secondary" href={sku.freeSample.publicPath} download>
+                    Try Free Sample Output (.zip, {formatBytesKiB(sku.freeSample.bytes)})
                   </a>
-                  <details style="margin-block-start: 0.55rem;">
-                    <summary style="font-size: 0.78rem; color: var(--bnd-muted);">
-                      Technical file details &amp; checksum
+                  <details style="margin-block-start: 0.5rem;">
+                    <summary style="font-size: 0.76rem; color: var(--bnd-muted); cursor: pointer;">
+                      Optional sample file checksum (SHA-256)
                     </summary>
-                    <p style="margin-block: 0.35rem 0.15rem; font-size: 0.78rem;">
-                      Filename: <code>{sku.freeSample.filename}</code> (
-                      {sku.freeSample.bytes.toLocaleString("en-US")} bytes)
-                    </p>
                     <code class="spec-sha-code">{sku.freeSample.sha256}</code>
                   </details>
                 </div>
 
                 <div class="spec-dialog-footer">
-                  {modalCheckout.hasLiveStripe ? (
-                    <div class="spec-dialog-buy-wrap">
-                      {modalCheckout.internalUrl && (
-                        <a
-                          class="bnd-btn-primary"
-                          href={modalCheckout.internalUrl}
-                          rel="noopener"
-                          data-track-stripe="modal_internal"
-                          data-stripe-sku={sku.id}
-                          data-stripe-title={sku.title}
-                          data-stripe-tier="internal"
-                          data-stripe-price={String(sku.pricesUsd.internal)}
-                        >
-                          Buy Team License (${sku.pricesUsd.internal})
-                        </a>
-                      )}
-                      {modalCheckout.agencyUrl && (
-                        <a
-                          class="bnd-btn-secondary"
-                          href={modalCheckout.agencyUrl}
-                          rel="noopener"
-                          data-track-stripe="modal_agency"
-                          data-stripe-sku={sku.id}
-                          data-stripe-title={sku.title}
-                          data-stripe-tier="agency"
-                          data-stripe-price={String(sku.pricesUsd.agency)}
-                        >
-                          Buy Agency License (${sku.pricesUsd.agency})
-                        </a>
-                      )}
-                    </div>
-                  ) : (
-                    <span style="font-size: 0.82rem; color: var(--bnd-muted);">
-                      Order or license inquiry (${sku.pricesUsd.internal} Internal / $
-                      {sku.pricesUsd.agency} Agency):{" "}
-                      <a
-                        href={`mailto:${SITE_META.email}?subject=${encodeURIComponent(
-                          `${sku.title} License Inquiry`,
-                        )}`}
-                      >
-                        {SITE_META.email}
-                      </a>
-                    </span>
-                  )}
-                  <form method="dialog">
-                    <button type="submit" value="close" class="dialog-close-btn">
-                      Close
-                    </button>
-                  </form>
+                  <div class="spec-dialog-footer-top">
+                    {modalCheckout.hasLiveStripe ? (
+                      <div class="spec-dialog-buy-wrap">
+                        {modalCheckout.internalUrl && (
+                          <a
+                            class="bnd-btn-primary"
+                            href={modalCheckout.internalUrl}
+                            rel="noopener"
+                            data-track-stripe="modal_internal"
+                            data-stripe-sku={sku.id}
+                            data-stripe-title={sku.title}
+                            data-stripe-tier="internal"
+                            data-stripe-price={String(internalNow)}
+                          >
+                            Buy Personal &amp; In-House ({formatUsd(internalNow)})
+                          </a>
+                        )}
+                        {modalCheckout.agencyUrl && (
+                          <a
+                            class="bnd-btn-secondary"
+                            href={modalCheckout.agencyUrl}
+                            rel="noopener"
+                            data-track-stripe="modal_agency"
+                            data-stripe-sku={sku.id}
+                            data-stripe-title={sku.title}
+                            data-stripe-tier="agency"
+                            data-stripe-price={String(agencyNow)}
+                          >
+                            Buy Client &amp; Agency ({formatUsd(agencyNow)})
+                          </a>
+                        )}
+                      </div>
+                    ) : (
+                      <span style="font-size: 0.82rem; color: var(--bnd-muted);">
+                        License inquiry: <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
+                      </span>
+                    )}
+                    <form method="dialog">
+                      <button type="submit" value="close" class="dialog-close-btn">
+                        Close
+                      </button>
+                    </form>
+                  </div>
+                  <p class="modal-stripe-reassure">
+                    50% launch discount (<code>LAUNCH50</code>) is pre-applied on Stripe Checkout
+                    &middot; Redirects right back here for your instant <code>.zip</code> download
+                  </p>
                 </div>
               </div>
             </dialog>
@@ -805,160 +908,398 @@ const catalogJsonLd = {
     </section>
 
     <!-- ====================================================================
-         4. Responsive @container Suite Savings & License Comparison Tables
+         3. Optional 4-Tab Interactive Live Check Sandbox (Below Storefront)
+         ==================================================================== -->
+    <section
+      id="exercises"
+      class="bundles-section"
+      aria-labelledby="exercises-heading"
+      data-track-section="bundles_exercises"
+    >
+      <div class="bundles-section-head">
+        <p class="section-eyebrow">Interactive Demo &middot; See How a Check Flags a Mistake</p>
+        <h2 id="exercises-heading">Try a 30-Second Example From the Free Sample Outputs</h2>
+        <p>
+          Pick any of the four tabs below and click <strong>Hold for Review</strong> or{" "}
+          <strong>Accept</strong> on an item to see how the Python checks catch subtle pricing,
+          email, contract, or release mistakes before sign-off.
+        </p>
+      </div>
+
+      <div class="exercise-tabs-shell" data-exercise-tabs>
+        <div
+          class="exercise-tablist"
+          role="tablist"
+          aria-label="Interactive workflow check examples"
+        >
+          {
+            LIVE_EXERCISES.map((ex, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${ex.id}`}
+                class="exercise-tab-btn"
+                aria-selected={idx === 0 ? "true" : "false"}
+                tabindex={idx === 0 ? "0" : "-1"}
+                data-tab-target={`panel-${ex.id}`}
+              >
+                {EXERCISE_TAB_LABELS[ex.id] ?? ex.stageLabel}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="exercise-panels-stage">
+          {
+            LIVE_EXERCISES.map((ex, idx) => {
+              const linkedBundle = skusById.get(ex.skuId);
+              const linkedPriceNow = linkedBundle
+                ? formatUsd(computeDiscountedUsd(linkedBundle.pricesUsd.internal))
+                : "$29.50";
+              return (
+                <div
+                  role="tabpanel"
+                  id={`panel-${ex.id}`}
+                  aria-labelledby={`tab-${ex.id}`}
+                  hidden={idx === 0 ? undefined : ("until-found" as unknown as boolean)}
+                >
+                  <article class="exercise-card" data-exercise-id={ex.id}>
+                    <div class="exercise-header">
+                      <span class="exercise-stage-tag">{ex.stageLabel}</span>
+                      <span class="exercise-run-meta">{ex.runSummary}</span>
+                    </div>
+                    <h3>{ex.title}</h3>
+                    <p class="exercise-prompt">{ex.promptQuestion}</p>
+
+                    <div class="exercise-records-grid">
+                      {ex.records.map((rec) => {
+                        const isHold = rec.expectedDisposition === "HOLD";
+                        return (
+                          <div
+                            class="intake-record"
+                            data-record-card
+                            data-record-id={rec.recordId}
+                            data-expected={rec.expectedDisposition}
+                            data-revealed="false"
+                          >
+                            <div>
+                              <div class="record-head-line">
+                                <span class="record-id-pill">{rec.recordId}</span>
+                                <span class="record-title">{rec.heading}</span>
+                              </div>
+                              <code class="record-citation">{rec.citation}</code>
+
+                              <dl class="record-fields-compact">
+                                {rec.fields.map((f) => (
+                                  <div class="record-kv-row">
+                                    <dt>{f.label}</dt>
+                                    <dd>{f.value}</dd>
+                                  </div>
+                                ))}
+                              </dl>
+                            </div>
+
+                            <div class="record-interaction">
+                              <div class="record-actions">
+                                <button
+                                  type="button"
+                                  class="predict-btn predict-btn--hold"
+                                  data-predict-btn="HOLD"
+                                  aria-pressed="false"
+                                  aria-label={`Predict Hold for Review on ${rec.recordId}`}
+                                >
+                                  Hold for Review
+                                </button>
+                                <button
+                                  type="button"
+                                  class="predict-btn predict-btn--accept"
+                                  data-predict-btn="ACCEPTED"
+                                  aria-pressed="false"
+                                  aria-label={`Predict Accept on ${rec.recordId}`}
+                                >
+                                  Accept
+                                </button>
+                              </div>
+
+                              <div
+                                class={`record-verdict ${
+                                  isHold ? "record-verdict--hold" : "record-verdict--accept"
+                                }`}
+                                data-verdict-box
+                                hidden
+                              >
+                                <div class="verdict-badges">
+                                  <span
+                                    class={
+                                      isHold
+                                        ? "verdict-status-tag--hold"
+                                        : "verdict-status-tag--accept"
+                                    }
+                                  >
+                                    {isHold ? "Held for review" : "Cleared"} &middot;{" "}
+                                    {rec.reasonCode}
+                                  </span>
+                                  <span class="verdict-call-feedback" data-call-feedback></span>
+                                </div>
+                                <p class="verdict-headline">{rec.verdictHeadline}</p>
+                                <p class="verdict-body">{rec.explanation}</p>
+                                <p class="verdict-clearing">
+                                  <strong>How to resolve:</strong> {rec.clearingEvidence}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div class="exercise-footer">
+                      <div class="exercise-sample-row">
+                        <button
+                          type="button"
+                          class="bnd-btn-primary"
+                          data-open-dialog={`dialog-${ex.skuId}`}
+                          data-track-action="bundle_modal_open"
+                          data-track-placement={`exercise_${ex.skuId}`}
+                        >
+                          View {linkedBundle ? linkedBundle.title : "Pack"} ({linkedPriceNow}) &rarr;
+                        </button>
+                        <a class="util-btn" href={ex.sample.publicPath} download>
+                          Sample Output .zip ({formatBytesKiB(ex.sample.bytes)})
+                        </a>
+                      </div>
+
+                      <div class="exercise-util-btns">
+                        <button type="button" class="util-btn" data-exercise-reveal>
+                          Show all answers
+                        </button>
+                        <button type="button" class="util-btn" data-exercise-reset>
+                          Reset
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. Plain-English Licensing Cards & Suite Comparison
          ==================================================================== -->
     <section
       id="suites-and-licenses"
       class="bundles-section"
       aria-labelledby="suites-licenses-heading"
+      data-track-section="bundles_licensing"
     >
       <div class="bundles-section-head">
-        <p class="section-eyebrow">Pricing &amp; Licensing</p>
-        <h2 id="suites-licenses-heading">Multi-Bundle Suite Savings &amp; License Comparison</h2>
+        <p class="section-eyebrow">One-Time Licensing &amp; Suite Savings</p>
+        <h2 id="suites-licenses-heading">Which License Do I Need?</h2>
         <p>
-          All prices are one-time purchases in USD. Suite savings compare the suite price against
-          buying every included bundle separately at the same tier.
+          Every purchase is a one-time payment in USD with no recurring subscription. Pick based on
+          whether the finished reports stay inside your own business or go to paying clients:
         </p>
       </div>
 
-      <div
-        tabindex="0"
-        role="region"
-        aria-labelledby="suite-table-caption"
-        class="table-wrapper bundles-table-wrap"
-      >
-        <table class="suite-compare-table">
-          <caption id="suite-table-caption">
-            Multi-bundle suite pricing, included bundles, and savings compared to individual purchase
-            (USD)
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Suite</th>
-              <th scope="col">Included workflow bundles</th>
-              <th scope="col">Internal</th>
-              <th scope="col">Agency</th>
-              <th scope="col">Bought separately</th>
-              <th scope="col">Bundle savings</th>
-              <th scope="col">Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              SUITE_COMPARISON_ROWS.map((row) => (
-                <tr>
-                  <th scope="row">{row.title}</th>
-                  <td>{row.membersLabel}</td>
-                  <td>${row.internalUsd}</td>
-                  <td>${row.agencyUsd}</td>
-                  <td>{row.individualTotalsLabel}</td>
-                  <td>{row.differenceLabel}</td>
-                  <td>{row.notes}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
+      <div class="license-cards-two-col">
+        <div class="license-summary-card">
+          <h3>Personal &amp; In-House License</h3>
+          <p class="license-card-price">
+            50% Off Launch: <strong>$19.50&ndash;$39.50</strong> per pack &middot;{" "}
+            <strong>$84.50&ndash;$99.50</strong> per suite
+          </p>
+          <ul>
+            <li>For solo builders, founders, analysts, or in-house employees.</li>
+            <li>1 person running the pack on your own company&rsquo;s spreadsheets, docs, or repos.</li>
+            <li>Share the generated spreadsheets and checked reports freely with your teammates.</li>
+          </ul>
+        </div>
+        <div class="license-summary-card">
+          <h3>Client &amp; Agency License</h3>
+          <p class="license-card-price">
+            50% Off Launch: <strong>$49.50&ndash;$99.50</strong> per pack &middot;{" "}
+            <strong>$164.50&ndash;$199.50</strong> per suite
+          </p>
+          <ul>
+            <li>For freelancers, fractional CFOs, consultants, bookkeepers, and agencies.</li>
+            <li>Run checks across multiple client engagements with your staff or contractors.</li>
+            <li>Deliver finished spreadsheets, audits, and reports directly to paying clients.</li>
+          </ul>
+        </div>
       </div>
 
-      <div
-        tabindex="0"
-        role="region"
-        aria-labelledby="license-table-caption"
-        class="table-wrapper bundles-table-wrap"
-      >
-        <table class="license-compare-table">
-          <caption id="license-table-caption">
-            Internal vs. Agency license summary (full terms included in LICENSE_INTERNAL.md and
-            LICENSE_AGENCY.md)
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">How you plan to use the bundle</th>
-              <th scope="col">Internal license</th>
-              <th scope="col">Agency license</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              LICENSE_GRANT_ROWS.map((row) => (
-                <tr>
-                  <th scope="row">{row.use}</th>
-                  <td>{row.internal}</td>
-                  <td>{row.agency}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
+      <div class="bundles-accordion" style="margin-block-end: 1rem;">
+        <details class="bundle-disclosure" data-track-details="license_grant_table">
+          <summary>Full Personal &amp; In-House vs. Client &amp; Agency license comparison table</summary>
+          <div class="bundle-disclosure-body">
+            <div
+              tabindex="0"
+              role="region"
+              aria-labelledby="license-table-caption"
+              class="table-wrapper bundles-table-wrap"
+              style="margin-block: 0;"
+            >
+              <table class="license-compare-table">
+                <caption id="license-table-caption">
+                  Personal &amp; In-House vs. Client &amp; Agency license summary (full terms in
+                  LICENSE_INTERNAL.md and LICENSE_AGENCY.md)
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">How you plan to use the bundle</th>
+                    <th scope="col">Personal &amp; In-House</th>
+                    <th scope="col">Client &amp; Agency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    LICENSE_GRANT_ROWS.map((row) => (
+                      <tr>
+                        <th scope="row">{row.use}</th>
+                        <td>{row.internal}</td>
+                        <td>{row.agency}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="bundle-disclosure" data-track-details="suite_comparison_table">
+          <summary>Compare all 5 multi-pack suites side by side (50% launch discount applied)</summary>
+          <div class="bundle-disclosure-body">
+            <div
+              tabindex="0"
+              role="region"
+              aria-labelledby="suite-table-caption"
+              class="table-wrapper bundles-table-wrap"
+              style="margin-block: 0;"
+            >
+              <table class="suite-compare-table">
+                <caption id="suite-table-caption">
+                  Multi-pack suite 50%-off launch pricing and included workflow packs (USD)
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Suite</th>
+                    <th scope="col">Included workflow packs</th>
+                    <th scope="col">In-House (50% off)</th>
+                    <th scope="col">Client / Agency (50% off)</th>
+                    <th scope="col">Regular price</th>
+                    <th scope="col">Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    SUITE_COMPARISON_ROWS.map((row) => (
+                      <tr>
+                        <th scope="row">{row.title}</th>
+                        <td>{row.membersLabel}</td>
+                        <td>
+                          <strong>{formatUsd(computeDiscountedUsd(row.internalUsd))}</strong>
+                        </td>
+                        <td>
+                          <strong>{formatUsd(computeDiscountedUsd(row.agencyUsd))}</strong>
+                        </td>
+                        <td>
+                          <s>${row.internalUsd}</s> / <s>${row.agencyUsd}</s>
+                        </td>
+                        <td>{row.notes}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </div>
 
-      <div class="disclosure-banner">
+      <div class="neutral-info-banner">
         <p>
-          <strong>Shared bundle note:</strong> The{" "}
+          <strong>Shared pack note:</strong> The{" "}
           <em>E-Commerce &amp; Marketplace Payout Reconciliation Kit</em> is included in both the{" "}
           <em>Commerce &amp; Wholesale Operations Suite</em> and the{" "}
-          <em>Finance, Bookkeeping &amp; Cloud Cost Suite</em>. If you already own one of those
-          suites, keep that shared bundle in mind before adding the second.
+          <em>Finance, Bookkeeping &amp; Cloud Cost Suite</em>.
         </p>
         <p>
-          <strong>Open-licensed study reference note:</strong> The{" "}
-          <em>Multi-Agent Orchestration, Session Memory &amp; Algorithm Kit</em> (included in the{" "}
-          <em>Software Engineering &amp; AI Operations Suite</em>) bundles an educational computer
-          science directory (<code>references/cs_foundations/</code>) under the{" "}
+          <strong>Open-licensed study reference:</strong> The{" "}
+          <em>Multi-Agent Orchestration, Session Memory &amp; Algorithm Kit</em> (also inside the{" "}
+          <em>Software Engineering &amp; AI Operations Suite</em>) includes an educational computer
+          science folder (<code>references/cs_foundations/</code>) under{" "}
           <a href={CATALOG_META.ccBySaUrl} rel="noopener">
             Creative Commons ShareAlike 4.0 (CC BY-SA 4.0)
-          </a>{" "}
-          open license. Commercial bundle restrictions do not apply to that open-licensed folder.
+          </a>.
         </p>
       </div>
     </section>
 
     <!-- ====================================================================
-         5. Supported AI Tools & FAQ
+         5. Supported AI Tools Chip Bar & Pre-Purchase FAQ
          ==================================================================== -->
-    <section id="disclosures" class="bundles-section" aria-labelledby="disclosures-heading">
+    <section
+      id="disclosures"
+      class="bundles-section"
+      aria-labelledby="disclosures-heading"
+      data-track-section="bundles_faq"
+    >
       <div class="bundles-section-head">
         <p class="section-eyebrow">Compatibility &amp; Common Questions</p>
-        <h2 id="disclosures-heading">Supported AI Environments &amp; Pre-Purchase FAQ</h2>
+        <h2 id="disclosures-heading">Supported AI Tools &amp; Pre-Purchase FAQ</h2>
         <p>
-          Every package includes plain-text workflow instructions plus local Python 3.10+ check
-          scripts so you can pair it with your preferred coding agent or chat workspace.
+          Every download includes plain-Markdown instructions plus zero-dependency Python 3.10+
+          scripts so your data stays 100% offline on your machine.
         </p>
       </div>
 
-      <div
-        tabindex="0"
-        role="region"
-        aria-labelledby="host-table-caption"
-        class="table-wrapper bundles-table-wrap"
-      >
-        <table class="host-compare-table">
-          <caption id="host-table-caption">
-            Supported AI coding assistants, chat workspaces, and local Python setup
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">AI tool or environment</th>
-              <th scope="col">Package format</th>
-              <th scope="col">What is included</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              HOST_COMPATIBILITY.map((h) => (
-                <tr>
-                  <th scope="row">{h.host}</th>
-                  <td>{h.mode}</td>
-                  <td>{h.evidence}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
+      <ul class="host-chip-bar" role="list" aria-label="Supported AI tools and runtimes">
+        {HOST_COMPATIBILITY.map((h) => <li class="host-chip">{h.host}</li>)}
+      </ul>
 
       <div class="bundles-accordion">
+        <details class="bundle-disclosure" data-track-details="host_compatibility_table">
+          <summary>See exact folder &amp; setup format for all 9 supported AI tools</summary>
+          <div class="bundle-disclosure-body">
+            <div
+              tabindex="0"
+              role="region"
+              aria-labelledby="host-table-caption"
+              class="table-wrapper bundles-table-wrap"
+              style="margin-block: 0;"
+            >
+              <table class="host-compare-table">
+                <caption id="host-table-caption">
+                  Supported AI coding assistants, chat workspaces, and local Python 3.10+ setup
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">AI tool or environment</th>
+                    <th scope="col">Package format</th>
+                    <th scope="col">What is included</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    HOST_COMPATIBILITY.map((h) => (
+                      <tr>
+                        <th scope="row">{h.host}</th>
+                        <td>{h.mode}</td>
+                        <td>{h.evidence}</td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
         {
           BUNDLE_FAQS.map((item, idx) => (
             <details class="bundle-disclosure" open={idx === 0}>
@@ -975,7 +1316,7 @@ const catalogJsonLd = {
         Companion systems book: <a href="/books/">Engineering Long-Horizon AI Agents</a> &middot;
         Open-source repository scope gate:{" "}
         <a href={SITE_META.briefGuardRepoUrl}><code>brief-guard</code></a> &middot; Questions or
-        team licensing: <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>.
+        support: <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>.
       </p>
     </section>
   </div>
@@ -986,14 +1327,85 @@ const catalogJsonLd = {
       if (announcer) announcer.textContent = msg;
     };
 
-    // 0. Post-Checkout Return Confirmation Banner (?checkout=success&sku=ID&tier=internal|agency)
+    // 0. Resilient Post-Checkout Return Banner (72-hour localStorage persistence + guarded Dismiss)
+    const ORDER_STORAGE_KEY = "akb_active_order_v1";
+    const SEVENTY_TWO_HOURS_MS = 72 * 3600 * 1000;
+    const SESSION_RE = /^cs_(?:live|test)_[A-Za-z0-9_]{8,140}$/;
+
+    interface SavedOrderClaim {
+      sessionId: string;
+      sku: string;
+      tier: string;
+      savedAt: number;
+      downloaded: boolean;
+    }
+
+    function readSavedOrder(): SavedOrderClaim | null {
+      try {
+        const raw = window.localStorage.getItem(ORDER_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw) as Partial<SavedOrderClaim>;
+        if (
+          typeof parsed.sessionId !== "string" ||
+          !SESSION_RE.test(parsed.sessionId) ||
+          typeof parsed.savedAt !== "number" ||
+          Date.now() - parsed.savedAt > SEVENTY_TWO_HOURS_MS
+        ) {
+          window.localStorage.removeItem(ORDER_STORAGE_KEY);
+          return null;
+        }
+        return {
+          sessionId: parsed.sessionId,
+          sku: typeof parsed.sku === "string" ? parsed.sku : "",
+          tier: typeof parsed.tier === "string" ? parsed.tier : "",
+          savedAt: parsed.savedAt,
+          downloaded: Boolean(parsed.downloaded),
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function writeSavedOrder(order: SavedOrderClaim) {
+      try {
+        window.localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(order));
+      } catch {
+        // Private browsing fallback: URL params remain functional
+      }
+    }
+
     const checkoutBanner = document.getElementById("stripe-checkout-banner");
     if (checkoutBanner) {
       const searchParams = new URLSearchParams(window.location.search);
-      if (searchParams.get("checkout") === "success") {
-        const rawSku = (searchParams.get("sku") ?? "").trim().toUpperCase();
-        const rawTier = (searchParams.get("tier") ?? "").trim().toLowerCase();
-        const rawSession = (searchParams.get("session_id") ?? "").trim();
+      const isUrlReturn = searchParams.get("checkout") === "success";
+      const savedOrder = readSavedOrder();
+
+      const activeSession = isUrlReturn
+        ? (searchParams.get("session_id") ?? "").trim()
+        : (savedOrder?.sessionId ?? "");
+      const rawSku = (
+        isUrlReturn ? (searchParams.get("sku") ?? "") : (savedOrder?.sku ?? "")
+      )
+        .trim()
+        .toUpperCase();
+      const rawTier = (
+        isUrlReturn ? (searchParams.get("tier") ?? "") : (savedOrder?.tier ?? "")
+      )
+        .trim()
+        .toLowerCase();
+
+      if (isUrlReturn || savedOrder) {
+        let hasDownloaded = Boolean(savedOrder?.downloaded);
+        if (isUrlReturn && SESSION_RE.test(activeSession)) {
+          writeSavedOrder({
+            sessionId: activeSession,
+            sku: rawSku,
+            tier: rawTier,
+            savedAt: Date.now(),
+            downloaded: hasDownloaded,
+          });
+        }
+
         let skuTitles: Record<string, string> = {};
         try {
           skuTitles = JSON.parse(checkoutBanner.dataset.skuTitles ?? "{}");
@@ -1006,7 +1418,7 @@ const catalogJsonLd = {
           rawTier === "agency"
             ? "Client & Agency License"
             : rawTier === "internal"
-              ? "Team (Internal) License"
+              ? "Personal & In-House License"
               : "Selected License";
         const headingEl = document.getElementById("checkout-return-heading");
         const summaryEl = document.getElementById("checkout-return-summary");
@@ -1017,18 +1429,19 @@ const catalogJsonLd = {
             : "Thank you for your Agent Knowledge Bundles order";
         }
         if (summaryEl) {
-          const refNote =
-            /^cs_(?:live|test)_[A-Za-z0-9_]{8,120}$/.test(rawSession)
-              ? ` Stripe reference ending in ...${rawSession.slice(-8)}.`
-              : "";
-          summaryEl.textContent = `Stripe recorded your ${tierLabel} (Edition 1.0.0) and sent your tax receipt to your checkout email.${refNote}`;
+          const refNote = SESSION_RE.test(activeSession)
+            ? ` Reference ending in ...${activeSession.slice(-8)}.`
+            : "";
+          summaryEl.textContent = `Your ${tierLabel} (Edition 1.0.0) is active on this browser for 72 hours so you can download or re-download your .zip package below.${refNote}`;
         }
 
         checkoutBanner.hidden = false;
+        if (isUrlReturn) {
+          checkoutBanner.focus({ preventScroll: false });
+        }
 
-        // Automatic Cloudflare Worker + Private R2 entitlement verification & instant download
         const workerOrigin = (checkoutBanner.dataset.fulfillmentOrigin ?? "").trim();
-        const isValidSession = /^cs_(?:live|test)_[A-Za-z0-9_]{8,140}$/.test(rawSession);
+        const isValidSession = SESSION_RE.test(activeSession);
         const claimBox = document.getElementById("checkout-claim-box");
         const claimStatus = document.getElementById("checkout-claim-status");
         const downloadLink = document.getElementById(
@@ -1037,15 +1450,29 @@ const catalogJsonLd = {
         const shaWrap = document.getElementById("checkout-sha-wrap");
         const shaCode = document.getElementById("checkout-sha-code");
 
+        downloadLink?.addEventListener("click", () => {
+          hasDownloaded = true;
+          if (SESSION_RE.test(activeSession)) {
+            writeSavedOrder({
+              sessionId: activeSession,
+              sku: rawSku,
+              tier: rawTier,
+              savedAt: savedOrder?.savedAt ?? Date.now(),
+              downloaded: true,
+            });
+          }
+        });
+
         if (workerOrigin && isValidSession && claimBox && claimStatus && downloadLink) {
           claimBox.hidden = false;
-          claimStatus.textContent = "Verifying your Stripe payment and preparing your private download link...";
+          claimStatus.textContent =
+            "Verifying your Stripe checkout and unlocking your .zip download...";
 
           (async () => {
             try {
               const trustedWorker = new URL(workerOrigin);
               const claimEndpoint = new URL("/claim", trustedWorker.origin);
-              claimEndpoint.searchParams.set("session_id", rawSession);
+              claimEndpoint.searchParams.set("session_id", activeSession);
 
               const resp = await fetch(claimEndpoint.toString(), {
                 method: "GET",
@@ -1053,28 +1480,34 @@ const catalogJsonLd = {
               });
               const payload = await resp.json();
 
-              if (!resp.ok || !payload || payload.ok !== true || typeof payload.downloadUrl !== "string") {
+              if (
+                !resp.ok ||
+                !payload ||
+                payload.ok !== true ||
+                typeof payload.downloadUrl !== "string"
+              ) {
                 claimStatus.textContent =
                   typeof payload?.message === "string"
                     ? payload.message
-                    : "Automatic download verification is still processing. Refresh in a few seconds or email support below.";
+                    : "Automatic download verification is still finishing. Refresh in a few seconds or email support below.";
                 return;
               }
 
               const parsedDl = new URL(payload.downloadUrl);
               if (parsedDl.protocol !== "https:" || parsedDl.origin !== trustedWorker.origin) {
-                claimStatus.textContent = "Download origin check failed. Please contact support with your receipt.";
+                claimStatus.textContent =
+                  "Download origin check failed. Please email support with your Stripe receipt.";
                 return;
               }
 
               const sizeMb =
                 typeof payload.bytes === "number" && payload.bytes > 0
-                  ? ` (${(payload.bytes / (1024 * 1024)).toFixed(2)} MB)`
+                  ? `, ${(payload.bytes / (1024 * 1024)).toFixed(2)} MB`
                   : "";
               const verifiedTitle =
                 typeof payload.title === "string" && payload.title.length > 0
                   ? payload.title
-                  : matchedTitle ?? "Your bundle";
+                  : (matchedTitle ?? "Your bundle");
               const verifiedLicense =
                 typeof payload.licenseLabel === "string" && payload.licenseLabel.length > 0
                   ? payload.licenseLabel
@@ -1083,12 +1516,17 @@ const catalogJsonLd = {
               if (headingEl) {
                 headingEl.textContent = `Ready to download: ${verifiedTitle}`;
               }
-              claimStatus.textContent = `Payment verified (${verifiedLicense}, Edition 1.0.0). Your signed download button is ready:`;
+              claimStatus.textContent = `Verified (${verifiedLicense}, Edition 1.0.0). Click below to save your .zip folder:`;
               downloadLink.href = parsedDl.toString();
-              downloadLink.textContent = `Download Your Release Package${sizeMb}`;
+              downloadLink.textContent = `Download Your Bundle (.zip${sizeMb})`;
               downloadLink.hidden = false;
 
-              if (shaWrap && shaCode && typeof payload.sha256 === "string" && /^[0-9a-f]{64}$/i.test(payload.sha256)) {
+              if (
+                shaWrap &&
+                shaCode &&
+                typeof payload.sha256 === "string" &&
+                /^[0-9a-f]{64}$/i.test(payload.sha256)
+              ) {
                 shaCode.textContent = payload.sha256;
                 shaWrap.hidden = false;
               }
@@ -1096,14 +1534,25 @@ const catalogJsonLd = {
               announce(`Your download for ${verifiedTitle} is ready.`);
             } catch {
               claimStatus.textContent =
-                "Could not reach the instant download service. Refresh this page or email support with your Stripe receipt.";
+                "Could not reach the instant download service. Refresh this page or email support with your receipt.";
             }
           })();
         }
 
         const dismissBtn = document.getElementById("checkout-return-dismiss");
         dismissBtn?.addEventListener("click", () => {
+          if (
+            !hasDownloaded &&
+            !window.confirm(
+              "Have you saved your .zip download yet? Dismissing hides this quick-download banner on this browser.",
+            )
+          ) {
+            return;
+          }
           checkoutBanner.hidden = true;
+          try {
+            window.localStorage.removeItem(ORDER_STORAGE_KEY);
+          } catch {}
           const cleanUrl = new URL(window.location.href);
           cleanUrl.searchParams.delete("checkout");
           cleanUrl.searchParams.delete("sku");
@@ -1114,7 +1563,154 @@ const catalogJsonLd = {
       }
     }
 
-    // 1. Interactive "Predict-the-Held-Record" Exercises
+    // 1. Storefront CSS Dual-Anchor License Switch + Domain Filter + Search
+    const catalogSection = document.getElementById("catalog");
+    const licenseRadios = Array.from(
+      document.querySelectorAll<HTMLInputElement>('input[name="catalog-license-tier"]'),
+    );
+    if (catalogSection && licenseRadios.length > 0) {
+      catalogSection.dataset.licenseReady = "true";
+      const syncLicenseTier = (tier: string, shouldAnnounce: boolean) => {
+        const normalized = tier === "agency" ? "agency" : "internal";
+        catalogSection.dataset.licenseView = normalized;
+        if (shouldAnnounce) {
+          announce(
+            normalized === "agency"
+              ? "Showing Client and Agency license buttons (50% launch discount applied)."
+              : "Showing Personal and In-House license buttons (50% launch discount applied).",
+          );
+        }
+      };
+      const initialChecked = licenseRadios.find((r) => r.checked)?.value ?? "internal";
+      syncLicenseTier(initialChecked, false);
+      for (const radio of licenseRadios) {
+        radio.addEventListener("change", () => {
+          if (radio.checked) syncLicenseTier(radio.value, true);
+        });
+      }
+    }
+
+    let activeStage = "all";
+    let activeQuery = "";
+
+    const stageButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-stage-filter]"),
+    );
+    const queryInput = document.querySelector<HTMLInputElement>("#bundle-query");
+    const countLabel = document.getElementById("catalog-count");
+    const stageSections = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-stage-section]"),
+    );
+    const skuCards = Array.from(document.querySelectorAll<HTMLElement>("[data-sku-card]"));
+
+    function applyCatalogFilters(shouldAnnounce: boolean) {
+      const q = activeQuery.trim().toLowerCase();
+      let visibleSuites = 0;
+      let visibleBundles = 0;
+
+      for (const card of skuCards) {
+        const cardStages = (card.dataset.skuStage ?? "").split(/\s+/);
+        const cardKind = card.dataset.skuKind ?? "";
+        const cardSearch = card.dataset.skuSearch ?? "";
+
+        const matchesStage = activeStage === "all" || cardStages.includes(activeStage);
+        const matchesQuery = q === "" || cardSearch.includes(q);
+
+        const visible = matchesStage && matchesQuery;
+        card.hidden = !visible;
+        if (visible) {
+          if (cardKind === "collection") visibleSuites += 1;
+          else visibleBundles += 1;
+        }
+      }
+
+      for (const section of stageSections) {
+        const anyVisible = section.querySelector("[data-sku-card]:not([hidden])") !== null;
+        section.hidden = !anyVisible;
+      }
+
+      const total = visibleSuites + visibleBundles;
+      const summary =
+        total === 29
+          ? "Showing all 29 packages (5 suites and 24 individual packs)."
+          : `Showing ${total} matching package${total === 1 ? "" : "s"} (${visibleSuites} suite${
+              visibleSuites === 1 ? "" : "s"
+            }, ${visibleBundles} pack${visibleBundles === 1 ? "" : "s"}).`;
+
+      if (countLabel) countLabel.textContent = summary;
+      if (shouldAnnounce) announce(summary);
+    }
+
+    for (const btn of stageButtons) {
+      btn.addEventListener("click", () => {
+        activeStage = btn.dataset.stageFilter ?? "all";
+        for (const b of stageButtons) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        }
+        applyCatalogFilters(true);
+      });
+    }
+
+    if (queryInput) {
+      let debounceTimer: number | undefined;
+      queryInput.addEventListener("input", () => {
+        activeQuery = queryInput.value;
+        applyCatalogFilters(false);
+        window.clearTimeout(debounceTimer);
+        debounceTimer = window.setTimeout(() => applyCatalogFilters(true), 350);
+      });
+    }
+
+    // 2. 4-Tab Interactive Live Check Sandbox (Modern Web Guidance tabs + hidden="until-found")
+    const tabShell = document.querySelector<HTMLElement>("[data-exercise-tabs]");
+    if (tabShell) {
+      const tabs = Array.from(tabShell.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = Array.from(tabShell.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+      const selectTab = (nextTab: HTMLButtonElement, moveFocus: boolean) => {
+        const targetId = nextTab.dataset.tabTarget ?? "";
+        for (const tab of tabs) {
+          const isSelected = tab === nextTab;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+          tab.tabIndex = isSelected ? 0 : -1;
+        }
+        for (const panel of panels) {
+          if (panel.id === targetId) {
+            panel.hidden = false;
+          } else {
+            panel.setAttribute("hidden", "until-found");
+          }
+        }
+        nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        if (moveFocus) nextTab.focus();
+      };
+
+      for (const tab of tabs) {
+        tab.addEventListener("click", () => selectTab(tab, false));
+        tab.addEventListener("keydown", (event) => {
+          const idx = tabs.indexOf(tab);
+          if (idx === -1) return;
+          let nextIdx = -1;
+          if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") nextIdx = 0;
+          else if (event.key === "End") nextIdx = tabs.length - 1;
+          if (nextIdx !== -1) {
+            event.preventDefault();
+            const candidate = tabs[nextIdx];
+            if (candidate) selectTab(candidate, true);
+          }
+        });
+      }
+
+      for (const panel of panels) {
+        panel.addEventListener("beforematch", () => {
+          const matchingTab = tabs.find((t) => t.dataset.tabTarget === panel.id);
+          if (matchingTab) selectTab(matchingTab, false);
+        });
+      }
+    }
+
     function revealRecordCard(card: HTMLElement, chosen: "HOLD" | "ACCEPTED" | null) {
       const expected = card.dataset.expected === "HOLD" ? "HOLD" : "ACCEPTED";
       const recordId = card.dataset.recordId ?? "item";
@@ -1189,93 +1785,6 @@ const catalogJsonLd = {
       });
     }
 
-    // 2. Filterable 29-Package Catalog (Category + Format + Search)
-    let activeStage = "all";
-    let activeKind = "all";
-    let activeQuery = "";
-
-    const stageButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>("[data-stage-filter]"),
-    );
-    const kindButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>("[data-kind-filter]"),
-    );
-    const queryInput = document.querySelector<HTMLInputElement>("#bundle-query");
-    const countLabel = document.getElementById("catalog-count");
-    const stageSections = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-stage-section]"),
-    );
-    const skuCards = Array.from(document.querySelectorAll<HTMLElement>("[data-sku-card]"));
-
-    function applyCatalogFilters(shouldAnnounce: boolean) {
-      const q = activeQuery.trim().toLowerCase();
-      let visibleSuites = 0;
-      let visibleBundles = 0;
-
-      for (const card of skuCards) {
-        const cardStage = card.dataset.skuStage ?? "";
-        const cardKind = card.dataset.skuKind ?? "";
-        const cardSearch = card.dataset.skuSearch ?? "";
-
-        const matchesStage = activeStage === "all" || cardStage === activeStage;
-        const matchesKind = activeKind === "all" || cardKind === activeKind;
-        const matchesQuery = q === "" || cardSearch.includes(q);
-
-        const visible = matchesStage && matchesKind && matchesQuery;
-        card.hidden = !visible;
-        if (visible) {
-          if (cardKind === "collection") visibleSuites += 1;
-          else visibleBundles += 1;
-        }
-      }
-
-      for (const section of stageSections) {
-        const anyVisible = section.querySelector("[data-sku-card]:not([hidden])") !== null;
-        section.hidden = !anyVisible;
-      }
-
-      const total = visibleSuites + visibleBundles;
-      const summary =
-        total === 29
-          ? "Showing all 29 packages (5 suites and 24 individual bundles)."
-          : `Showing ${total} matching package${total === 1 ? "" : "s"} (${visibleSuites} suite${
-              visibleSuites === 1 ? "" : "s"
-            }, ${visibleBundles} bundle${visibleBundles === 1 ? "" : "s"}).`;
-
-      if (countLabel) countLabel.textContent = summary;
-      if (shouldAnnounce) announce(summary);
-    }
-
-    for (const btn of stageButtons) {
-      btn.addEventListener("click", () => {
-        activeStage = btn.dataset.stageFilter ?? "all";
-        for (const b of stageButtons) {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        }
-        applyCatalogFilters(true);
-      });
-    }
-
-    for (const btn of kindButtons) {
-      btn.addEventListener("click", () => {
-        activeKind = btn.dataset.kindFilter ?? "all";
-        for (const b of kindButtons) {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        }
-        applyCatalogFilters(true);
-      });
-    }
-
-    if (queryInput) {
-      let debounceTimer: number | undefined;
-      queryInput.addEventListener("input", () => {
-        activeQuery = queryInput.value;
-        applyCatalogFilters(false);
-        window.clearTimeout(debounceTimer);
-        debounceTimer = window.setTimeout(() => applyCatalogFilters(true), 350);
-      });
-    }
-
     // 3. Native <dialog closedby="any"> Modal Invokers + Mandatory closedBy Fallback
     document.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target : null;
@@ -1295,7 +1804,6 @@ const catalogJsonLd = {
       });
     }
 
-    // Mandatory Modern Web Guidance fallback for browsers without native <dialog closedby>
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       const isOutsideDialog = (event: MouseEvent, dialog: HTMLDialogElement): boolean => {
         const rect = dialog.getBoundingClientRect();

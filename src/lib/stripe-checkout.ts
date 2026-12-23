@@ -14,6 +14,22 @@ export interface ResolvedSkuCheckout {
   readonly agencyUrl: string | null;
 }
 
+export const ACTIVE_LAUNCH_DISCOUNT = {
+  enabled: true,
+  percentOff: 50,
+  promoCode: "LAUNCH50",
+  badgeLabel: "50% Launch Discount",
+} as const;
+
+export function computeDiscountedUsd(regularUsd: number): number {
+  if (!ACTIVE_LAUNCH_DISCOUNT.enabled) return regularUsd;
+  return Math.round(regularUsd * 100 * (1 - ACTIVE_LAUNCH_DISCOUNT.percentOff / 100)) / 100;
+}
+
+export function formatUsd(amountUsd: number): string {
+  return Number.isInteger(amountUsd) ? `$${amountUsd}` : `$${amountUsd.toFixed(2)}`;
+}
+
 const TRUSTED_STRIPE_CHECKOUT_URL = "https://buy.stripe.com";
 
 interface OriginLike {
@@ -56,6 +72,13 @@ export function isValidStripePaymentLink(candidate: string | null | undefined): 
     const slugPath = parsed.pathname.replace(/^\/+/, "");
     if (!/^(?:test_)?[A-Za-z0-9]{6,64}$/.test(slugPath)) {
       return false;
+    }
+
+    // Allow only empty query string or a safe prefilled_promo_code parameter
+    for (const [key, val] of parsed.searchParams.entries()) {
+      if (key !== "prefilled_promo_code" || !/^[A-Za-z0-9_-]{3,40}$/.test(val)) {
+        return false;
+      }
     }
 
     return true;
@@ -101,10 +124,22 @@ export const STRIPE_PAYMENT_LINKS: Readonly<Record<string, SkuStripeLinks>> = {
   B24: { internalUrl: "https://buy.stripe.com/28EfZi6xt1OEctQ6TG5wI0U", agencyUrl: "https://buy.stripe.com/3cI28sf3ZeBqgK66TG5wI0V" },
 };
 
+function attachLaunchPromo(url: string | null): string | null {
+  if (!url) return null;
+  if (!ACTIVE_LAUNCH_DISCOUNT.enabled) return url;
+  const parsed = new URL(url);
+  parsed.searchParams.set("prefilled_promo_code", ACTIVE_LAUNCH_DISCOUNT.promoCode);
+  return parsed.toString();
+}
+
 export function resolveSkuStripeCheckout(skuId: string): ResolvedSkuCheckout {
   const entry = STRIPE_PAYMENT_LINKS[skuId];
-  const internalUrl = entry && isValidStripePaymentLink(entry.internalUrl) ? entry.internalUrl.trim() : null;
-  const agencyUrl = entry && isValidStripePaymentLink(entry.agencyUrl) ? entry.agencyUrl.trim() : null;
+  const rawInternal =
+    entry && isValidStripePaymentLink(entry.internalUrl) ? entry.internalUrl.trim() : null;
+  const rawAgency =
+    entry && isValidStripePaymentLink(entry.agencyUrl) ? entry.agencyUrl.trim() : null;
+  const internalUrl = attachLaunchPromo(rawInternal);
+  const agencyUrl = attachLaunchPromo(rawAgency);
   return {
     hasLiveStripe: internalUrl !== null || agencyUrl !== null,
     internalUrl,
@@ -153,7 +188,8 @@ export function buildFulfillmentClaimUrl(
 }
 
 export const POST_PURCHASE_QUICKSTART_STEPS: readonly string[] = [
-  "Click Download Your Release Package above (your private signed download window stays active for 72 hours from purchase).",
-  "Keep your Stripe email receipt recording your edition (1.0.0) and license tier (Team / Internal or Client & Agency).",
-  "Extract the archive into a fresh folder, read SKILL.md and HOSTS.md, and run python -B evals/run_evals.py (Python 3.10+) before running on live files.",
+  "Save your .zip now: Click Download Your Bundle (.zip) above and save it to your computer (your download window stays active right here on this page for 72 hours; no license activation key is needed).",
+  "Unzip & open HOSTS.md first: Extract the .zip into a regular folder and open HOSTS.md (or PORTABLE_EDITION.md) for 2-minute setup steps in Claude Code, Cursor, Codex, Antigravity, or Claude Projects. (Note: SKILL.md is written as instructions for your AI assistant to read!)",
+  "Optional 10-second self-test: With Python 3.10+ installed, open Terminal or PowerShell inside the unzipped folder and run python -B evals/run_evals.py to confirm the built-in test cases pass on your machine.",
+  "Run on a copy of your files: Point your AI workspace (or the offline Python scripts) at a copy of your spreadsheets or docs, then review holds.csv and decisions.csv before signing off.",
 ];
