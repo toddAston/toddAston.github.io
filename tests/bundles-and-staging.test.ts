@@ -8,6 +8,7 @@ import { PUBLIC_BUNDLE_SKUS } from "../src/lib/bundles-data.ts";
 import { scanTextForLeaks } from "../src/lib/leak-scanner.ts";
 import { loadAllPostsFromDisk } from "../src/lib/posts-fs.ts";
 import {
+  FULFILLMENT_WORKER_ORIGIN,
   STRIPE_PAYMENT_LINKS,
   buildFulfillmentClaimUrl,
   isValidFulfillmentWorkerOrigin,
@@ -161,7 +162,11 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
     assert.deepEqual(scanTextForLeaks(stripeSrc, "src/lib/stripe-checkout.ts"), []);
 
     assert.equal(
-      isValidFulfillmentWorkerOrigin("https://akb-bundle-fulfillment.toddaston.workers.dev"),
+      FULFILLMENT_WORKER_ORIGIN,
+      "https://akb-bundle-fulfillment.toddaston.workers.dev",
+    );
+    assert.equal(
+      isValidFulfillmentWorkerOrigin(FULFILLMENT_WORKER_ORIGIN),
       true,
     );
     assert.equal(

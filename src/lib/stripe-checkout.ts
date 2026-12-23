@@ -116,7 +116,7 @@ export function resolveSkuStripeCheckout(skuId: string): ResolvedSkuCheckout {
  * Cloudflare Worker origin for instant post-checkout download verification (/claim & /download).
  * Automatically populated by cloudflare_fulfillment/deploy_r2_and_worker.ps1 on deployment.
  */
-export const FULFILLMENT_WORKER_ORIGIN: string | null = null;
+export const FULFILLMENT_WORKER_ORIGIN: string | null = "https://akb-bundle-fulfillment.toddaston.workers.dev";
 
 const STRIPE_SESSION_ID_RE = /^cs_(?:live|test)_[A-Za-z0-9_]{8,140}$/;
 
