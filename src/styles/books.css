@@ -158,7 +158,7 @@
   }
 }
 
-.books-page a:not(.cta-primary):not(.cta-secondary) {
+.books-page :where(a:not(.cta-primary, .cta-secondary)) {
   color: var(--book-link);
 }
 

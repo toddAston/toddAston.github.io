@@ -192,4 +192,57 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
       null,
     );
   });
+
+  it("enforces WCAG AA button contrast and zero high-specificity anchor overrides in bundles.css", async () => {
+    const bundlesCss = await readFile(path.join(ROOT_DIR, "src", "styles", "bundles.css"), "utf8");
+    const booksCss = await readFile(path.join(ROOT_DIR, "src", "styles", "books.css"), "utf8");
+
+    // Guard against high-specificity .page a:not(...):not(...) rules overriding button text color
+    assert.equal(
+      /\.bundles-page\s+a:not\(/.test(bundlesCss),
+      false,
+      "bundles.css must use :where(a:not(...)) so button classes are never overridden by link specificity",
+    );
+    assert.equal(
+      /\.books-page\s+a:not\(/.test(booksCss),
+      false,
+      "books.css must use :where(a:not(...)) so component link classes are never overridden",
+    );
+    assert.ok(
+      bundlesCss.includes("grid-template-columns: repeat(2, minmax(0, 1fr))"),
+      "expected 2-column grid alignment across .sku-buy-row and .sku-card-actions",
+    );
+
+    const chan = (hex: string, idx: number): number => {
+      const c = Number.parseInt(hex.slice(idx, idx + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    const lum = (hex: string): number =>
+      0.2126 * chan(hex, 1) + 0.7152 * chan(hex, 3) + 0.0722 * chan(hex, 5);
+    const contrast = (fg: string, bg: string): number => {
+      const l1 = lum(fg);
+      const l2 = lum(bg);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+    const extractToken = (name: string): string => {
+      const m = bundlesCss.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`));
+      const val = m?.[1];
+      assert.ok(val, `missing token ${name} in bundles.css`);
+      return val;
+    };
+
+    for (const token of [
+      "--bnd-primary-light",
+      "--bnd-primary-hover-light",
+      "--bnd-primary-dark",
+      "--bnd-primary-hover-dark",
+    ]) {
+      const bg = extractToken(token);
+      const ratio = contrast("#ffffff", bg);
+      assert.ok(
+        ratio >= 4.5,
+        `expected >= 4.5:1 WCAG AA white text contrast on ${token} (${bg}), got ${ratio.toFixed(2)}:1`,
+      );
+    }
+  });
 });
