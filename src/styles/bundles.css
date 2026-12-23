@@ -207,6 +207,41 @@
   color: var(--bnd-ink);
 }
 
+.checkout-claim-box {
+  background: var(--bnd-surface);
+  border: 1px solid var(--bnd-ok-border);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  margin-block: 0.55rem 0.75rem;
+}
+
+.checkout-claim-box[hidden],
+.checkout-sha-wrap[hidden],
+#checkout-download-link[hidden] {
+  display: none;
+}
+
+.checkout-claim-status {
+  margin: 0 0 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bnd-ink);
+}
+
+.checkout-claim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.checkout-sha-wrap {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--bnd-muted);
+  overflow-wrap: anywhere;
+}
+
 .checkout-return-steps {
   margin: 0 0 0.6rem;
   padding-inline-start: 1.25rem;

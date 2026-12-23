@@ -9,6 +9,8 @@ import { scanTextForLeaks } from "../src/lib/leak-scanner.ts";
 import { loadAllPostsFromDisk } from "../src/lib/posts-fs.ts";
 import {
   STRIPE_PAYMENT_LINKS,
+  buildFulfillmentClaimUrl,
+  isValidFulfillmentWorkerOrigin,
   isValidStripePaymentLink,
   resolveSkuStripeCheckout,
 } from "../src/lib/stripe-checkout.ts";
@@ -157,5 +159,32 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
       "utf8",
     );
     assert.deepEqual(scanTextForLeaks(stripeSrc, "src/lib/stripe-checkout.ts"), []);
+
+    assert.equal(
+      isValidFulfillmentWorkerOrigin("https://akb-bundle-fulfillment.toddaston.workers.dev"),
+      true,
+    );
+    assert.equal(
+      isValidFulfillmentWorkerOrigin("http://akb-bundle-fulfillment.toddaston.workers.dev"),
+      false,
+    );
+    assert.equal(
+      isValidFulfillmentWorkerOrigin("https://akb-bundle-fulfillment.toddaston.workers.dev/claim"),
+      false,
+    );
+    assert.equal(
+      buildFulfillmentClaimUrl(
+        "https://akb-bundle-fulfillment.toddaston.workers.dev",
+        "cs_live_a1B2c3D4e5F6g7H8",
+      ),
+      "https://akb-bundle-fulfillment.toddaston.workers.dev/claim?session_id=cs_live_a1B2c3D4e5F6g7H8",
+    );
+    assert.equal(
+      buildFulfillmentClaimUrl(
+        "https://akb-bundle-fulfillment.toddaston.workers.dev",
+        "javascript:alert(1)",
+      ),
+      null,
+    );
   });
 });

@@ -112,8 +112,48 @@ export function resolveSkuStripeCheckout(skuId: string): ResolvedSkuCheckout {
   };
 }
 
+/**
+ * Cloudflare Worker origin for instant post-checkout download verification (/claim & /download).
+ * Automatically populated by cloudflare_fulfillment/deploy_r2_and_worker.ps1 on deployment.
+ */
+export const FULFILLMENT_WORKER_ORIGIN: string | null = null;
+
+const STRIPE_SESSION_ID_RE = /^cs_(?:live|test)_[A-Za-z0-9_]{8,140}$/;
+
+export function isValidFulfillmentWorkerOrigin(candidate: string | null | undefined): candidate is string {
+  if (typeof candidate !== "string") return false;
+  const trimmed = candidate.trim();
+  if (trimmed.length === 0) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return (
+      parsed.origin !== "null" &&
+      parsed.protocol === "https:" &&
+      parsed.pathname === "/" &&
+      parsed.search === "" &&
+      parsed.hash === "" &&
+      parsed.origin === trimmed.replace(/\/+$/, "")
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function buildFulfillmentClaimUrl(
+  workerOrigin: string | null | undefined,
+  sessionId: string | null | undefined,
+): string | null {
+  if (!isValidFulfillmentWorkerOrigin(workerOrigin)) return null;
+  if (typeof sessionId !== "string") return null;
+  const cleanSession = sessionId.trim();
+  if (!STRIPE_SESSION_ID_RE.test(cleanSession)) return null;
+  const claimUrl = new URL("/claim", workerOrigin.trim());
+  claimUrl.searchParams.set("session_id", cleanSession);
+  return claimUrl.toString();
+}
+
 export const POST_PURCHASE_QUICKSTART_STEPS: readonly string[] = [
-  "Keep your Stripe email receipt and PDF invoice recording your edition (1.0.0) and license tier (Internal or Agency).",
-  "Once your private release archive arrives, extract it into a fresh folder and open SKILL.md and HOSTS.md to pick your AI tool setup.",
-  "Run python -B evals/run_evals.py from the extracted package root (Python 3.10+) to verify the built-in test cases locally before running on your own files.",
+  "Click Download Your Release Package above (your private signed download window stays active for 72 hours from purchase).",
+  "Keep your Stripe email receipt recording your edition (1.0.0) and license tier (Team / Internal or Client & Agency).",
+  "Extract the archive into a fresh folder, read SKILL.md and HOSTS.md, and run python -B evals/run_evals.py (Python 3.10+) before running on live files.",
 ];
