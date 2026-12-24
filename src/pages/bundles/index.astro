@@ -52,21 +52,39 @@ const maxSuiteRegular = Math.max(
   ...PUBLIC_BUNDLE_SKUS.filter((s) => s.kind === "collection").map((s) => s.pricesUsd.internal),
 );
 
-const catalogJsonLd = {
+const allItems = PUBLIC_BUNDLE_SKUS;
+
+const bundlesJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: `${CATALOG_META.name} · Edition ${CATALOG_META.edition}`,
-  description:
-    "24 downloadable AI workflow guides + offline Python 3.10+ error-checkers and 5 multi-pack suites with free sample output previews.",
-  numberOfItems: CATALOG_META.totalSkus,
+  "@type": "CollectionPage",
+  name: "Agent Knowledge Bundles — Todd Aston",
   url: `${SITE_META.siteUrl}/bundles/`,
-  itemListElement: PUBLIC_BUNDLE_SKUS.map((sku, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: sku.title,
-    description: sku.pitch,
-    url: `${SITE_META.siteUrl}/bundles/#${sku.slug}`,
-  })),
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: allItems.length,
+    itemListElement: allItems.map((item, index) => {
+      const internalPrice = computeDiscountedUsd(item.pricesUsd.internal);
+      const agencyPrice = computeDiscountedUsd(item.pricesUsd.agency);
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Product",
+          sku: item.id,
+          name: item.title,
+          description: item.pitch,
+          url: `${SITE_META.siteUrl}/bundles/#${item.slug}`,
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "USD",
+            lowPrice: Math.min(internalPrice, agencyPrice),
+            highPrice: Math.max(internalPrice, agencyPrice),
+            offerCount: 2,
+          },
+        },
+      };
+    }),
+  },
 };
 ---
 
@@ -75,7 +93,7 @@ const catalogJsonLd = {
   description="24 downloadable AI workflow packs and 5 multi-pack suites with offline Python 3.10+ verification scripts. 50% launch discount auto-applied at Stripe checkout."
   canonicalPath="/bundles/"
 >
-  <script type="application/ld+json" set:html={JSON.stringify(catalogJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(bundlesJsonLd).replace(/</g, "\\u003c")} />
 
   <div class="bundles-page">
     <p

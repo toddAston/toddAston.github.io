@@ -7,6 +7,7 @@ import { parsePostDocument } from "../src/lib/frontmatter.ts";
 import { PUBLIC_BUNDLE_SKUS } from "../src/lib/bundles-data.ts";
 import { scanTextForLeaks } from "../src/lib/leak-scanner.ts";
 import { loadAllPostsFromDisk } from "../src/lib/posts-fs.ts";
+import { SITE_META } from "../src/lib/site.ts";
 import {
   FULFILLMENT_WORKER_ORIGIN,
   STRIPE_PAYMENT_LINKS,
@@ -19,7 +20,10 @@ import {
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STAGED_POSTS_DIR = path.join(ROOT_DIR, "staged-posts");
 const STAGED_LINKEDIN_DIR = path.join(ROOT_DIR, "staged-linkedin");
+const HOME_PAGE_PATH = path.join(ROOT_DIR, "src", "pages", "index.astro");
+const POST_PAGE_PATH = path.join(ROOT_DIR, "src", "pages", "posts", "[slug].astro");
 const BUNDLES_PAGE_PATH = path.join(ROOT_DIR, "src", "pages", "bundles", "index.astro");
+const DIST_BUNDLES_HTML_PATH = path.join(ROOT_DIR, "dist", "bundles", "index.html");
 const SAMPLES_DIR = path.join(ROOT_DIR, "public", "samples");
 
 describe("pre-built 30-essay staging backlog & 6 live posts", () => {
@@ -265,6 +269,154 @@ describe("/bundles/ storefront & public allowlist boundary", () => {
         ratio >= 4.5,
         `expected >= 4.5:1 WCAG AA white text contrast on ${token} (${bg}), got ${ratio.toFixed(2)}:1`,
       );
+    }
+  });
+
+  it("wires homepage and post colophon funnel links and emits valid 29-item Product JSON-LD", async () => {
+    const homeSource = await readFile(HOME_PAGE_PATH, "utf8");
+    assert.ok(homeSource.includes('href="/bundles/"'), "index.astro missing /bundles/ CTA link");
+    assert.ok(
+      homeSource.includes('data-track-action="navigate_to_bundles"'),
+      "index.astro missing navigate_to_bundles tracking action",
+    );
+    assert.ok(
+      homeSource.includes('data-track-placement="home_bundles_card"'),
+      "index.astro missing home_bundles_card tracking placement",
+    );
+    assert.deepEqual(scanTextForLeaks(homeSource, "src/pages/index.astro"), []);
+
+    const postSource = await readFile(POST_PAGE_PATH, "utf8");
+    const postAnchorTags = postSource.match(/<a\b[^>]*>/g) ?? [];
+    const postBundlesAnchor = postAnchorTags.find(
+      (tag) =>
+        tag.includes('href="/bundles/"') &&
+        tag.includes('data-track-action="navigate_to_bundles"') &&
+        tag.includes('data-track-placement="post_colophon_bundles"'),
+    );
+    assert.ok(
+      postBundlesAnchor,
+      'posts/[slug].astro must include an <a> tag with href="/bundles/", data-track-action="navigate_to_bundles", and data-track-placement="post_colophon_bundles"',
+    );
+    assert.deepEqual(scanTextForLeaks(postSource, "src/pages/posts/[slug].astro"), []);
+
+    const bundlesSource = await readFile(BUNDLES_PAGE_PATH, "utf8");
+    assert.ok(
+      bundlesSource.includes("application/ld+json"),
+      "bundles/index.astro missing application/ld+json script",
+    );
+    assert.ok(
+      bundlesSource.includes('.replace(/</g, "\\\\u003c")'),
+      'bundles/index.astro must escape "<" as "\\u003c" in JSON-LD script output',
+    );
+    assert.ok(
+      bundlesSource.includes('"CollectionPage"'),
+      "bundles/index.astro missing CollectionPage JSON-LD schema",
+    );
+    assert.ok(
+      bundlesSource.includes('"ItemList"'),
+      "bundles/index.astro missing ItemList JSON-LD schema",
+    );
+    assert.ok(
+      bundlesSource.includes('"AggregateOffer"'),
+      "bundles/index.astro missing AggregateOffer JSON-LD schema",
+    );
+    assert.equal(PUBLIC_BUNDLE_SKUS.length, 29, "expected 29 public catalog items for JSON-LD");
+
+    let distHtml: string;
+    try {
+      distHtml = await readFile(DIST_BUNDLES_HTML_PATH, "utf8");
+    } catch {
+      assert.fail(
+        `Built storefront missing at ${DIST_BUNDLES_HTML_PATH}; run "npm run build" before running tests`,
+      );
+    }
+
+    const jsonLdMatch = distHtml.match(
+      /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i,
+    );
+    assert.ok(jsonLdMatch?.[1], "dist/bundles/index.html missing application/ld+json payload");
+    const rawJsonLd = jsonLdMatch[1];
+    assert.equal(
+      rawJsonLd.includes("<"),
+      false,
+      "emitted application/ld+json payload must not contain raw '<' characters",
+    );
+    assert.deepEqual(
+      scanTextForLeaks(rawJsonLd, "dist/bundles/index.html#json-ld"),
+      [],
+      "emitted application/ld+json payload must pass scanTextForLeaks",
+    );
+    assert.equal(
+      rawJsonLd.includes("-RELEASE.zip"),
+      false,
+      "JSON-LD must never include paid -RELEASE.zip references",
+    );
+
+    const domIds = new Set<string>();
+    for (const match of distHtml.matchAll(/\bid="([^"]+)"/g)) {
+      if (match[1]) domIds.add(match[1]);
+    }
+
+    const parsed = JSON.parse(rawJsonLd) as {
+      "@context"?: string;
+      "@type"?: string;
+      name?: string;
+      url?: string;
+      mainEntity?: {
+        "@type"?: string;
+        numberOfItems?: number;
+        itemListElement?: Array<{
+          "@type"?: string;
+          position?: number;
+          item?: {
+            "@type"?: string;
+            sku?: string;
+            name?: string;
+            description?: string;
+            url?: string;
+            offers?: {
+              "@type"?: string;
+              priceCurrency?: string;
+              lowPrice?: number;
+              highPrice?: number;
+              offerCount?: number;
+            };
+          };
+        }>;
+      };
+    };
+
+    assert.equal(parsed["@context"], "https://schema.org");
+    assert.equal(parsed["@type"], "CollectionPage");
+    assert.equal(parsed.name, "Agent Knowledge Bundles — Todd Aston");
+    assert.equal(parsed.url, `${SITE_META.siteUrl}/bundles/`);
+    assert.equal(parsed.mainEntity?.["@type"], "ItemList");
+    assert.equal(parsed.mainEntity?.numberOfItems, 29);
+    assert.equal(parsed.mainEntity?.itemListElement?.length, 29);
+
+    for (const [idx, entry] of (parsed.mainEntity?.itemListElement ?? []).entries()) {
+      const expectedSku = PUBLIC_BUNDLE_SKUS[idx];
+      assert.ok(expectedSku, `missing PUBLIC_BUNDLE_SKUS entry at index ${idx}`);
+      assert.equal(entry["@type"], "ListItem");
+      assert.equal(entry.position, idx + 1);
+      assert.equal(entry.item?.["@type"], "Product");
+      assert.equal(entry.item?.sku, expectedSku.id);
+      assert.equal(entry.item?.name, expectedSku.title);
+      const expectedUrl = `${SITE_META.siteUrl}/bundles/#${expectedSku.slug}`;
+      assert.equal(entry.item?.url, expectedUrl);
+      const fragment = entry.item?.url?.split("#")[1];
+      assert.ok(fragment, `JSON-LD item #${idx + 1} (${expectedSku.id}) missing #fragment`);
+      assert.ok(
+        domIds.has(fragment),
+        `JSON-LD item #${idx + 1} (${expectedSku.id}) fragment "#${fragment}" does not match any id="..." in dist/bundles/index.html`,
+      );
+      assert.equal(entry.item?.offers?.["@type"], "AggregateOffer");
+      assert.equal(entry.item?.offers?.priceCurrency, "USD");
+      assert.equal(entry.item?.offers?.offerCount, 2);
+      assert.equal(typeof entry.item?.offers?.lowPrice, "number");
+      assert.equal(typeof entry.item?.offers?.highPrice, "number");
+      assert.ok((entry.item?.offers?.lowPrice ?? 0) > 0);
+      assert.ok((entry.item?.offers?.lowPrice ?? 0) <= (entry.item?.offers?.highPrice ?? 0));
     }
   });
 });
